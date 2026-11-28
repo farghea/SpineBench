@@ -1168,7 +1168,7 @@
           (b.years && b.years.length ? '<span>' + yearsText(b.years) + '</span>' : '') + '</span>' +
       '</span></a>';
   }
-  var CITE = 'Ghezelbash F. SpineBench: validation benchmarks for spine models. 2026. https://farghea.github.io/SpineBench/';
+  var CITE = 'Ghezelbash F, Eskandari AH, et al. SpineBench: validation benchmarks for spine models. 2026. https://farghea.github.io/SpineBench/';
   function citeHtml(cls) {
     return '<div class="cite' + (cls ? ' ' + cls : '') + '"><b>How to cite</b><span class="cite-text">' + esc(CITE) + '</span>' +
       '<button type="button" class="cite-copy" data-cite="1">Copy</button>' +
@@ -1179,7 +1179,7 @@
     setTitle('');
     var html = '<section class="hero"><div class="hero-main"><h1>Put your spine model on the bench.</h1>' +
       '<p class="lede">Experimental outcomes every spine model should reproduce, from ' + esc(c.studies) + ' studies, each value traced to its table or figure.</p>' +
-      heroStats(c) + '<p class="byline">By <a href="https://sites.google.com/view/farshidghezelbash/home" target="_blank" rel="noopener">Farshid Ghezelbash</a> · for research use only</p>' + citeHtml('cite-hero') + '</div>' +
+      heroStats(c) + '<p class="byline">For research use only</p>' + citeHtml('cite-hero') + '</div>' +
       '<ol class="how"><li><b>Pick a benchmark</b><span>one outcome, e.g. lumbar disc pressure</span></li>' +
       '<li><b>Simulate its tasks</b><span>subject, loads and boundary conditions are given</span></li>' +
       '<li><b>Or give it to your agent</b><span><a href="#agents">download the dataset</a> and let your agent simulate it</span></li></ol></section>';
