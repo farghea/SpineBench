@@ -9,10 +9,10 @@
   "L2-L3",
   "L4-L5"
  ],
- "condition": "intact, no preload, nucleus pressurised to 626 kPa",
+ "condition": "intact (baseline of the two sectioning sequences), no preload; nucleus pressurisation not stated for these tests (paper: 626 kPa injected 'in all tests except those involving component sectioning')",
  "quantity": {
   "name": "axial displacement under compressive force (load-displacement curve)",
-  "definition": "mean axial translation of the moving (upper) vertebra relative to the fixed one along the compression axis Z (through the disc centre) at each force step; force applied in 3 approximately equal steps to 823 N (1 min creep for steps 1-2, 2 min for step 3); mean of 5 joints per sequence",
+  "definition": "mean axial translation of the moving (inferior) vertebra relative to the fixed (superior) one along the compression axis Z (through the disc centre) at each force step; force applied in 3 approximately equal steps to 823 N (1 min creep for steps 1-2, 2 min for step 3); mean of 5 joints per sequence",
   "unit": "mm"
  },
  "source": {
@@ -29,15 +29,15 @@
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Whole motion segments (posterior elements intact), lower vertebra fixed; nucleus pressurised to 626 kPa; 4 conditioning cycles of axial torsion; axial compression applied along the line through the vertebral body centres in 3 approximately equal force steps to 823 N; displacement read 1 min (steps 1-2) or 2 min (step 3) after each step. Force-controlled, quasi-static (creep included).",
+  "summary": "Whole motion segments (posterior elements intact), superior vertebra fixed, inferior vertebra moving (reverse of the usual set-up); nucleus pressurisation unclear for the sectioning sequences (626 kPa used in all tests except those involving component sectioning); 4 conditioning cycles of axial torsion; axial compression applied along the line through the vertebral body centres in 3 approximately equal force steps to 823 N; displacement read 1 min (steps 1-2) or 2 min (step 3) after each step. Force-controlled, quasi-static (creep included).",
   "how_to_simulate": [
-   "Model an L2-L3 or L4-L5 motion segment with posterior elements; fix the lower vertebra",
-   "Pressurise the nucleus to ~0.63 MPa if possible; no preload",
+   "Model an L2-L3 or L4-L5 motion segment with posterior elements; fix the SUPERIOR vertebra and load the inferior one as in the paper (or fix the inferior vertebra and reverse the direction labels of shear, lateral bending and axial rotation: paper anterior shear = posterior shear of the superior vertebra)",
+   "No preload; the paper pressurised the nucleus to 626 kPa in its intact single/combined-load tests, but not in tests involving component sectioning (Fig 5 sequences): state the assumption",
    "Apply axial compression through the disc centre in steps of about 275, 535 and 823 N",
-   "Report the axial translation of the upper vertebra at each step (include creep for 1-2 min if the model is time dependent)"
+   "Report the axial translation of the moving (inferior) vertebra relative to the fixed superior one at each step (include creep for 1-2 min if the model is time dependent)"
   ],
   "subject_model": null,
-  "notes": "Only the intact curves of Fig 5(g) and 5(h) are extracted (two sequences = two groups of 5 specimens; Table 2). Scatter bands at the middle step are not extracted: the caption calls them 'representative' and they cannot be assigned to one curve reliably."
+  "notes": "Only the intact curves of Fig 5(g) and 5(h) are extracted (two sequences = two groups of 5 specimens; Table 2). Scatter bands at the middle step are not extracted: the caption calls them 'representative' and they cannot be assigned to one curve reliably. Boundary condition: SUPERIOR vertebra FIXED, INFERIOR vertebra moving and unconstrained (reverse of the usual set-up; paper p.193 footnote 2, Fig 1); for axial compression this is the same relative motion as in an inferior-fixed set-up. Groups: sequence BF-PL-DA and sequence DA-PL-BF used different specimens (Table 2), so the two intact curves differ."
  },
  "data": [
   {
@@ -142,7 +142,7 @@
   "method": "digitised_figure",
   "uncertainty": "+/-0.02 mm, +/-10 N (marker centres, 400 dpi)",
   "checked": true,
-  "check_notes": "Axes calibrated from tick marks (182 px/mm, 0.456 px/N); marker centres from blob detection. Top step 824-825 N matches Table 3 (823 N). Middle step reads 531/540 N rather than 549 N (paper: 'approximately equal steps'). Consistent with the Table 4 mean flexibility f = 0.002 mm/N (1.31-1.64 mm at 823 N)."
+  "check_notes": "Axes calibrated from tick marks (182 px/mm, 0.456 px/N); marker centres from blob detection. Top step 824-825 N matches Table 3 (823 N). Middle step reads 531/540 N rather than 549 N (paper: 'approximately equal steps'). Consistent with the Table 4 mean flexibility f = 0.002 mm/N (1.31-1.64 mm at 823 N). | 2026-12-05 audit: all values re-checked against the rendered PDF (Tables 1-5, Fig 5). Corrected the boundary condition: Tencer 1982 fixed the SUPERIOR vertebra and moved the INFERIOR one (p.193 footnote 2; Fig 1), not 'lower fixed, upper free'; definition, protocol notes and how_to_simulate updated, direction labels explained. No numeric value changed. Overlay of the 8 points on Fig 5(g,h) confirms all values (overlays/F4b_tencer1982_fig5gh_intact_overlay.png). Condition text: nucleus pressurisation not stated for the sectioning sequences."
  },
  "pass_rule": {
   "template": true,

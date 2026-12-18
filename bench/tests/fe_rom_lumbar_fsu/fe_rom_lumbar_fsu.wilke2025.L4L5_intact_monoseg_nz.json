@@ -33,7 +33,7 @@
    "Fix the caudal vertebra of the FSU; cranial vertebra free in all DOF; no preload",
    "Apply ±7.5 Nm pure moments in flexion/extension, left/right lateral bending, left/right axial rotation (3 cycles; evaluate 3rd)",
    "Report full-range ROM (sum of both directions) and NZ at 0 Nm per plane",
-   "Compare with median ± MAD of the level"
+   "Compare with the mean ± SD of Fig 6 (L4-L5, monosegmental specimens)"
   ],
   "subject_model": null,
   "notes": "ROM and NZ are both-direction totals. Per-level data mix monosegmental and polysegmental specimens (polysegmental ROM at L4-L5 is 10-27% lower, Fig 6). Thoracic (5 Nm, ± rib cage) and cervical (2.5 Nm) data exist in the paper but belong to other groups."
@@ -42,8 +42,8 @@
   {
    "x": "flexion_extension_total",
    "load": "±7.5 Nm",
-   "mean": 2.36,
-   "sd": 1.31,
+   "mean": 2.41,
+   "sd": 1.24,
    "min": null,
    "max": null,
    "median": null,
@@ -52,8 +52,8 @@
   {
    "x": "lateral_bending_total",
    "load": "±7.5 Nm",
-   "mean": 1.68,
-   "sd": 1.04,
+   "mean": 1.77,
+   "sd": 0.93,
    "min": null,
    "max": null,
    "median": null,
@@ -62,8 +62,8 @@
   {
    "x": "axial_rotation_total",
    "load": "±7.5 Nm",
-   "mean": 0.68,
-   "sd": 0.41,
+   "mean": 0.72,
+   "sd": 0.42,
    "min": null,
    "max": null,
    "median": null,
@@ -73,9 +73,9 @@
  "extraction": {
   "from": "Figure 6",
   "method": "digitised_figure",
-  "uncertainty": "means ±0.05 deg, SD ±0.15 deg (upper whisker); AR NZ means read at half-saturation edge (0.68 vs 0.63; the paper reports -8%)",
+  "uncertainty": "means ±0.1 deg, SD ±0.15 deg (embedded raster image, 22.05 px/deg = 0.045 deg/px; bar-top outline ~2 px; SD from upper whisker cap only, lower cap hidden inside the bar)",
   "checked": true,
-  "check_notes": "Ratios reproduce printed differences: FE ROM -10.5% (printed -10%), LB -11%, AR -27%, FE NZ +17% (+18%), LB NZ +24% (+23%), AR NZ -7% (-8%)."
+  "check_notes": "Ratios reproduce printed differences: FE ROM -10.5% (printed -10%), LB -11%, AR -27%, FE NZ +17% (+18%), LB NZ +24% (+23%), AR NZ -7% (-8%). | 2026-12-05 audit: re-digitised Fig 6 from the embedded raster with overlay (img/ov_wilke2025_fig6_L4L5_mono_poly.png); data[flexion_extension_total].mean 2.36->2.41; data[flexion_extension_total].sd 1.31->1.24; data[lateral_bending_total].mean 1.68->1.77; data[lateral_bending_total].sd 1.04->0.93; data[axial_rotation_total].mean 0.68->0.72; data[axial_rotation_total].sd 0.41->0.42; protocol.how_to_simulate[3] Compare with median ± MAD of the level->Compare with the mean ± SD of Fig 6. n per bar match the figure labels."
  },
  "pass_rule": {
   "template": true,

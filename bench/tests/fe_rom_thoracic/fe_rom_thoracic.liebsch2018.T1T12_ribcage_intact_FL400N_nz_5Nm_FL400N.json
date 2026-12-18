@@ -76,7 +76,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 1.1,
+   "median": 1.0,
    "n": 8
   },
   {
@@ -86,7 +86,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 1.9,
+   "median": 1.7,
    "n": 8
   },
   {
@@ -103,9 +103,9 @@
  "extraction": {
   "from": "Figs 3-5",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.3 deg (pixel measurement at 200 dpi, 5.2 px/deg, bar borders; raster figure)",
+  "uncertainty": "+/-0.15 deg (1 px = 0.13 deg)",
   "checked": true,
-  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %)."
+  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %). | 2026-12-05 audit: all medians re-digitised from the embedded Fig 3-5 rasters by pixel analysis (bar end vs fitted gridlines; overlay overlays/liebsch2018_fig*_overlay.png in R3_audit/A4_thoracic_rom). Corrected: AR_left 1.9->1.7. Range whiskers not extracted (whisker ends inside hatched bars not reliably readable). | 2026-12-05 full check: re-digitised from the embedded Fig 3-5 raster (gridline fit, ~7.8 px/deg; bar end measured both from the fitted zero and as bar length from its own base border; best estimate = mean of the two, changed only where the stored value was >=0.095 deg off). Changed LB_right 1.1 -> 1.0 (Fig 4 bottom-right grey NZ bar: 1.03/0.97). Confirmed flexion 2.5 (2.44/2.55), extension 2.3 (2.30/2.16), LB_left 1.0 (0.89/0.97), AR_left 1.7 (1.75/1.57), AR_right 1.6 (1.62/1.72)."
  },
  "pass_rule": {
   "template": true,

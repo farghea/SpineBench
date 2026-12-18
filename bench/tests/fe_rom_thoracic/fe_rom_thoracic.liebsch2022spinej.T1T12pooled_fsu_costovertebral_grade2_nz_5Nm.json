@@ -11,7 +11,7 @@
  "condition": "fsu_costovertebral_grade2",
  "quantity": {
   "name": "NZ",
-  "definition": "NZ (turning point of moment-angle curve) per direction, 3rd cycle; boxplot statistics: median (solid line), mean (dashed), q1/q3 (box), min/max (whisker caps). pct_vs_grade0/1 = relative changes printed in the figure.",
+  "definition": "NZ (turning point of moment-angle curve) per direction, 3rd cycle; boxplot statistics: median (solid line), mean (dashed), q1/q3 (box), min/max = whisker caps (labelled 'Maximum/Minimum value' in the legend, but single values are plotted beyond the caps in several panels, so the caps are not the absolute specimen extremes). pct_vs_grade0/1 = relative changes printed in the figure.",
   "unit": "deg"
  },
  "source": {
@@ -32,10 +32,10 @@
   "how_to_simulate": [
    "Model a thoracic FSU with costovertebral/costotransverse joints and 2 cm rib stumps, disc properties per degeneration grade",
    "Fix caudal vertebra, apply pure moment to 5 Nm (or 7.5 Nm, read at 5 Nm), no preload",
-   "Report rotation at 5 Nm (and NZ) per direction"
+   "Report NZ per single direction (flexion, extension, LB left/right, AR left/right): rotation at 0 Nm after unloading from that direction, 3rd cycle"
   ],
   "subject_model": null,
-  "notes": "Pooled over all thoracic levels. Overlap: the 48 FSUs of donors 26-33 = Liebsch 2020 Spine J FSUs (= monosegments of the Liebsch 2020 rib cage specimens); the 47 FSUs of donors 1-25 (7.5 Nm) are probably from the Wilke 2017 series. Both feed Wilke 2025. Printed % changes were only partly reproduced from the digitised lines (medians vs means ambiguous) - see check_notes."
+  "notes": "Pooled over all thoracic levels. Overlap: the 48 FSUs of donors 26-33 are the Liebsch 2020 Spine J FSUs (stated, ref 11); the 47 FSUs of donors 1-25 (7.5 Nm) are the Wilke 2017 series (stated, ref 17). Both feed Wilke 2025. Printed % changes follow the means (dashed lines) more closely than the medians, but not exactly in every panel."
  },
  "data": [
   {
@@ -128,7 +128,7 @@
   "method": "digitised_figure",
   "uncertainty": "+/-0.1 deg ROM (19.9 px/deg), +/-0.05 deg NZ (41 px/deg); solid-vs-dashed line assignment uncertain where lines are close",
   "checked": true,
-  "check_notes": "Automated detection of box borders, solid/dashed lines and whisker caps; NZ extension grade 2 median corrected manually (coincides with q1). Printed % changes are reproduced better by the dashed lines in some panels (e.g. left AR) - treat median/mean labels with caution."
+  "check_notes": "Automated detection of box borders, solid/dashed lines and whisker caps; NZ extension grade 2 median corrected manually (coincides with q1). Printed % changes are reproduced better by the dashed lines in some panels (e.g. left AR) - treat median/mean labels with caution. | 2026-12-05 audit: all 36 box statistics re-digitised from Fig 5 (box edges, solid median, dashed mean, whisker caps): all within 0.05 deg of stored values; n and printed % changes confirmed. Values plotted as single circles beyond the whisker caps exist (caps are not the absolute min/max of all specimens). | 2026-12-05 full check (H3): right paper confirmed (Liebsch & Wilke, Spine J 2022;22:1913-1921, doi 10.1016/j.spinee.2022.06.010; NOT the Liebsch & Wilke 2022 Front Bioeng rib cage review). Grade = intervertebral DISC degeneration grade on lateral x-ray (Liebsch scheme: 0 none, 1 mild, 2 moderate; no grade 3 found), not costovertebral joint degeneration; 'costovertebral' in the id/condition only means FSUs with costovertebral/costotransverse joints and >=2 cm ribs (Methods p 1914). n 22/60/13 (Results p 1916, Fig 5 labels). All box statistics re-digitised independently from the embedded Fig 5 raster (calibrated on the gridlines) and overlaid: all stored values within 0.05 deg (ROM, 29.8 px/deg) / 0.03 deg (NZ, 61.6 px/deg). Per-direction panels (Flexion, Extension, Left/Right LB, Left/Right AR) map correctly to x labels; NZ is per direction (turning point of the 3rd-cycle moment-angle curve). Printed % changes match the figure and the text and follow the means (dashed). Unit deg. Note: Wilke 2017 states ribs shortened to ~1.5 cm for (a superset of) the 47 FSUs of donors 1-25, Liebsch 2022 states >=2 cm for all 95; kept as stated here. Fixed: quantity.definition now says the whisker caps are not the absolute extremes. Fixed: loading.branch said 'value at 5 Nm' (ROM wording) -> NZ at the turning point (0 Nm) per direction; how_to_simulate item 3 now asks for NZ per direction."
  },
  "pass_rule": {
   "template": true,
@@ -151,14 +151,14 @@
   "moment_Nm": 5,
   "rate": "1 deg/s",
   "cycles": "3.5, 3rd evaluated",
-  "branch": "value at 5 Nm",
+  "branch": "NZ per single direction at the turning point of the 3rd-cycle moment-angle curve (0 Nm, unloading); cycles to 5 Nm (donors 26-33) or 7.5 Nm (donors 1-25)",
   "preload": "none",
   "device": "Ulm spine tester"
  },
  "shared_sample_with": [
-  "fe_rom_thoracic.liebsch2020spinej (48 FSUs identical)",
-  "fe_resection_thoracic.liebsch2020.*_monoseg_with_ribs_* (same FSUs)",
-  "fe_rom_thoracic.wilke2017.* (probable, donors 1-25)",
-  "fe_rom_thoracic.wilke2025.*_fsu_costovertebral_* (pooled)"
+  "fe_rom_thoracic.wilke2017.* (stated: Liebsch 2022 p 1914-1915 re-evaluated at 5 Nm the n=47 FSUs of donors 1-25 tested at 7.5 Nm in Wilke 2017 [ref 17])",
+  "Liebsch, Jonas, Wilke 2020 Spine J 20:488-498 (stated: n=48 FSUs of donors 26-33 [ref 11]; no test in bench)",
+  "fe_resection_thoracic.liebsch2020.*_monoseg_with_ribs_* (very probable, not stated: Liebsch 2020 Spine J and Liebsch & Wilke 2020 Front Bioeng 8:46 print identical donor statistics, 8 male donors, 56+/-7 y, 180+/-6 cm, BMD 104+/-40, BMI 21+/-3)",
+  "fe_rom_thoracic.wilke2025.*_fsu_costovertebral_* (stated: Liebsch 2022 is a source in Wilke 2025 Table 3)"
  ]
 }

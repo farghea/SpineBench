@@ -91,8 +91,8 @@
    "site": "rectus abdominis, ~3 cm lateral to midline above umbilicus (left/right averaged)",
    "muscle": "RA",
    "side": "bilateral mean",
-   "mean": 8.9,
-   "sd": 7.3,
+   "mean": 9.2,
+   "sd": 7.2,
    "source_of_value": "digitised",
    "min": null,
    "max": null,
@@ -104,8 +104,8 @@
    "site": "external oblique, ~10 cm lateral to midline above umbilicus, aligned with fibres (left/right averaged)",
    "muscle": "EO",
    "side": "bilateral mean",
-   "mean": 23.9,
-   "sd": 13.4,
+   "mean": 24.1,
+   "sd": 13.6,
    "source_of_value": "digitised",
    "min": null,
    "max": null,
@@ -117,7 +117,7 @@
    "site": "internal oblique, ~2 cm below and 7 cm medial to ASIS (left/right averaged)",
    "muscle": "IO",
    "side": "bilateral mean",
-   "mean": 17.8,
+   "mean": 18.1,
    "sd": 8.9,
    "source_of_value": "digitised",
    "min": null,
@@ -129,9 +129,9 @@
  "extraction": {
   "from": "Results 3.1 text (agonists); Fig 3 (antagonists, digitised)",
   "method": "text+digitised_figure",
-  "uncertainty": "text values exact; digitised ±1 %MVC (mean), ±1 %MVC (SD); digitised means corrected by -0.5% for outline bias found on the 6 text-reported bars",
+  "uncertainty": "text values exact; antagonist values from the vector error bars of Fig 3 (PDF p.3): mean = bar midpoint, SD = half bar length, axis calibrated by regression on the six text-reported agonist means (residuals <= 0.06 %), uncertainty about ±0.2 %",
   "checked": true,
-  "check_notes": "Pixel digitisation at 250 dpi; the same procedure reproduced the six text-reported agonist means within +0.2..+0.7% and SDs within 0.5%, so antagonist values carry ~±1% uncertainty. Note text order 'IO, EO and RA reached 73.6, 87.0, 75.1' matches Fig 3 (RA~75, EO~87, IO~74)."
+  "check_notes": "Pixel digitisation at 250 dpi; the same procedure reproduced the six text-reported agonist means within +0.2..+0.7% and SDs within 0.5%, so antagonist values carry ~±1% uncertainty. Note text order 'IO, EO and RA reached 73.6, 87.0, 75.1' matches Fig 3 (RA~75, EO~87, IO~74). | 2026-12-05 audit: antagonist means/SDs replaced by values read from the vector error-bar coordinates of Fig 3 (old pixel digitisation had applied an ad hoc -0.5 % outline correction): RA 8.9±7.3 -> 9.2±7.2; EO 23.9±13.4 -> 24.1±13.6; IO 17.8±8.9 -> 18.1±8.9. Agonist text values (Results 3.1) re-checked: unchanged. Bar order LGPT, ICPT, MF, RA, EO, IO confirmed on the rendered figure."
  },
  "pass_rule": {
   "template": true,

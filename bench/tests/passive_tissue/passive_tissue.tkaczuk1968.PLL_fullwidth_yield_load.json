@@ -22,10 +22,10 @@
   "year": 1968,
   "journal": "Acta Orthop Scand 39(Suppl 115):1-69",
   "doi": "10.3109/ort.1968.39.suppl-115.01",
-  "n": 40,
+  "n": 3,
   "sample": "74 lumbar spines (autopsy, 1 day-92 y), 484 ALL/PLL samples overall; failure tests: 14 full-width segments from 3 spines (Table VII) and 26 standard strips from 3 spines (Table VIII); human lumbar anterior and posterior longitudinal ligaments, autopsy",
-  "age": "failure tests: 26-64 y",
-  "sex": "mixed",
+  "age": "full-width tests (Table VII): spines 67 (36 y, M), 68 (36 y, F), 72 (58 y, M); range 36-58 y",
+  "sex": "mixed (2 M, 1 F; Table I p.21)",
   "height_cm": null,
   "weight_kg": null
  },
@@ -121,7 +121,7 @@
    "x": "mean of segments (computed by extractor)",
    "load": "",
    "mean": 161.1,
-   "sd": 39.0,
+   "sd": 39.1,
    "min": 98.1,
    "max": 215.7,
    "median": null,
@@ -133,7 +133,7 @@
   "method": "table",
   "uncertainty": "as printed (kg, integer/0.5)",
   "checked": true,
-  "check_notes": "Tables read from 150-dpi page renders (OCR matched). Loads converted kg -> N (x9.80665); original in 'orig'. Mean/SD computed by extractor. Clamped ligament (no bone) - not pooled with bone-ligament-bone failure forces."
+  "check_notes": "Tables read from 150-dpi page renders (OCR matched). Loads converted kg -> N (x9.80665); original in 'orig'. Mean/SD computed by extractor. Clamped ligament (no bone) - not pooled with bone-ligament-bone failure forces.\n2026-12-05 audit: Table VII (p.38) and Table VIII (pp.39-40) values (kg) re-read for every segment/strip and kg -> N conversion (x9.80665) confirmed; reported averages 1.79/2.12/1.81/1.98 kg confirmed.\n2026-12-05 verify: source.n 40 -> 3 (donors): each test uses specimens from 3 spines (Table VII: spines 67, 68, 72; Table VIII: spines 66, 73, 74); 40 was the sum of full-width (14) and strip (26) samples of both ligaments. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: all 23 values re-checked against the 300-dpi render of Table VII p.38 (each specimen load in kg, level, spine number and age; n=1 per row; kg(f) -> N x 9.80665 confirmed for every row; computed summary row recomputed: mean, sample SD ddof=1, min, max, n), donor age/sex from Table I (p.21), Methods pp.25-27 and p.38-39 text. unit N (standard; converted from kg-force x 9.80665). Changed: computed SD (ddof=1, from the kg values x 9.80665) 39.0 -> 39.1 N (rounding); source.age 'failure tests: 26-64 y' -> 'full-width tests (Table VII): spines 67 (36 y, M), 68 (36 y, F), 72 (58 y, M); range 36-58 y' (the old range pooled the six spines of both tables); source.sex 'mixed' -> 'mixed (2 M, 1 F; Table I p.21)'."
  },
  "pass_rule": {
   "template": true,

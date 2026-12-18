@@ -6,10 +6,10 @@
  "subcategory": "annulus",
  "region": "lumbar",
  "levels": [],
- "condition": "non-degenerate/mixed autopsy",
+ "condition": "autopsy (degeneration grade not stated for this experiment)",
  "quantity": {
   "name": "ultimate tensile strength",
-  "definition": "ultimate tensile strength = failure force / initial central CSA (2 mm2)",
+  "definition": "ultimate tensile strength = failure force / initial central cross-section (10 x 2 x 1 mm segment, 2 mm2), nominal (1st Piola-Kirchhoff) stress; printed in kp/mm2 (x 9.80665 = MPa)",
   "unit": "MPa"
  },
  "source": {
@@ -19,9 +19,9 @@
   "journal": "Acta Orthop Scand 38(Suppl 100):1-91",
   "doi": "10.3109/ort.1967.38.suppl-100.01",
   "n": 38,
-  "sample": "38 anterior AF strips from 6 lumbar spines (33 analysed) (study total: 592 samples from 68 autopsy lumbar spines)",
-  "age": "see Table I",
-  "sex": "mixed",
+  "sample": "38 anterior AF strips from 6 autopsy lumbar spines (subjects 4, 6, 27, 30, 35, 51 of Table II, experiment 14); 4 fibre-direction and 2 horizontal samples failed at the clamps and were excluded (18 + 15 analysed as printed) (study total: 592 samples from 68 autopsy lumbar spines)",
+  "age": "18, 20, 44, 44, 46, 57 y (subjects 4, 6, 27, 30, 35, 51; Tables I-II pp.27-29)",
+  "sex": "3 M, 3 F",
   "height_cm": null,
   "weight_kg": null
  },
@@ -40,7 +40,7 @@
    "x": "fibre direction (all 18)",
    "load": "",
    "mean": 8.83,
-   "sd": null,
+   "sd": 4.58,
    "min": null,
    "max": null,
    "median": null,
@@ -52,7 +52,7 @@
    "x": "fibre direction (14, excluding 4 with mixed fibre direction)",
    "load": "",
    "mean": 10.49,
-   "sd": null,
+   "sd": 3.3,
    "min": null,
    "max": null,
    "median": null,
@@ -66,7 +66,7 @@
   "method": "text",
   "uncertainty": "as printed (SE only)",
   "checked": true,
-  "check_notes": "Results text p.66-67; values mean +- SE (converted: 1 kp/mm2 = 9.80665 MPa; SE converted likewise and stored in 'se', SD not given)."
+  "check_notes": "Results text p.66-67; values mean +- SE (converted: 1 kp/mm2 = 9.80665 MPa; SE converted likewise and stored in 'se', SD not given). | 2026-12-05 audit: verified against Results text pp.66-67 (kp/mm2 x 9.80665 = MPa; mean +- SE per Statistical methods p.39; nominal stress on the 2 mm2 central CSA); tested in air at 90% RH. Note: 38 tested minus 6 clamp failures = 32, but text reports 18 + 15 = 33 analysed (inconsistency in the paper); no change. | 2026-12-05 full check: sd filled from the printed SE: SD = SE x sqrt(n) (SE in kp/mm2 x 9.80665): fibre direction (all 18) -> sd 4.58 MPa, fibre direction (14, excluding 4 with mixed fibre direction) -> sd 3.30 MPa; source.age/sex filled from Tables I-II (experiment 14 subjects); condition no longer says non-degenerate (not stated). Means/SE/n re-verified on page renders pp.66-67 (0.90+-0.11, 1.07+-0.09, 0.35+-0.03 kp/mm2; 1 kp/mm2 = 9.80665 MPa)."
  },
  "pass_rule": {
   "template": true,

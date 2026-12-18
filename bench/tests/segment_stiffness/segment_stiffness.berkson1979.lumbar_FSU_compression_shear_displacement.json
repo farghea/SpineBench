@@ -21,7 +21,7 @@
   "journal": "J Biomech Eng 101:53-57",
   "doi": "10.1115/1.3426225",
   "n": 42,
-  "sample": "42 lumbar motion segments intact (abstract: 43); 18 of them retested with posterior elements destroyed; fresh human cadaver lumbar motion segments (autopsy <12 h), tested at room temperature, 100% humidity",
+  "sample": "42 lumbar motion segments intact (abstract and Methods: 42); 18 of them retested with posterior elements destroyed; fresh human cadaver lumbar motion segments (autopsy <12 h), tested at room temperature, 100% humidity",
   "age": "mean 43 y (cadavers)",
   "sex": "not reported in this part (see Part III, Nachemson 1979)",
   "height_cm": null,
@@ -355,7 +355,7 @@
   "method": "table",
   "uncertainty": "tabulated to 0.001 cm (0.01 mm)",
   "checked": true,
-  "check_notes": "All values re-read from the rendered Table 1 image; converted cm -> mm (x10), native kept."
+  "check_notes": "All values re-read from the rendered Table 1 image; converted cm -> mm (x10), native kept. | 2026-12-05 audit: all 18 Table 1 displacement values (p.54) and SDs re-checked: correct (SD per footnote b); cm->mm x10 correct. sample text corrected: abstract says 42 (not 43). Added shared_sample_with -> the 7 Schultz 1979 (Part I) tests: Part II states it reports the same series of 42 motion segments (p.53). Moment arm of shear 3.41 cm (p.56). Unit: displacement (mm) under force = flexibility; stiffness N/mm only as secant F/mean displacement (ratio of means, not mean of ratios)."
  },
  "pass_rule": {
   "template": true,
@@ -373,6 +373,13 @@
   "passive"
  ],
  "shared_sample_with": [
-  "segment_stiffness.berkson1979.lumbar_FSU_coupled_motions_400N_compression_145N_shear"
+  "segment_stiffness.berkson1979.lumbar_FSU_coupled_motions_400N_compression_145N_shear",
+  "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
+  "fe_idp_invitro.schultz1979.lumbarFSU_preload400N_idp_abs",
+  "fe_idp_invitro.schultz1979.lumbarFSU_woPE_idp_increase",
+  "fe_rom_lumbar_fsu.schultz1979.lumbarFSU_intact_rom",
+  "fe_rom_lumbar_fsu.schultz1979.lumbarFSU_intact_coupled10Nm",
+  "fe_resection_lumbar.schultz1979.lumbarFSU_woPE_rom",
+  "fe_resection_lumbar.schultz1979.lumbarFSU_woPE_coupled10Nm"
  ]
 }

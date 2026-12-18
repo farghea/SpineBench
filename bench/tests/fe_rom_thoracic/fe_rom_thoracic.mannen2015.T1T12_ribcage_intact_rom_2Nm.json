@@ -11,7 +11,7 @@
  "condition": "ribcage_intact",
  "quantity": {
   "name": "rom",
-  "definition": "total-cycle ROM evaluated at +/-2 Nm on the 5 Nm cycles (stated in Discussion for comparison with Watkins 2005)",
+  "definition": "ROM at +/-2 Nm, flexion-extension and lateral bending (total cycle, same convention as Table 2 'Flexion-extension' and 'Lateral bending' columns); reported only in the Discussion (section 4.1) for comparison with Watkins 2005; how the 2 Nm values were obtained (presumably read from the +/-5 Nm test cycles) is not stated. No AR value at 2 Nm.",
   "unit": "deg"
  },
  "source": {
@@ -61,16 +61,16 @@
  ],
  "extraction": {
   "from": "Discussion text (p 2063)",
-  "method": "table",
+  "method": "text",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Re-read from text layer (Table 2 columns aligned by layout)."
+  "check_notes": "Re-read from text layer (Table 2 columns aligned by layout). | 2026-12-05 audit: all values match Tables 2-3 and the 2 Nm values in the text; NZ rows are full range, EZ rows one side (NZ + 2*EZ = ROM, e.g. LB 4.5 + 2*9.4 = 23.3). Specimens: 7 white male donors, true ribs 1-10 and sternum kept, floating ribs and intercostal muscles removed. No change. | 2026-12-05 full check: verified against Discussion 4.1 on a 300 dpi render (p 2063): 'The range-of-motion in flexion-extension and lateral bending of the present study at +/-2 N m were found to be 6.2+/-3.1 deg and 8.5+/-3.6 deg' - matches FE_total 6.2 (3.1), LB_total 8.5 (3.6); no AR value. extraction.method corrected table -> text; definition no longer states as fact that the values were read from the 5 Nm cycles (not stated in the paper). Values are mean (SD), n=7. | 2026-12-05 final check: combine_group fe_rom_thoracic__rom__t1_t12__ribcage_intact__2nm -> fe_rom_thoracic__rom__t1_t12__true_ribs_sternum__2nm (different rib cage state: true ribs and sternum only)."
  },
  "pass_rule": {
   "template": true,
   "rule": "|model-mean| <= 1 SD"
  },
- "combine_group": "fe_rom_thoracic__rom__t1_t12__ribcage_intact__2nm",
+ "combine_group": "fe_rom_thoracic__rom__t1_t12__true_ribs_sternum__2nm",
  "tags": [
   "thoracic",
   "in vitro",

@@ -2,13 +2,19 @@
 Usage: python3 tools/pool_outcomes.py   (rewrites bench/outcomes/*.json in place: task['pooled'])"""
 import json, glob, os, math
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+# tests flagged "exclude_from_pool": true at test level (e.g. review-compiled values) are shown but never pooled
+NOPOOL_TESTS = set()
+for tf in glob.glob(f'{ROOT}/bench/tests/*/*.json'):
+    try:
+        if json.load(open(tf, encoding='utf-8')).get('exclude_from_pool') is True: NOPOOL_TESTS.add(os.path.basename(tf)[:-5])
+    except (ValueError, OSError): pass
 for f in sorted(glob.glob(f'{ROOT}/bench/outcomes/*.json')):
     b = json.load(open(f))
     shared = [set(p) for p in b.get('shared', [])]
     for t in b['tasks']:
         nopool = {s['key'] for s in b['studies'] if s.get('pool') is False}
         refs = [r for r in t['refs'] if r.get('stat') in ('mean', 'value') and isinstance(r.get('mean'), (int, float))
-                and r['study'] not in nopool and not r.get('exclude_from_pool')]
+                and r['study'] not in nopool and not r.get('exclude_from_pool') and r.get('test_id') not in NOPOOL_TESTS]
         # several individual values from one study (e.g. per-subject rows) -> one study-level ref
         by = {}
         for r in refs: by.setdefault(r['study'], []).append(r)

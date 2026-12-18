@@ -35,31 +35,11 @@
    "Report T1 rotation relative to T12"
   ],
   "subject_model": null,
-  "notes": ""
+  "notes": "Table 2 ratio block: rows = mode of bending, columns = out-of-plane direction (confirmed by Fig 7 and Discussion 4.4)."
  },
  "data": [
   {
    "x": "FE_total -> LB",
-   "load": "5 Nm",
-   "mean": 14.0,
-   "sd": 9.2,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 7
-  },
-  {
-   "x": "FE_total -> AR",
-   "load": "5 Nm",
-   "mean": 18.2,
-   "sd": 26.0,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 7
-  },
-  {
-   "x": "LB_total -> FE",
    "load": "5 Nm",
    "mean": 24.0,
    "sd": 15.3,
@@ -69,17 +49,7 @@
    "n": 7
   },
   {
-   "x": "LB_total -> AR",
-   "load": "5 Nm",
-   "mean": 12.4,
-   "sd": 8.6,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 7
-  },
-  {
-   "x": "AR_total -> FE",
+   "x": "FE_total -> AR",
    "load": "5 Nm",
    "mean": 25.5,
    "sd": 17.7,
@@ -89,10 +59,40 @@
    "n": 7
   },
   {
-   "x": "AR_total -> LB",
+   "x": "LB_total -> FE",
+   "load": "5 Nm",
+   "mean": 14.0,
+   "sd": 9.2,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "LB_total -> AR",
    "load": "5 Nm",
    "mean": 12.1,
    "sd": 10.5,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "AR_total -> FE",
+   "load": "5 Nm",
+   "mean": 18.2,
+   "sd": 26.0,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "AR_total -> LB",
+   "load": "5 Nm",
+   "mean": 12.4,
+   "sd": 8.6,
    "min": null,
    "max": null,
    "median": null,
@@ -104,7 +104,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Re-read from text layer (Table 2 columns aligned by layout)."
+  "check_notes": "Re-read from text layer (Table 2 columns aligned by layout). | 2026-12-05 audit: all values match Tables 2-3 and the 2 Nm values in the text; NZ rows are full range, EZ rows one side (NZ + 2*EZ = ROM, e.g. LB 4.5 + 2*9.4 = 23.3). Specimens: 7 white male donors, true ribs 1-10 and sternum kept, floating ribs and intercostal muscles removed. No change. | 2026-12-05 full check: ALL SIX values were assigned to the wrong mode/direction. Table 2 'Out-of-plane rotation ratios' lists the mode of bending in the rows and the out-of-plane direction in the columns (row labels are the mode, not the ratio), as shown by Fig 7 (re-digitised from the embedded raster, 3.80 px/%: FE mode LB ratio 24.2 (cap 39.4) and AR ratio 25.5 (cap 43.3); LB mode FE ratio 13.9 (+/-9.3) and AR ratio 11.9 (+/-10.4); AR mode FE ratio 18.2 (cap 44.0) and LB ratio 12.3 (+/-8.6)) and by the Discussion (in axial rotation the SD of the FE ratio exceeds 100 % of the mean and FE in AR mode is the only non-significant out-of-plane rotation, p=0.19: only 18.2 (26.0) fits). Changed: FE_total -> LB 14.0 (9.2) -> 24.0 (15.3); FE_total -> AR 18.2 (26.0) -> 25.5 (17.7); LB_total -> FE 24.0 (15.3) -> 14.0 (9.2); LB_total -> AR 12.4 (8.6) -> 12.1 (10.5); AR_total -> FE 25.5 (17.7) -> 18.2 (26.0); AR_total -> LB 12.1 (10.5) -> 12.4 (8.6). Table 2 values themselves confirmed character by character on a 300 dpi render. Unit % (out-of-plane ROM / in-plane ROM, per specimen)."
  },
  "pass_rule": {
   "template": true,

@@ -28,7 +28,7 @@
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Costal cartilage with rib part (perichondrium status: see paper, Fig 1 cross-section shown without perichondrium), moulded fixation; rib end clamped and cartilage loaded as cantilever (force at sternal end, max 4 N) in anterior (B1), superior (B2), posterior (B3), inferior (B4) directions -> bending moduli from elliptical cross-section beam theory; torsion via force couple (max 5 N, 175 Nmm) in two directions (GT1, GT2); tension along the cartilage axis to 50 N at 1.3e-3 /s -> secant modulus between 20 and 40 N. Each test 3 times, 2nd and 3rd used. Samples refrigerated at 5-7 C.",
+  "summary": "Costal cartilage with rib part, perichondrium retained (Discussion p.6: intact structure, mid-substance surrounded by perichondrium; only the rib periosteum removed), moulded fixation; rib end clamped and cartilage loaded as cantilever (force at sternal end, max 4 N) in anterior (B1), superior (B2), posterior (B3), inferior (B4) directions -> bending moduli from elliptical cross-section beam theory; torsion via force couple (max 5 N, 175 Nmm) in two directions (GT1, GT2); tension along the cartilage axis to 50 N at 1.3e-3 /s -> secant modulus between 20 and 40 N. Each test 3 times, 2nd and 3rd used. Samples refrigerated at 5-7 C.",
   "how_to_simulate": [
    "Model the costal cartilage as a cantilever fixed at the rib with elliptical cross-section a x b and free length l (Table 2)",
    "Apply the small tip force (<=4 N bending, <=175 Nmm torsion, <=50 N tension) in the stated direction",
@@ -226,7 +226,8 @@
    "min": null,
    "max": null,
    "median": 9.8,
-   "n": 12
+   "n": 9,
+   "note": "median of the 9 samples actually tested in torsion (54 torsion tests = 9 samples x 2 directions x 3; Results 3); the 3 ** rows are substituted values, not measurements"
   }
  ],
  "extraction": {
@@ -234,7 +235,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 from text layer (digital PDF), checked row by row. Median row as printed. * bending moduli computed with median shear modulus; ** median shear modulus substituted (no torsion test) - flagged in row notes."
+  "check_notes": "Table 2 from text layer (digital PDF), checked row by row. Median row as printed. * bending moduli computed with median shear modulus; ** median shear modulus substituted (no torsion test) - flagged in row notes.\n2026-12-05 audit: All 12 per-sample values (and a, b, A, l), the */** flags and the medians re-read from Table 2 (p.5) and confirmed; donors K25/K35 per Table 1 (shared with Lebschy 2024).\n2026-12-05 full check: Table 2 (p.5) re-read: all 12 rows (sample id, a, b, A, l, modulus, */** flags) and median confirmed; protocol corrected: perichondrium was retained (Discussion p.6), not removed. Median row n corrected 12 -> 9 (only 9 samples tested in torsion; 3 rows marked ** are the substituted median, recomputed median of the 9 = 9.8 MPa as printed)."
  },
  "pass_rule": {
   "template": true,

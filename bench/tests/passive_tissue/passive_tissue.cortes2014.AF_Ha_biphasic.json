@@ -6,14 +6,12 @@
  "subcategory": "annulus",
  "region": "lumbar",
  "levels": [
-  "L1-L2",
-  "L2-L3",
   "L3-L4"
  ],
  "condition": "MRI grade <= 3",
  "quantity": {
   "name": "aggregate modulus Ha (biphasic, no swelling)",
-  "definition": "aggregate modulus Ha (biphasic, no swelling) (Table 3)",
+  "definition": "aggregate (confined-compression) modulus Ha of the solid matrix at the reference configuration (Holmes-Mow, Ha = 4 C1 (C2 + C3)(1 - nu)/(1 - 2 nu), Eq. 4); includes the osmotic-pressure contribution; per-sample fit of the standard biphasic model (Holmes-Mow matrix, no separate osmotic term, so the osmotic contribution is lumped into the solid; reference configuration = start of the first ramp), fitted to the confined compression of 4 mm plugs loaded along the radial axis (perpendicular to the lamellae, so the extra-fibrillar matrix; Results p.6), equilibrium after 5 ramps of 0.10 strain each (thickness measured at 1 kPa preload); mean +- SD (Table 3)",
   "unit": "MPa"
  },
  "source": {
@@ -57,7 +55,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "PMC author manuscript Table 3, text layer (mean +- SD). Parameters are per-sample fits of the stated model to measured confined-compression data. Unit conversion: kPa -> MPa (x0.001); k0 1e-4 mm4/(N s) = 1e-16 m4/(N s) -> reported in 1e-15 m4/(N s) (x0.1); original in 'orig'. NP beta and M given without SD (fixed/pooled). n per tissue: AF 18 (PAF 6, OAF 7, IAF 5); NP and CEP 12 each as read from Methods level counts."
+  "check_notes": "PMC author manuscript Table 3, text layer (mean +- SD). Parameters are per-sample fits of the stated model to measured confined-compression data. Unit conversion: kPa -> MPa (x0.001); k0 1e-4 mm4/(N s) = 1e-16 m4/(N s) -> reported in 1e-15 m4/(N s) (x0.1); original in 'orig'. NP beta and M given without SD (fixed/pooled). n per tissue: AF 18 (PAF 6, OAF 7, IAF 5); NP and CEP 12 each as read from Methods level counts. | 2026-12-05 audit: levels ['L1-L2', 'L2-L3', 'L3-L4'] -> ['L3-L4'] (AF samples were all from L3-L4 discs, Methods p.3; NP/CEP from L1-L2/L2-L3/L3-L4). All values re-checked against Table 2/3 (PMC author manuscript pp.18-19): mean, SD (Tables say average +- standard deviation), kPa->MPa and 1e-4 mm4/(N s) -> 1e-15 m4/(N s) conversions correct; n=18 (PAF 6 + OAF 7 + IAF 5). | 2026-12-05 full check: all values re-verified against Table 3 (p.19) of the PMC author manuscript, text layer and 200 dpi page render (mean, SD, kPa->MPa x0.001, 1e-4 mm4/(N s) -> 1e-15 m4/(N s) x0.1, n), Methods pp.2-3 (14 spines, 43-93 y, 11 M/3 F, grade <= 3, AF L3-L4 PAF 6/OAF 7/IAF 5, NP/CEP L1-L2 5, L2-L3 6, L3-L4 1) and the protocol numbers (p.3); values, unit, n, levels and protocol unchanged. quantity.definition rewritten (was 'aggregate modulus Ha (biphasic, no swelling) (Table 3)') to state the model, reference configuration, loading axis and statistic (Eqs. 3-7, pp.4-5). Table 3 caption does not name the dispersion statistic; read as SD like Table 2 (same samples and analysis; the spreads are of the same order as the Table 2 SDs, so SE is implausible)."
  },
  "pass_rule": {
   "template": true,

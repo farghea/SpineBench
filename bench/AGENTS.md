@@ -43,9 +43,9 @@ What the agent has to **develop**: a working simulation pipeline for one model f
 | FE (in vitro) | `lumbar_rom`, `thoracic_rom`, `lumbar_resection`, `thoracic_resection`, `idp_invitro`, `facet_forces`, `segment_stiffness` | build the cadaveric specimen (FSU, disc with vertebral bodies, multi-level spine, with/without rib cage), fix the caudal end, sweep the pure moment / preload / displacement, remove structures step by step, and report rotation, nucleus pressure, facet force, force-displacement or stiffness |
 | Tissue | `annulus_tissue`, `ligament_tissue`, `ribcage_tissue` | reproduce a material test (uniaxial / biaxial tension, bone-ligament-bone pull, rib bending, joint moment, dead-weight pin loads) with one parameter set per tissue, and report the stress-strain or load-deflection curve, moduli and failure values |
 
-What is **validated**: the model's predictions against 137 studies (140 study entries: Bass 2004, Zhu 2008 and Ghezelbash 2024 each appear twice, as two groups or two methods). The 1581 FE and tissue values form **199
-simulations** (one per physical test: e.g. all six directions of one stiffness protocol are one simulation); the 435 MSK
-tasks stay tasks: **634 scoring units** in all.
+What is **validated**: the model's predictions against 133 studies (after the 2026-12-05 audit against the PDFs). The 1560 FE and tissue values form **204
+simulations** (one per physical test: e.g. all six directions of one stiffness protocol are one simulation); the 417 MSK
+tasks stay tasks: **621 scoring units** in all.
 An agent may answer only the cards its model covers; unanswered units count as not passed.
 
 ## Simulations per card
@@ -62,7 +62,7 @@ An agent may answer only the cards its model covers; unanswered units count as n
 | `annulus_tissue` | 229 (20 curves) | 7 | single lamella along fibres (Holzapfel, 4 regions; Skaggs 1994); uniaxial circumferential strips (Wagner-Lotz, Elliott & Setton, O'Connell 2009, Ebara 4 regions); uniaxial axial strips (Elliott & Setton, O'Connell 2009) | cruciform specimens (Bass 2004 circumferential, axial and biaxial) and square biaxial specimens (O'Connell 2012) each in their own simulation |
 | `ligament_tissue` | 227 (38 curves) | 14 | one per ligament and region: lumbar (Chazal, Pintar 3 level groups) and thoracic (Wiczenbach averaged curve and Table 2 points with SD, Chazal) | ISL+SSL complex, ISL and SSL are different ligaments; the lumbar capsule equilibrium curve (Little & Khalsa, relaxed stress) is a different output; Nachemson & Evans LF stress at rupture (a failure value, not a curve point) |
 | `ribcage_tissue` | 84 | 22 | costovertebral pure-moment ROM in torsion, cranial-caudal and ventral-dorsal flexion (Duprey, Lemosse ribs 2/6/10, Lebschy), moment sweep 0.1-0.6 Nm | single tests of one study each (Gradischar costal cartilage: one simulation, 7 modes; Lebschy costovertebral: one simulation, 4 modes; rib bending, rib-head and sternum pin loads per direction, Duprey moment-angle curves); Granik bending modulus is defined differently from Yoganandan's |
-| MSK cards | 435 | 435 tasks | - | in vivo conditions are independent questions; unchanged |
+| MSK cards | 417 | 417 tasks | - | in vivo conditions are independent questions; unchanged |
 
 ## What the agent receives
 

@@ -52,8 +52,8 @@
    "site": "longissimus, ~3 cm lateral to midline at L1 (left/right averaged)",
    "muscle": "LGPT",
    "side": "bilateral mean",
-   "mean": 13.8,
-   "sd": 9.9,
+   "mean": 14.4,
+   "sd": 9.6,
    "source_of_value": "digitised",
    "min": null,
    "max": null,
@@ -65,7 +65,7 @@
    "site": "iliocostalis, ~6 cm lateral to midline at L3 (left/right averaged)",
    "muscle": "ICPT",
    "side": "bilateral mean",
-   "mean": 17.0,
+   "mean": 17.4,
    "sd": 8.5,
    "source_of_value": "digitised",
    "min": null,
@@ -78,8 +78,8 @@
    "site": "multifidus, ~2 cm lateral to midline at L5 (left/right averaged)",
    "muscle": "MF",
    "side": "bilateral mean",
-   "mean": 11.6,
-   "sd": 4.9,
+   "mean": 11.9,
+   "sd": 5.0,
    "source_of_value": "digitised",
    "min": null,
    "max": null,
@@ -129,9 +129,9 @@
  "extraction": {
   "from": "Results 3.1 text (agonists); Fig 3 (antagonists, digitised)",
   "method": "text+digitised_figure",
-  "uncertainty": "text values exact; digitised ±1 %MVC (mean), ±1 %MVC (SD); digitised means corrected by -0.5% for outline bias found on the 6 text-reported bars",
+  "uncertainty": "text values exact; antagonist values from the vector error bars of Fig 3 (PDF p.3): mean = bar midpoint, SD = half bar length, axis calibrated by regression on the six text-reported agonist means (residuals <= 0.06 %), uncertainty about ±0.2 %",
   "checked": true,
-  "check_notes": "Pixel digitisation at 250 dpi; the same procedure reproduced the six text-reported agonist means within +0.2..+0.7% and SDs within 0.5%, so antagonist values carry ~±1% uncertainty. Note text order 'IO, EO and RA reached 73.6, 87.0, 75.1' matches Fig 3 (RA~75, EO~87, IO~74)."
+  "check_notes": "Pixel digitisation at 250 dpi; the same procedure reproduced the six text-reported agonist means within +0.2..+0.7% and SDs within 0.5%, so antagonist values carry ~±1% uncertainty. Note text order 'IO, EO and RA reached 73.6, 87.0, 75.1' matches Fig 3 (RA~75, EO~87, IO~74). | 2026-12-05 audit: antagonist means/SDs replaced by values read from the vector error-bar coordinates of Fig 3 (old pixel digitisation had applied an ad hoc -0.5 % outline correction): LGPT 13.8±9.9 -> 14.4±9.6; ICPT 17.0±8.5 -> 17.4±8.5; MF 11.6±4.9 -> 11.9±5.0. Agonist text values (Results 3.1) re-checked: unchanged. Bar order LGPT, ICPT, MF, RA, EO, IO confirmed on the rendered figure."
  },
  "pass_rule": {
   "template": true,

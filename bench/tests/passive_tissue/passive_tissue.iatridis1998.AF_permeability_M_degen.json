@@ -11,7 +11,7 @@
  "condition": "degenerate (grades III-V)",
  "quantity": {
   "name": "permeability strain-dependence M",
-  "definition": "exponential strain-dependence coefficient of permeability",
+  "definition": "dimensionless strain-dependent permeability coefficient M of the finite-deformation biphasic model: k = k0*(phi0s*phif/((1-phi0s)*phis))*exp[M*(lambda^2-1)/2] (Eq. 4), phi0s = 0.3, fitted per specimen to the first three stress-relaxation ramps with H_A0 and beta fixed",
   "unit": "-"
  },
  "source": {
@@ -21,8 +21,8 @@
   "journal": "J Biomech 31:535-544",
   "doi": "10.1016/S0021-9290(98)00046-3",
   "n": 44,
-  "sample": "44 AF cylinders (22 axial, 22 radial; 5 mm diameter, 1.6+-0.3 mm thick) from the anterior outer AF of 22 L2-L3 discs; normal (grades I-II) n=28, degenerate (grades III-V) n=16",
-  "age": "12-83 y",
+  "sample": "44 AF cylinders (22 axial, 22 radial; 5 mm diameter, 1.6+-0.3 mm thick) from the anterior outer AF of 22 L2-L3 discs; normal (grades I-II) n=28, degenerate (grades III-V) n=16; n per group counts samples (one axial + one radial sample per disc, so 28 normal samples = 14 discs and 16 degenerate samples = 8 discs; the two samples of a disc are not independent)",
+  "age": "12-83 y (mean 38.5)",
   "sex": "not reported",
   "height_cm": null,
   "weight_kg": null
@@ -54,7 +54,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 columns 1-2 (this study, pooled for orientation; text layer); Results text gives p0 0.126+-0.056 / 0.050+-0.046 MPa (Table 1 rounds to 0.13 / 0.05). Columns 3-5 of Table 1 are literature - not extracted. Biphasic parameters are per-specimen fits to measured relaxation. doi not printed."
+  "check_notes": "Table 1 columns 1-2 (this study, pooled for orientation; text layer); Results text gives p0 0.126+-0.056 / 0.050+-0.046 MPa (Table 1 rounds to 0.13 / 0.05). Columns 3-5 of Table 1 are literature - not extracted. Biphasic parameters are per-specimen fits to measured relaxation. doi not printed. | 2026-12-05 audit: verified Table 1 (p.540) cols 1-2, Results text (p0 0.126+-0.056 / 0.050+-0.046 MPa) and Methods (44 samples from 22 L2-L3 discs; grade I 26, II 2, III 8, IV 6, V 2 -> 28 / 16); added mean age 38.5 y; noted that axial and radial samples come from the same disc (not independent). No value change. | 2026-12-05 full check: value 1.4+-1.9 (Table 1), mean+-SD, matches; n 28 normal (grades I 26 + II 2) / 16 degenerate (III 8 + IV 6 + V 2) samples, 44 samples (22 axial + 22 radial) from 22 L2-3 discs, anterior outer AF, 5 mm diameter, 1.6+-0.3 mm thick, age 12-83 y (mean 38.5), Methods p.537-539; all match; quantity.definition now gives the model equation, stress measure and stretch definition (Eq. 3-4, p.538); NOTE the Results/Abstract pooled values for all specimens (k0 0.21+-0.10 [abstract 0.20+-0.10] x1e-15, M 1.18+-1.30) are not consistent with the Table 1 group means; Fig 5 bars (normal k0 ~0.21/0.165, degenerate ~0.15/0.18; M ~2.2/0.95 and ~1.08/1.82 axial/radial) support Table 1, which is kept."
  },
  "pass_rule": {
   "template": true,

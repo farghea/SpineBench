@@ -5,12 +5,16 @@
  "category": "passive_tissue",
  "subcategory": "annulus",
  "region": "lumbar",
- "levels": [],
+ "levels": [
+  "L3-L4",
+  "L4-L5",
+  "L5-S1"
+ ],
  "condition": "non-degenerate (grade I-II)",
  "quantity": {
   "name": "equilibrium shear modulus",
-  "definition": "in-plane equilibrium shear modulus of a lamellar sheet, shear along the axial direction, with tensile prestrain 0/5/10%",
-  "unit": "kPa"
+  "definition": "in-plane equilibrium shear modulus of a lamellar sheet, shear along the axial direction, with tensile prestrain 0/5/10% applied perpendicular to the shear direction (circumferential prestrain for axial shear). Shear modulus G = 2K, K = slope of the relaxed (20 min) shear stress (relaxed load / area of the loaded face) vs imposed shear strain gamma = atan(D/l) = 2.5, 5, 7.5, 10%; the factor 2 corrects simple to pure shear (Eq. 2, Appendix A).",
+  "unit": "MPa"
  },
  "source": {
   "short": "Fujita 2000",
@@ -18,15 +22,15 @@
   "year": 2000,
   "journal": "Med Eng Phys 22:349-357",
   "doi": "10.1016/s1350-4533(00)00053-9",
-  "n": 86,
-  "sample": "30 AF cube specimens (3.2 mm) + 56/58 lamellar sheet specimens from non-degenerate (grade I-II) lumbar discs of 6 + 6 spines",
-  "age": "cubes: 35, 67, 71 y + 3 unknown; sheets: 36, 71, 82 y + 3 unknown",
-  "sex": "not extracted",
+  "n": 58,
+  "sample": "58 anterior AF lamellar sheet specimens (~2 mm thick; inner n=18, middle n=20, outer n=20), each split into an axial-shear and a circumferential-shear piece, from 10 L3-L4, L4-L5, L5-S1 discs of 6 lumbar spines (abstract says 56 sheets); Table 2 values printed in kPa, converted to MPa",
+  "age": "36, 71, 82 y and 3 unknown",
+  "sex": "not reported",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Lamellar sheet specimens (3.2 mm wide) from inner, middle, outer AF glued to sandpaper frames; tensile prestrain 0, 5, 10% (axial direction for circumferential shear, circumferential direction for axial shear); preconditioning +-3% shear, then 2.5-10% shear strain steps each held 20 min; equilibrium shear modulus in axial (G31-type, shear along spinal axis in lamellar plane) or circumferential direction.",
+  "summary": "Anterior AF lamellar sheet specimens (~2 mm thick, 3.2 mm wide) from inner, middle, outer AF, equilibrated 2 h in 0.15 M NaCl with protease inhibitors, glued to sandpaper frames; tensile prestrain 0, 5, 10% (axial direction for circumferential shear, circumferential direction for axial shear); preconditioning +-3% shear, then 2.5-10% shear strain steps each held 20 min; equilibrium shear modulus in axial (G31-type, shear along spinal axis in lamellar plane) or circumferential direction.",
   "how_to_simulate": [
    "Model a thin AF sheet with in-plane prestrain 0/5/10%",
    "Apply in-plane shear (axial or circumferential direction) stepwise to 10%, relaxed",
@@ -39,8 +43,8 @@
   {
    "x": "prestrain 0%",
    "load": "tensile prestrain 0%",
-   "mean": 137.4,
-   "sd": 96,
+   "mean": 0.1374,
+   "sd": 0.096,
    "min": null,
    "max": null,
    "median": null,
@@ -49,8 +53,8 @@
   {
    "x": "prestrain 5%",
    "load": "tensile prestrain 5%",
-   "mean": 159.6,
-   "sd": 92,
+   "mean": 0.1596,
+   "sd": 0.092,
    "min": null,
    "max": null,
    "median": null,
@@ -59,8 +63,8 @@
   {
    "x": "prestrain 10%",
    "load": "tensile prestrain 10%",
-   "mean": 193.6,
-   "sd": 104,
+   "mean": 0.1936,
+   "sd": 0.104,
    "min": null,
    "max": null,
    "median": null,
@@ -72,7 +76,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table values from text layer (digital publisher PDF), mean +- SD. doi not printed."
+  "check_notes": "Table values from text layer (digital publisher PDF), mean +- SD. doi not printed. | 2026-12-05 audit: all values re-verified against Table 1/Table 2 (p.353, mean +- SD, kPa); converted kPa -> MPa (/1000) | 2026-12-05 full check: definition now states G = 2K (simple-shear correction, Eq. 2 p.352) and the prestrain axis (p.352, Fig 5); protocol now says the sheets are from the ANTERIOR annulus (Methods 2.2.1 p.351); source.n 86 -> 58 (sheet specimens only), sample/age/levels restricted to the sheet series, sex \"not reported\". Values (3 prestrains, mean +- SD, n=20) re-verified against Table 2 p.353 (digital text + render); kPa/1000 = MPa."
  },
  "pass_rule": {
   "template": true,

@@ -1,0 +1,166 @@
+{
+ "id": "segment_stiffness.gardnermorse2003.porcine_intact_diagonal_preload_0_200_400N_rotational_stiffness",
+ "title": "PORCINE lumbar motion segment diagonal stiffness, intact, 0/200/400 N preload - rotational stiffness",
+ "layer": "property",
+ "category": "segment_stiffness",
+ "subcategory": "preload_effect",
+ "region": "lumbar",
+ "levels": [
+  "porcine lumbar (level not stated)"
+ ],
+ "condition": "intact",
+ "quantity": {
+  "name": "diagonal terms of the 6x6 stiffness matrix - rotational stiffness",
+  "definition": "Least-squares symmetric 6x6 stiffness (21 coefficients) at the centre of the upper vertebral body, lower vertebra fixed; diagonal terms relate force/moment to the collinear displacement/rotation. Axes aligned to the vertebral body centres from biplanar radiographs. Displacements +-0.3 mm A-P and lateral, +-0.2 mm axial, +-1 deg lateral bending, +-0.8 deg flexion-extension and torsion. [this test: rows in Nm/deg only, split 2026-12-05]",
+  "unit": "Nm/deg"
+ },
+ "source": {
+  "short": "Gardner-Morse & Stokes 2003",
+  "authors": "Gardner-Morse MG, Stokes IAF",
+  "year": 2003,
+  "journal": "J Orthop Res 21:547-552",
+  "doi": "10.1016/S0736-0266(02)00199-7",
+  "n": 6,
+  "sample": "6 porcine lumbar motion segments (animals >16 weeks old; levels not stated); PORCINE lumbar motion segments in vitro (animal, not human)",
+  "age": ">16 weeks (animals)",
+  "sex": "",
+  "height_cm": null,
+  "weight_kg": null
+ },
+ "protocol": {
+  "summary": "Hexapod robot, 6 pure-displacement tests, 4 sawtooth cycles of 87 s, 1 Hz sampling, isotonic saline bath ~4 C, axial preload 0/200/400 N (order permuted; >=3 h equilibration; vertical displacement with horizontal adjustment to zero shear).",
+  "how_to_simulate": [
+   "Build a porcine lumbar motion segment model (animal; do not compare with human data)",
+   "Fix the lower vertebra; reference point = centre of the upper vertebral body",
+   "Apply 0, 200 or 400 N axial compression and equilibrate",
+   "Impose each pure displacement with the other DOF fixed (+-0.3 mm A-P/lateral, +-0.2 mm axial, +-1 deg lateral bending, +-0.8 deg flexion-extension/torsion) and report the slope of collinear force/moment vs displacement"
+  ],
+  "subject_model": null,
+  "notes": "Primary off-diagonal terms (A-P shear/flexion, lateral shear/lateral bending) only reported as ratios in text (x1.4 and x1.6 with 200/400 N intact; x3.5 and x5.4 isolated disc). At 400 N compressive stress ~0.5 MPa. SE given in figure; sd = SE*sqrt(6) (derived)."
+ },
+ "data": [
+  {
+   "x": "diagonal stiffness, lateral bending",
+   "load": "axial compressive preload 0 N",
+   "mean": 1.83,
+   "sd": 1.49,
+   "se": 0.61,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, lateral bending",
+   "load": "axial compressive preload 200 N",
+   "mean": 4.37,
+   "sd": 1.74,
+   "se": 0.71,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, lateral bending",
+   "load": "axial compressive preload 400 N",
+   "mean": 6.43,
+   "sd": 2.4,
+   "se": 0.98,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, flexion-extension",
+   "load": "axial compressive preload 0 N",
+   "mean": 3.15,
+   "sd": 1.89,
+   "se": 0.77,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, flexion-extension",
+   "load": "axial compressive preload 200 N",
+   "mean": 6.22,
+   "sd": 1.89,
+   "se": 0.77,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, flexion-extension",
+   "load": "axial compressive preload 400 N",
+   "mean": 8.65,
+   "sd": 2.52,
+   "se": 1.03,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, axial rotation",
+   "load": "axial compressive preload 0 N",
+   "mean": 6.69,
+   "sd": 2.79,
+   "se": 1.14,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, axial rotation",
+   "load": "axial compressive preload 200 N",
+   "mean": 8.44,
+   "sd": 2.79,
+   "se": 1.14,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "diagonal stiffness, axial rotation",
+   "load": "axial compressive preload 400 N",
+   "mean": 9.76,
+   "sd": 3.31,
+   "se": 1.35,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  }
+ ],
+ "extraction": {
+  "from": "Fig 2 (p.549) bar charts, mean +- SE",
+  "method": "digitised_figure",
+  "uncertainty": "N/mm terms +-30 N/mm (1 px = 14 N/mm at 300 dpi); Nm/deg terms +-0.15 Nm/deg; SE +-1-2 px; SE set null where the cap overlaps the bar top (< 2 px)",
+  "checked": true,
+  "check_notes": "Digitised by pixel analysis (300 dpi render, bar-top line centre vs axis tick centres); two passes (raw edge vs line-centre corrected) differed by <=1 px (14 N/mm, 0.07 Nm/deg in Fig 2), within stated uncertainty. Ratios check against text: intact axial 200/0 = 4.7 (text 4.7), 400/0 = 6.4 (text 6.4); lateral bending 2.4/3.5 (text 2.4/3.5); flexion-extension 2.0/2.7 (text 2.0/2.7). verified 2026-11-12 independent check: OK (Fig 2 p.549 bars visually consistent; text ratios axial 4.7/6.4, LB 2.4/3.5, FE 2.0/2.7 reproduced; SE labelled correctly; n=6 porcine) | 2026-12-05 audit: PORCINE (animal) data, not for the human review. Fig 2/3 re-digitised independently from a 400 dpi render (tick-calibrated, bar-top line centres): all means within the stated uncertainty (max diff 17 N/mm, 0.15 Nm/deg), SE within 1-2.5 px; overlay overlays/F4b_gardnermorse2003_fig{2_intact,3_isolated_disc}_overlay.png. Caption confirms mean and STANDARD ERROR; sd = SE*sqrt(6) recomputed. Text ratios (4.7/6.4, 2.4/3.5, 2.0/2.7, 37 N/mm) reproduced. n=6, animals >16 weeks. No change. | 2026-12-05 full check: PORCINE (animal) specimens - flag, exclude from the human review. Fig 2/3 re-digitised from the embedded 1052x442 JPEG (frame-line calibration, sub-pixel bar-top edges): all 36 means within 1 px of the stored values (max 28 N/mm intact AP 400 N, 0.14 Nm/deg) = within the stated uncertainty; text ratios 4.7/6.4 (axial) and 37 N/mm (isolated AP 0 N) confirmed. quantity.unit 'mixed' replaced by explicit units; no value changed. | 2026-12-05 final check: split from segment_stiffness.gardnermorse2003.porcine_intact_diagonal_preload_0_200_400N (quantity.unit listed several units: N/mm, Nm/deg); this part: _rotational_stiffness."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD (porcine model only)"
+ },
+ "combine_group": "segment_stiffness__diagonal_stiffness__porcine_lumbar_fsu__intact__preload_0_200_400n",
+ "tags": [
+  "lumbar",
+  "in vitro",
+  "animal",
+  "porcine",
+  "FSU",
+  "preload effect",
+  "passive"
+ ],
+ "shared_sample_with": [
+  "segment_stiffness.gardnermorse2003.porcine_isolated_disc_diagonal_preload_0_200_400N"
+ ]
+}

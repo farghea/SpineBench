@@ -1,105 +1,108 @@
 {
- "id": "fe_model_comparison.dreischarf2014.L4L5_invivo_idp_secondary",
- "title": "In vivo L4-L5 intradiscal pressure at maximal voluntary motion (Wilke 2001, one subject, re-plotted in Dreischarf 2014)",
- "layer": "outcome",
- "category": "fe_model_comparison",
- "subcategory": "in vivo reference (secondary)",
- "region": "lumbar",
- "levels": [
-  "L4-L5"
- ],
- "condition": "in vivo, maximal voluntary flexion / extension / lateral bending / axial rotation (standing)",
- "quantity": {
-  "name": "IDP",
-  "definition": "absolute intradiscal pressure measured in vivo with an implanted sensor in one subject (red bars, Fig 4)",
-  "unit": "MPa"
- },
- "source": {
-  "short": "Dreischarf 2014",
-  "authors": "Dreischarf M, Zander T, Shirazi-Adl A, Puttlitz CM, Adam CJ, Chen CS, Goel VK, Kiapour A, Kim YH, Labus KM, Little JP, Park WM, Wang YH, Wilke HJ, Rohlmann A, Schmidt H",
-  "year": 2014,
-  "journal": "J Biomech 47(8):1757-1766",
-  "doi": "10.1016/j.jbiomech.2014.04.002",
-  "n": 1,
-  "sample": "1 subject (Wilke et al. 2001); one healthy male volunteer with L4-L5 pressure transducer (primary: Wilke H, Neef P, Hinz B, Seidel H, Claes L 2001, Clin Biomech 16 Suppl 1:S111-S126)",
-  "age": "",
-  "sex": "",
-  "height_cm": null,
-  "weight_kg": null
- },
- "protocol": {
-  "summary": "In vivo maximal motions; FE load cases as Table 3 (flexion 1175 N + 7.5 Nm; extension 500 N + 7.5 Nm; LB 700 N + 7.8 Nm; AR 720 N + 5.5 Nm).",
-  "how_to_simulate": [
-   "Apply the Table 3 combined load (compressive follower force + moment on L1)",
-   "Read L4-L5 nucleus pressure",
-   "Compare with the single-subject in vivo value"
+  "id": "fe_model_comparison.dreischarf2014.L4L5_invivo_idp_secondary",
+  "title": "In vivo L4-L5 intradiscal pressure at maximal voluntary motion (Wilke 2001, one subject, re-plotted in Dreischarf 2014)",
+  "layer": "outcome",
+  "category": "fe_model_comparison",
+  "subcategory": "in vivo reference (secondary)",
+  "region": "lumbar",
+  "levels": [
+    "L4-L5"
   ],
-  "subject_model": null,
-  "notes": "In vivo, single subject, secondary. Text gives flexion 1.6 MPa explicitly; others digitised. Dreischarf discussion: 1.6 MPa corresponds to ~1900 N compression at L4-L5. Also a MSK target (msk_idp_lumbar) - do not double count with the primary Wilke 2001. Figures in the QUT eprints author version are low-resolution embedded bitmaps (~550x420 px for a 4-panel figure); digitised by pixel analysis of the extracted image against gridlines."
- },
- "data": [
-  {
-   "x": "flexion",
-   "load": "maximal voluntary flexion",
-   "mean": 1.59,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 1,
-   "note": "text: 1.6 MPa"
+  "condition": "in vivo, maximal voluntary flexion / extension / lateral bending / axial rotation (standing)",
+  "quantity": {
+    "name": "IDP",
+    "definition": "absolute intradiscal pressure measured in vivo with an implanted sensor in one subject (red bars, Fig 4)",
+    "unit": "MPa"
   },
-  {
-   "x": "extension",
-   "load": "maximal voluntary extension",
-   "mean": 0.59,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 1
+  "source": {
+    "short": "Dreischarf 2014",
+    "authors": "Dreischarf M, Zander T, Shirazi-Adl A, Puttlitz CM, Adam CJ, Chen CS, Goel VK, Kiapour A, Kim YH, Labus KM, Little JP, Park WM, Wang YH, Wilke HJ, Rohlmann A, Schmidt H",
+    "year": 2014,
+    "journal": "J Biomech 47(8):1757-1766",
+    "doi": "10.1016/j.jbiomech.2014.04.002",
+    "n": 1,
+    "sample": "1 subject (Wilke et al. 2001); one healthy male volunteer with L4-L5 pressure transducer (primary: Wilke H, Neef P, Hinz B, Seidel H, Claes L 2001, Clin Biomech 16 Suppl 1:S111-S126)",
+    "age": "",
+    "sex": "",
+    "height_cm": null,
+    "weight_kg": null
   },
-  {
-   "x": "lateral_bending",
-   "load": "maximal voluntary lateral bending",
-   "mean": 0.59,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 1
+  "protocol": {
+    "summary": "In vivo maximal motions; FE load cases as Table 3 (flexion 1175 N + 7.5 Nm; extension 500 N + 7.5 Nm; LB 700 N + 7.8 Nm; AR 720 N + 5.5 Nm).",
+    "how_to_simulate": [
+      "Apply the Table 3 combined load (compressive follower force + moment on L1)",
+      "Read L4-L5 nucleus pressure",
+      "Compare with the single-subject in vivo value"
+    ],
+    "subject_model": null,
+    "notes": "In vivo, single subject, secondary. Text gives flexion 1.6 MPa explicitly; others digitised. Dreischarf discussion: 1.6 MPa corresponds to ~1900 N compression at L4-L5. Also a MSK target (msk_idp_lumbar) - do not double count with the primary Wilke 2001. Figures in the QUT eprints author version are low-resolution embedded bitmaps (~550x420 px for a 4-panel figure); digitised by pixel analysis of the extracted image against gridlines."
   },
-  {
-   "x": "axial_rotation",
-   "load": "maximal voluntary axial rotation",
-   "mean": 0.63,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 1
-  }
- ],
- "extraction": {
-  "from": "Fig 4a-d (red bars, L4-L5) and Discussion text (1.6 MPa flexion)",
-  "method": "digitised_figure",
-  "uncertainty": "+/-0.02 MPa (flexion +/-0.03 MPa)",
-  "checked": true,
-  "check_notes": "Panels calibrated by frame top (2.5 or 1.2 MPa) and axis row; flexion bar 1.58-1.59 vs text 1.6. Re-read red top rows 76/90/303/298 -> 1.58/0.59/0.59/0.63. | verified 2026-11-12 independent check: OK (Fig 4a-d red bars re-read: 1.6/0.6/0.6/0.64 MPa)"
- },
- "pass_rule": {
-  "template": true,
-  "rule": "|model - in vivo| <= max(0.15 MPa, 25%) (template, single subject)"
- },
- "combine_group": "secondary__invivo__idp_abs__l4_l5__maximal_voluntary",
- "shared_sample_with": [
-  "wilke2001: primary single-subject in vivo dataset (msk_idp_lumbar)"
- ],
- "tags": [
-  "lumbar",
-  "in vivo",
-  "secondary",
-  "IDP",
-  "single subject"
- ]
+  "data": [
+    {
+      "x": "flexion",
+      "load": "maximal voluntary flexion",
+      "mean": 1.59,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": 1,
+      "note": "text: 1.6 MPa"
+    },
+    {
+      "x": "extension",
+      "load": "maximal voluntary extension",
+      "mean": 0.59,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": 1
+    },
+    {
+      "x": "lateral_bending",
+      "load": "maximal voluntary lateral bending",
+      "mean": 0.59,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": 1
+    },
+    {
+      "x": "axial_rotation",
+      "load": "maximal voluntary axial rotation",
+      "mean": 0.64,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": 1
+    }
+  ],
+  "extraction": {
+    "from": "Fig 4a-d (red bars, L4-L5) and Discussion text (1.6 MPa flexion)",
+    "method": "digitised_figure",
+    "uncertainty": "+/-0.02 MPa (flexion +/-0.03 MPa)",
+    "checked": true,
+    "check_notes": "Panels calibrated by frame top (2.5 or 1.2 MPa) and axis row; flexion bar 1.58-1.59 vs text 1.6. Re-read red top rows 76/90/303/298 -> 1.58/0.59/0.59/0.63. | verified 2026-11-12 independent check: OK (Fig 4a-d red bars re-read: 1.6/0.6/0.6/0.64 MPa) | 2026-12-05 audit: Fig 4a-d re-read on the native bitmap against each panel's gridlines: flexion red top row 76 -> 1.58 (text 1.6), extension row 90 -> 0.59, lateral bending row 303 -> 0.59, axial rotation row 297 -> 0.64 MPa (was 0.63; gridline 0.6 at row 301, 91.7 px/MPa). Changed AR 0.63 -> 0.64. | 2026-12-05 full check: Fig 4a-d (p.14, native 525x413 bitmap) re-read at 2x: red bars flexion 1.6 (text p.16: '1.6 MPa'), extension 0.6, lateral bending 0.6, axial rotation ~0.64-0.65 MPa - stored 1.59/0.59/0.59/0.64 agree within +/-0.02 MPa. One subject (p.12: 'measured in one single subject (Wilke et al., 2001)'); reference p.21 Clin Biomech 16 Suppl 1:S111-S126 - named correctly. shared_sample_with: free-text entry replaced by the SpineBench test ids of the same subject (msk_idp_lumbar.wilke2001.*). LABEL (flag, not changed): source.short is the secondary paper (Dreischarf 2014; 'Dreischarf 2014a' in the catalog, the kinematics tests use 'Dreischarf 2014b' for the PLoS One paper) while the data belong to Wilke 2001 (one subject); BRIEF3 asks for the original study as the label - needs a decision (relabel source to the original + secondary_source block, as done for fe_idp_invitro.brinckmann1991, or keep as a Dreischarf benchmark)."
+  },
+  "pass_rule": {
+    "template": true,
+    "rule": "|model - in vivo| <= max(0.15 MPa, 25%) (template, single subject)"
+  },
+  "combine_group": "secondary__invivo__idp_abs__l4_l5__maximal_voluntary",
+  "shared_sample_with": [
+    "msk_idp_lumbar.wilke2001.L4L5_full_flexion",
+    "msk_idp_lumbar.wilke2001.L4L5_flex_ext_vs_lumbar_angle",
+    "msk_idp_lumbar.wilke2001.L4L5_lateral_bending_vs_lumbar_angle",
+    "msk_idp_lumbar.wilke2001.L4L5_axial_rotation_vs_lumbar_angle"
+  ],
+  "tags": [
+    "lumbar",
+    "in vivo",
+    "secondary",
+    "IDP",
+    "single subject"
+  ]
 }

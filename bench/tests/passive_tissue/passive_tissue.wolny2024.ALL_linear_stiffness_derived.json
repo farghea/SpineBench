@@ -6,7 +6,9 @@
  "subcategory": "ligament",
  "region": "thoracic",
  "levels": [
-  "Th1-Th12"
+  "Th1-Th12",
+  "Th1-Th6",
+  "Th7-Th12"
  ],
  "condition": "cadaveric (elderly donors)",
  "quantity": {
@@ -20,7 +22,7 @@
   "year": 2024,
   "journal": "J Mech Behav Biomed Mater 151:106404",
   "doi": "10.1016/j.jmbbm.2024.106404",
-  "n": 100,
+  "n": 4,
   "sample": "4 thoracic spines (body donors); 17 ALL, 19 PLL, 31 CL, 17 LF, 16 ISL+SSL bone-ligament-bone samples; human thoracic ligaments Th1-Th12, BLB samples",
   "age": "72-90 y (77.75+-8.26)",
   "sex": "not reported in extracted text",
@@ -28,7 +30,7 @@
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Bone-ligament-bone samples (frozen -20 C, thawed in saline), bones reinforced and potted in PMMA cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to rupture; environmental chamber 36.6 C, >=95% humidity. Failure = point where further elongation gives no force increase. Transition points I/II = start/end of linear region (<1% deviation between polynomial fit and linear approximation).",
+  "summary": "Bone-ligament-bone samples (frozen -20 C, thawed in saline), bones reinforced and potted in epoxy resin (Technovit 3040) in 3D-printed mounting cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to rupture; environmental chamber 36.6 C, >=95% humidity. Failure = point where further elongation gives no force increase. Transition points I/II = start/end of linear region (<1% deviation between polynomial fit and linear approximation).",
   "how_to_simulate": [
    "Model the thoracic ligament as a bone-ligament-bone unit with the measured initial length/width (Table 1)",
    "Apply 5 N preload, then tension at strain rate 0.5 /s to failure",
@@ -77,7 +79,7 @@
   "method": "table",
   "uncertainty": "derived from means; true mean of per-sample slopes may differ",
   "checked": true,
-  "check_notes": "Table values from text layer of publisher PDF (digital, clean); cross-checked row/column alignment manually. DERIVED by extractor: slope between mean transition points I and II."
+  "check_notes": "Table values from text layer of publisher PDF (digital, clean); cross-checked row/column alignment manually. DERIVED by extractor: slope between mean transition points I and II.\n2026-12-05 audit: Recomputed from Table 2 transition points; confirmed.\n2026-12-05 verify: source.n 100 -> 4 (donors): Methods p.2: \"Four human thoracic spines\" (17 ALL, 19 PLL, 31 CL, 17 LF, 16 ISL+SSL samples); 100 was the sum of samples over all five ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: levels [\"Th1-Th12\"] -> [\"Th1-Th12\", \"Th1-Th6\", \"Th7-Th12\"] (data rows include the Th1-Th6 and Th7-Th12 subsystems, Table 2 p.7). Also: all 3 values recomputed from the Table 2 p.7 mean transition points, (F_II-F_I)/(dL_II-dL_I), match to 0.1 N/mm.\n2026-12-05 full check: protocol.summary 'potted in PMMA cups' -> 'potted in epoxy resin (Technovit 3040) in 3D-printed mounting cups' (Methods p.2)."
  },
  "pass_rule": {
   "template": true,

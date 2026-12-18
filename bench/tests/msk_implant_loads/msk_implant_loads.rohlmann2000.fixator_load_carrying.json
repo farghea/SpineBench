@@ -12,7 +12,7 @@
  "quantity": {
   "name": "fixator flexion bending moment while carrying",
   "definition": "ABSOLUTE difference (Nm) and RELATIVE (%) of the maximum fixator flexion bending moment while carrying 5 kg in each hand below the highest value measured for any exercise in the same session",
-  "unit": "Nm / %"
+  "unit": "Nm"
  },
  "source": {
   "short": "Rohlmann 2000",
@@ -21,7 +21,7 @@
   "journal": "J Biomech 33:1099-1104",
   "doi": "10.1016/s0021-9290(00)00075-0",
   "n": 10,
-  "sample": "10 patients (4 M, 6 F) with paired telemeterised internal spinal fixators (same as Rohlmann 1999); 7 carried 10 kg per hand; 5 raised arms with weights",
+  "sample": "10 patients (4 M, 6 F) with paired telemeterised internal spinal fixators (same as Rohlmann 1999); 7 carried 10 kg per hand; 9 raised the outstretched arms (5 with 0, 2.5 and 5 kg; 4 with 0 and 5 kg)",
   "age": "34-72",
   "sex": "4M/6F",
   "height_cm": "157-185",
@@ -347,7 +347,7 @@
    "source": "Rohlmann 2000 Table 1",
    "disc_area_mm2": null
   },
-  "notes": "Paired telemeterised bisegmental internal spinal fixators (modified Dick fixator), 3 force + 3 moment components per side; sign convention: negative axial force = fixator compression, negative Mb,sag = flexion bending moment. Anterior interbody fusion (AIF) with iliac-crest graft performed in a second operation (patients 3,5,7,9,10: only upper bridged disc removed). Figs 1-5 (per-patient loads) not digitised; external lumbar moment from raising arms: ~20 Nm without weight, ~35 / ~50 Nm with 2.5 / 5 kg (authors' estimate)."
+  "notes": "Paired telemeterised bisegmental internal spinal fixators (modified Dick fixator), 3 force + 3 moment components per side; sign convention: negative axial force = fixator compression, negative Mb,sag = flexion bending moment. Anterior interbody fusion (AIF) with iliac-crest graft performed in a second operation (patients 3,5,7,9,10: only upper bridged disc removed). Figs 1-5 (per-patient loads) not digitised; external lumbar moment from raising arms: ~20 Nm without weight, ~35 / ~50 Nm with 2.5 / 5 kg (authors' estimate). Also in the paper (not data rows): the same 0.37-2.3 Nm is 13-61% below the highest moment of the session (n=10); axial fixator compression decreased with carried weight in patients with T11/T12 bridged (5, 7, 10) - qualitative; the authors' model ESTIMATES (not measured) of the extra external lumbar flexion moment when raising straight arms forward: ~20 Nm (no weight), ~35 Nm (2.5 kg in both hands), ~50 Nm (5 kg in both hands)."
  },
  "data": [
   {
@@ -360,64 +360,6 @@
    "median": null,
    "n": 10,
    "unit": "Nm"
-  },
-  {
-   "x": "same, relative",
-   "load": "5 kg per hand",
-   "mean": null,
-   "sd": null,
-   "min": 13,
-   "max": 61,
-   "median": null,
-   "n": 10,
-   "unit": "% below the highest moment"
-  },
-  {
-   "x": "axial fixator compression with carried weight in patients with T11/T12 bridged (5, 7, 10)",
-   "load": "5-20 kg",
-   "mean": null,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 3,
-   "note": "decreased (negative change) - qualitative"
-  },
-  {
-   "x": "authors' estimate: additional external lumbar flexion moment when raising straight arms forward, no weight",
-   "load": "arms anteverted",
-   "mean": 20,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": null,
-   "unit": "Nm",
-   "note": "model estimate in the paper, not measured"
-  },
-  {
-   "x": "same with 2.5 kg in both hands",
-   "load": "2.5 kg",
-   "mean": 35,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": null,
-   "unit": "Nm",
-   "note": "estimate"
-  },
-  {
-   "x": "same with 5 kg in both hands",
-   "load": "5 kg",
-   "mean": 50,
-   "sd": null,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": null,
-   "unit": "Nm",
-   "note": "estimate"
   }
  ],
  "extraction": {
@@ -425,7 +367,7 @@
   "method": "text",
   "uncertainty": "text values only",
   "checked": true,
-  "check_notes": "Re-read Results. Most data are in figures (not digitised)."
+  "check_notes": "Re-read Results. Most data are in figures (not digitised). | 2026-12-05 audit: verified against new_downloads/Rohlmann2000JB.pdf Results pp.1101-1102 and Table 1: all values match; source.sample corrected from '5 raised arms with weights' to 9 patients raising the arms (5 with 0/2.5/5 kg, 4 with 0/5 kg) (Methods/Results p.1101) | 2026-12-05 full check: kept only the measured flexion-moment row (0.37-2.3 Nm, n=10, 5 kg per hand, verified against the Results text). Moved to protocol.notes: the % row (13-61% below the session maximum; different unit), the qualitative axial-force row (no number), and the 20/35/50 Nm rows (authors' estimates of the external lumbar moment, a different quantity, not measured). quantity.unit 'Nm / %' -> 'Nm'."
  },
  "pass_rule": {
   "template": true,

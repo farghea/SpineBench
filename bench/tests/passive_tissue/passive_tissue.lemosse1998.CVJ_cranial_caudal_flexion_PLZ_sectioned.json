@@ -23,14 +23,14 @@
   "journal": "Eur Spine J 7:16-23",
   "doi": "10.1007/s005860050021",
   "n": 9,
-  "sample": "costovertebral functional units (2 vertebrae + rib, first 12 cm of rib) at T1-T2-R2, T5-T6-R6, T9-T10-R10 from 9 fresh cadaveric thoracic cages (bilateral; n per cell 3-14)",
+  "sample": "costovertebral functional units (2 vertebrae + rib, first 12 cm of rib) at T1-T2-R2, T5-T6-R6, T9-T10-R10 from 9 fresh cadaveric thoracic cages (left and right sides; n per cell 3-14 as printed)",
   "age": "61 y mean (39-71)",
-  "sex": "10 M, 1 F (as printed for donor table)",
+  "sex": "8 M, 1 F (Table 1; the text says ten males and one female, which does not match the nine cages)",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Units sterilised (2.5 Mrad beta) and frozen -30 C; vertebrae fixed; light loading disc (109 g) on the rib; mass-pulley moments from +0.6 to -0.6 Nm and back in 0.1 Nm steps about the rib neck axis (torsion), cranial/caudal flexion (Z) and ventral/dorsal flexion (Y); 3-D motion by optoelectronics (Vicon). TRM = range between -0.6 and +0.6 Nm; MLS = motion between -0.1 and +0.1 Nm (low-stiffness zone); PLZ/NLZ = flexibility (deg/Nm) of quasi-linear zones 0.2-0.6 Nm and -0.2 to -0.6 Nm. Lesions: 0 intact, 1 superior costotransverse ligament cut, 2 + lateral, 3 + interosseous.",
+  "summary": "Units sterilised (2.5 Mrad beta) and frozen -30 C; vertebrae fixed; light loading disc (109 g) on the rib; mass-pulley moments from +0.6 to -0.6 Nm and back in 0.1 Nm steps about the rib neck axis (torsion), cranial/caudal flexion (moment about the local Y axis) and ventral/dorsal ('normal') flexion (moment about the local Z axis); 3-D motion by optoelectronics (Vicon). TRM = range between -0.6 and +0.6 Nm; MLS = motion between -0.1 and +0.1 Nm (low-stiffness zone); PLZ/NLZ = flexibility (deg/Nm) of quasi-linear zones 0.2-0.6 Nm and -0.2 to -0.6 Nm. Lesions: 0 intact, 1 superior costotransverse ligament cut, 2 + lateral, 3 + interosseous.",
   "how_to_simulate": [
    "Fix both vertebrae of the costovertebral unit; keep 12 cm of rib",
    "Apply pure moments up to +-0.6 Nm about the rib neck axis (torsion), cranial-caudal and ventral-dorsal axes in 0.1 Nm steps",
@@ -136,7 +136,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Tables 2-4 from text layer, columns aligned (Average, SD per parameter, n). doi not printed. Lesion rows: costotransverse ligaments sectioned successively."
+  "check_notes": "Tables 2-4 from text layer, columns aligned (Average, SD per parameter, n). doi not printed. Lesion rows: costotransverse ligaments sectioned successively.\n2026-12-05 audit: All means, SDs and n re-read from Tables 2-4 (pp.20-21) by automated parse of the PDF text and matched for all 3 levels x 4 lesion states x 4 parameters; source.sex corrected to Table 1.\n2026-12-05 full check: all 432 Table 2-4 cells (mean, SD, n for 3 levels x 4 lesion states x TRM/MLS/PLZ/NLZ in 3 loading modes) re-checked against the p.20-21 page renders: all match. Fixed protocol.summary axis labels: the Methods (p.18: 'ventral-dorsal and cranial-caudal flexion ... moments along the Z axis and the Y axis') and Discussion (p.22: 'ventro-dorsal flexion (Z axis rotation)') give ventral/dorsal = Z and cranial/caudal = Y; the summary had them swapped. Sign conventions (+ = cranial torsion, cranial flexion, ventral flexion) confirmed from Results p.19-21. Units deg (TRM, MLS) and deg/Nm (PLZ, NLZ = flexibility, kept as flexibility, not converted to stiffness)."
  },
  "pass_rule": {
   "template": true,

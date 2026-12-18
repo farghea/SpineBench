@@ -18,7 +18,7 @@
     "Fix the caudal end; apply the load to the cranial end (pure moment, axial or follower compression, or shear), sweeping the listed input.",
     "Read nucleus pressure at the disc centre (hydrostatic pressure of the nucleus, MPa).",
     "idp = absolute pressure; idp_change = rise above the stated reference state; idp_rel = % of your intact value.",
-    "Report every output as one curve over the sweep; slopes (kPa/N, kPa/Nm) as one number read from the same run."
+    "Report every output as one curve over the sweep; slopes (MPa/kN, MPa/Nm) as one number read from the same run."
   ],
   "inputs": [
     {
@@ -70,14 +70,14 @@
     {
       "key": "idp_load_slope",
       "label": "IDP vs axial load slope",
-      "unit": "kPa/N",
-      "definition": "Slope of IDP vs applied axial or follower force over the stated range (kPa/N)"
+      "unit": "MPa/kN",
+      "definition": "Slope of IDP vs applied axial or follower force over the stated range (MPa/kN)"
     },
     {
       "key": "idp_moment_slope",
       "label": "IDP vs moment slope",
-      "unit": "kPa/Nm",
-      "definition": "Slope of IDP vs applied moment from 0 to 5 Nm, 400 N follower (kPa/Nm)"
+      "unit": "MPa/Nm",
+      "definition": "Slope of IDP vs applied moment from 0 to 5 Nm, 400 N follower (MPa/Nm)"
     }
   ],
   "studies": [
@@ -86,7 +86,7 @@
       "short": "Heuer 2007b",
       "year": 2007,
       "n": 8,
-      "sample": "8 human L4-L5 FSUs (same as Heuer 2007a), no preload",
+      "sample": "same specimens as Heuer 2007a; no radiographic disc degeneration (grade <2, Mimura); 8 human cadaveric L4-L5 FSUs (4 M, 4 F) evaluated; 1 M + 1 F excluded for early failure; n=3 at 10 Nm for w/oFC..w/oALL",
       "doi": "10.1016/j.jbiomech.2006.03.016",
       "secondary": false,
       "loading": "Load control, pure moments 1-10 N·m (flexion, extension) at 1°/s; no preload (500 N for 15 min beforehand); 2.5 cycles, last evaluated; L4-L5 FSUs"
@@ -96,7 +96,7 @@
       "short": "Rohlmann 2001a",
       "year": 2001,
       "n": 7,
-      "sample": "7 four-segment lumbar spines (4 L1-L5, 3 T12-L4)",
+      "sample": "human cadaver lumbar spines, fresh-frozen, ligaments/capsules intact; 7 specimens (4 L1-L5, 3 T12-L4 four-segment spines)",
       "doi": "10.1007/s005860100295",
       "secondary": false,
       "loading": "Load control, pure moments ±3.75 N·m (FE, LB, AR) at 1.7°/s; no preload; 3 cycles, 3rd evaluated; 4-segment L1-L5 / T12-L4 spines"
@@ -106,7 +106,7 @@
       "short": "Popovich 2013",
       "year": 2013,
       "n": 8,
-      "sample": "8 lumbosacral spines (7 L1-S, 1 L3-S), L4-L5 measured",
+      "sample": "8 specimens (7 L1-sacrum, 1 L3-sacrum); measurements at L4-L5; 8 fresh-frozen human lumbosacral spines (7 L1-S, 1 L3-S) without gross deformity or major degeneration",
       "doi": "10.1016/j.spinee.2013.04.011",
       "secondary": false,
       "loading": "Load control, pure moments ±10 N·m (FE, LB, AR) at 1°/s; no preload; 5 preconditioning + 3 cycles, 2nd analysed; L1-sacrum spines (L4-L5 disc)"
@@ -116,7 +116,7 @@
       "short": "Schultz 1979",
       "year": 1979,
       "n": 42,
-      "sample": "42 lumbar FSUs from 23 cadavers, 400 N preload",
+      "sample": "42 lumbar motion segments from 24 fresh lumbar spine sections (Methods p.46; 16 segments from 10 F and 26 from 13 M, i.e. 23 donors as printed - the paper does not resolve 24 vs 23); posterior elements removed in the first 18; human cadaver lumbar FSUs L1-L2 to L4-L5 (levels pooled; 3 segments from a Marfan donor, 1 herniated disc), degeneration grade 0-4",
       "doi": "10.1115/1.3426223",
       "secondary": false,
       "loading": "Load control, static moments 4.7 and 10.6 N·m by weights (FE, LB, AR) on a 400 N axial preload; read 15 s after each step; lumbar FSUs"
@@ -126,7 +126,7 @@
       "short": "Wilke 2020b",
       "year": 2020,
       "n": 30,
-      "sample": "30 thoracic FSUs (T1-T2 to T11-T12) with rib stumps, 19 donors",
+      "sample": "human cadaver thoracic FSUs, fresh-frozen, rib stumps 20-30 mm, costovertebral joints kept; 30 FSUs from 19 donors (every level T1-T2 to T11-T12, >=1 per level)",
       "doi": "10.3389/fbioe.2020.00614",
       "secondary": false,
       "loading": "Load control, pure moments to 7.5 N·m (FE, LB at 1°/s; AR 0.5°/s); no preload; 3.5 cycles, 3rd evaluated; thoracic FSUs T1-T12 with rib stumps"
@@ -136,7 +136,7 @@
       "short": "Anderson 2016",
       "year": 2016,
       "n": 8,
-      "sample": "8 T1-T12 spines with rib cage, follower 0-600 N",
+      "sample": "human cadaver T1-T12 thoracic spines with rib cage, fresh-frozen; 8 specimens (8 T1-T12 thoracic spines with intact rib cage); a few discs without useful pressure excluded (number not stated)",
       "doi": "10.1016/j.jbiomech.2016.02.038",
       "secondary": false,
       "loading": "Load control, static follower load 0, 200, 400, 600 N; no moment; T1-T12 with rib cage (intact, then ribs cut); IDP at T4-T5 and T8-T9"
@@ -146,7 +146,7 @@
       "short": "Anderson 2018",
       "year": 2018,
       "n": 7,
-      "sample": "same T1-T12 rib cage spines, 7 analysed, 400 N follower",
+      "sample": "human cadaver T1-T12 thoracic spines with rib cage (same specimens as Anderson 2016); 7 specimens analysed (8 tested; 1 excluded)",
       "doi": "10.1016/j.jbiomech.2017.10.005",
       "secondary": false,
       "loading": "Displacement control at 1°/s to ±5 N·m pure moment (FE, LB, AR); 400 N follower preload; 5 cycles, 3rd analysed; T1-T12 with/without rib cage"
@@ -155,8 +155,8 @@
       "key": "cannella2008",
       "short": "Cannella 2008",
       "year": 2008,
-      "n": 6,
-      "sample": "6 lumbar disc-only units (DS1, T12-L1 to L4-L5)",
+      "n": 12,
+      "sample": "12 cadaveric anterior column units in two data sets of 6 (DS1: 2 T12-L1, 2 L2-L3, 2 L4-L5; DS2: L1-L2, L2-L3, L3-L4, 3 L4-L5); human cadaver ACUs (posterior elements removed), no severe degeneration",
       "doi": "10.1016/j.jbiomech.2008.04.037",
       "secondary": false,
       "loading": "Load control, axial 150 N tension to 1500 N compression, 5 cycles at 0.1 Hz (5th analysed); no preload; lumbar discs, posterior elements removed"
@@ -166,7 +166,7 @@
       "short": "Frei 2002",
       "year": 2002,
       "n": 12,
-      "sample": "12 thoracolumbar FSUs (11 T12-L1, 1 L1-L2)",
+      "sample": "human cadaver thoracolumbar FSUs, no degeneration observed; 12 specimens (11 T12-L1, 1 L1-L2 FSUs)",
       "doi": "10.1016/S0736-0266(02)00058-X",
       "secondary": false,
       "loading": "Load control, 500 N at 50 N/s with 10 s hold: axial, ±20 mm eccentric compression, or AP shear; no preload; T12-L1 FSUs"
@@ -176,7 +176,7 @@
       "short": "Steffen 1998",
       "year": 1998,
       "n": 16,
-      "sample": "16 L1-S1 spines, L3-L4 disc instrumented",
+      "sample": "human cadaver lumbar L1-S1 spines (L1-L2 and L5-S1 fused with screws), Thompson grade II (13) / III (3); 16 specimens (L1-S1 spines; L3-L4 disc instrumented; 1 grade IV disc excluded per text)",
       "doi": "10.1016/S0268-0033(98)00039-4",
       "secondary": false,
       "loading": "600 N axial compression in imposed postures (upright, 15° flex, 10° ext) with ±10° axial rotation; 300 N for 15 min beforehand; L1-S1 (L3-L4 disc)"
@@ -186,7 +186,7 @@
       "short": "Dennison 2008",
       "year": 2008,
       "n": 5,
-      "sample": "5 lumbar FSUs (3 L4-L5, 1 L2-L3, 1 L1-L2), grade 2-3",
+      "sample": "human cadaver lumbar two-vertebra FSUs, Thompson/Galante grade 2-3; 5 specimens (5 lumbar FSUs: 3 L4-L5, 1 L2-L3, 1 L1-L2)",
       "doi": "10.1016/j.jbiomech.2007.07.015",
       "secondary": false,
       "loading": "Load control, axial compression 0-2000 N at 10 N/s after preconditioning cycles 0-2000 N; no preload; lumbar FSUs (L1-L2, L2-L3, L4-L5)"
@@ -196,7 +196,7 @@
       "short": "Brinckmann & Grootenboer 1991",
       "year": 1991,
       "n": 5,
-      "sample": "5 L4-L5 motion segments; median and range via Dreischarf 2014 Fig 2d",
+      "sample": "5 human cadaveric lumbar segments (L4-L5 per Dreischarf 2014: 'median relationship for fife L4-5 segments'); primary PDF not on disk",
       "doi": "10.1097/00007632-199106000-00008",
       "secondary": true,
       "loading": "Axial compression to 1000 N on L4-L5 motion segments; no bending; quasi-static (per review)"
@@ -1427,8 +1427,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_4_7Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1455,8 +1455,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_10_6Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1483,8 +1483,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_4_7Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1511,8 +1511,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_10_6Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1539,8 +1539,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_4_7Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1567,8 +1567,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_10_6Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1595,8 +1595,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_4_7Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -1623,8 +1623,8 @@
           "max": null,
           "stat": "mean",
           "n": 42,
-          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-          "note": "kPa converted to MPa; n per cell not reported (42 tested, fewer at 10.6 Nm)"
+          "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase_10_6Nm",
+          "note": "n per cell not reported (42 tested, fewer at 10.6 Nm); n = source n (42), rows give no n"
         }
       ]
     },
@@ -2029,7 +2029,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2057,7 +2057,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2085,7 +2085,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2113,7 +2113,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2141,7 +2141,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2169,7 +2169,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2197,7 +2197,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2225,7 +2225,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_intact_follower_idp_abs",
-          "note": "kPa converted to MPa; mean, n <= 8 (some discs excluded); digitised"
+          "note": "mean, n <= 8 (some discs excluded); digitised"
         }
       ]
     },
@@ -2252,7 +2252,7 @@
           "stat": "mean",
           "n": 6,
           "test_id": "fe_idp_invitro.cannella2008.ACU_intact_idp_abs",
-          "note": "kPa converted to MPa; mean (SD) of 6 (DS1)"
+          "note": "mean (SD) of 6 (DS1)"
         }
       ]
     },
@@ -2279,7 +2279,7 @@
           "stat": "mean",
           "n": 42,
           "test_id": "fe_idp_invitro.schultz1979.lumbarFSU_preload400N_idp_abs",
-          "note": "kPa converted to MPa; mean, SD not given"
+          "note": "mean, SD not given; n = source n (42), rows give no n"
         }
       ]
     },
@@ -2441,7 +2441,7 @@
           "stat": "mean",
           "n": 16,
           "test_id": "fe_idp_invitro.steffen1998.L3L4_axial600N_rot10deg_idp_abs_anterior",
-          "note": "kPa to MPa; SD = SEM x 4 (n=16; SEM 91.0 kPa); anterior needle 12 mm deep (13/16 in nucleus)"
+          "note": "SD = SEM x 4 (n=16; SEM 0.091 MPa); anterior needle 12 mm deep (13/16 in nucleus)"
         }
       ]
     },
@@ -2468,7 +2468,7 @@
           "stat": "mean",
           "n": 16,
           "test_id": "fe_idp_invitro.steffen1998.L3L4_axial600N_rot10deg_idp_abs_anterior",
-          "note": "kPa to MPa; SD = SEM x 4 (n=16; SEM 94.1 kPa); anterior needle 12 mm deep (13/16 in nucleus)"
+          "note": "SD = SEM x 4 (n=16; SEM 0.0941 MPa); anterior needle 12 mm deep (13/16 in nucleus)"
         }
       ]
     },
@@ -2495,7 +2495,7 @@
           "stat": "mean",
           "n": 16,
           "test_id": "fe_idp_invitro.steffen1998.L3L4_axial600N_rot10deg_idp_abs_anterior",
-          "note": "kPa to MPa; SD = SEM x 4 (n=16; SEM 103.0 kPa); anterior needle 12 mm deep (13/16 in nucleus)"
+          "note": "SD = SEM x 4 (n=16; SEM 0.103 MPa); anterior needle 12 mm deep (13/16 in nucleus)"
         }
       ]
     },
@@ -2522,7 +2522,7 @@
           "stat": "mean",
           "n": 16,
           "test_id": "fe_idp_invitro.steffen1998.L3L4_axial600N_rot10deg_idp_abs_anterior",
-          "note": "kPa to MPa; SD = SEM x 4 (n=16; SEM 90.5 kPa); anterior needle 12 mm deep (13/16 in nucleus)"
+          "note": "SD = SEM x 4 (n=16; SEM 0.0905 MPa); anterior needle 12 mm deep (13/16 in nucleus)"
         }
       ]
     },
@@ -2657,7 +2657,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_follower_idp_load_slope",
-          "note": "mixed-model estimate, 95% CI 1.04-1.44; intercept 180 kPa"
+          "note": "mixed-model estimate, 95% CI 1.04-1.44; intercept 0.18 MPa"
         }
       ]
     },
@@ -2684,7 +2684,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_follower_idp_load_slope",
-          "note": "mixed-model estimate, 95% CI 0.93-1.35; intercept -3 kPa"
+          "note": "mixed-model estimate, 95% CI 0.93-1.35; intercept -0.003 MPa"
         }
       ]
     },
@@ -2711,7 +2711,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_follower_idp_load_slope",
-          "note": "mixed-model estimate, 95% CI 0.77-1.22; intercept 94 kPa"
+          "note": "mixed-model estimate, 95% CI 0.77-1.22; intercept 0.094 MPa"
         }
       ]
     },
@@ -2738,7 +2738,7 @@
           "stat": "mean",
           "n": 8,
           "test_id": "fe_idp_invitro.anderson2016.T4T5_T8T9_follower_idp_load_slope",
-          "note": "mixed-model estimate, 95% CI 0.86-1.28; intercept 29 kPa"
+          "note": "mixed-model estimate, 95% CI 0.86-1.28; intercept 0.029 MPa"
         }
       ]
     },
@@ -2835,8 +2835,8 @@
           "max": null,
           "stat": "mean",
           "n": 6,
-          "test_id": "fe_idp_invitro.cannella2008.ACU_intact_idp_load_slope",
-          "note": "MPa/kN = kPa/N; mean (SD) of 6"
+          "test_id": "fe_idp_invitro.cannella2008.ACU_intact_idp_load_slope_slope",
+          "note": "mean (SD) of 6 (DS1)"
         }
       ]
     },
@@ -2857,14 +2857,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 47.8,
+          "mean": 0.0478,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_intact_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 21.1 to 75.1; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0211 to 0.0751 MPa/Nm; n=7"
         }
       ]
     },
@@ -2885,14 +2885,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 16.7,
+          "mean": 0.0167,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_intact_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI -1.6 to 35.3; n=7"
+          "note": "mixed-model estimate, 95% CI -0.0016 to 0.0353 MPa/Nm; n=7"
         }
       ]
     },
@@ -2913,14 +2913,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 25.8,
+          "mean": 0.0258,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_intact_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 11.4 to 40.7; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0114 to 0.0407 MPa/Nm; n=7"
         }
       ]
     },
@@ -2941,14 +2941,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 58.3,
+          "mean": 0.0583,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_noribs_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 31.4 to 85.4; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0314 to 0.0854 MPa/Nm; n=7"
         }
       ]
     },
@@ -2969,14 +2969,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 29.2,
+          "mean": 0.0292,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_noribs_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 10.8 to 47.7; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0108 to 0.0477 MPa/Nm; n=7"
         }
       ]
     },
@@ -2997,14 +2997,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 68.8,
+          "mean": 0.0688,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_noribs_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 54.1 to 84.1; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0541 to 0.0841 MPa/Nm; n=7"
         }
       ]
     },
@@ -3025,14 +3025,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 25.2,
+          "mean": 0.0252,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_intact_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 7.2 to 43.5; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0072 to 0.0435 MPa/Nm; n=7"
         }
       ]
     },
@@ -3053,14 +3053,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": -0.5,
+          "mean": -0.0005,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_intact_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI -19.9 to 18.7; n=7"
+          "note": "mixed-model estimate, 95% CI -0.0199 to 0.0187 MPa/Nm; n=7"
         }
       ]
     },
@@ -3081,14 +3081,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 20.1,
+          "mean": 0.0201,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_intact_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 3.8 to 36.3; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0038 to 0.0363 MPa/Nm; n=7"
         }
       ]
     },
@@ -3109,14 +3109,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 27.9,
+          "mean": 0.0279,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_noribs_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 10.4 to 45.5; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0104 to 0.0455 MPa/Nm; n=7"
         }
       ]
     },
@@ -3137,14 +3137,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 0.8,
+          "mean": 0.0008,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_noribs_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI -18.2 to 20.1; n=7"
+          "note": "mixed-model estimate, 95% CI -0.0182 to 0.0201 MPa/Nm; n=7"
         }
       ]
     },
@@ -3165,14 +3165,14 @@
       "refs": [
         {
           "study": "anderson2018",
-          "mean": 45.1,
+          "mean": 0.0451,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 7,
           "test_id": "fe_idp_invitro.anderson2018.T4T5_T8T9_noribs_follower400N_idp_moment_slope",
-          "note": "mixed-model estimate, 95% CI 29.1 to 61.8; n=7"
+          "note": "mixed-model estimate, 95% CI 0.0291 to 0.0618 MPa/Nm; n=7"
         }
       ]
     },
@@ -3193,7 +3193,7 @@
         {
           "study": "brinckmann1991",
           "mean": null,
-          "median": 0.03,
+          "median": 0.05,
           "sd": null,
           "min": null,
           "max": 0.08,
@@ -3249,7 +3249,7 @@
         {
           "study": "brinckmann1991",
           "mean": null,
-          "median": 0.94,
+          "median": 0.95,
           "sd": null,
           "min": 0.66,
           "max": 1.38,
@@ -3266,7 +3266,7 @@
     "One value per condition: Heuer flexion/extension only; Wilke 2020b right bending and left twist (other sides similar).",
     "Popovich is the mean of 9 needle sensors whose position was not confirmed: approximate nucleus pressure."
   ],
-  "agent_prompt": "Use your finite element spine model. Run the 39 simulations in `simulations`. Each gives the specimen (lumbar or thoracic FSU, disc-only unit, multi-segment lumbar spine, or T1-T12 with rib cage), the load type and direction, and the swept input (pure moment in Nm, or compressive / follower force in N). Fix the caudal end, load the cranial end and read the nucleus pressure at the disc centre of each listed level. idp = absolute pressure (MPa); idp_change = rise above the stated reference state; idp_rel = % of your intact value; slope outputs (scalar): pressure vs load (kPa/N) or vs moment (kPa/Nm) over the stated range, read from the same run. Run each simulation once, sweeping the input in `sweep` over all its listed values (start from the unloaded state; a denser curve is fine), and record every listed output. Return one JSON object following answer_format: per simulation id, one curve [[x, y], ...] per output (x = the sweep input; it is read by linear interpolation and listed x values outside your curve fail), or one number where there is no sweep or the output is marked scalar; null where your model cannot run it. Do not tune the model to the reference values.",
+  "agent_prompt": "Use your finite element spine model. Run the 39 simulations in `simulations`. Each gives the specimen (lumbar or thoracic FSU, disc-only unit, multi-segment lumbar spine, or T1-T12 with rib cage), the load type and direction, and the swept input (pure moment in Nm, or compressive / follower force in N). Fix the caudal end, load the cranial end and read the nucleus pressure at the disc centre of each listed level. idp = absolute pressure (MPa); idp_change = rise above the stated reference state; idp_rel = % of your intact value; slope outputs (scalar): pressure vs load (MPa/kN) or vs moment (MPa/Nm) over the stated range, read from the same run. Run each simulation once, sweeping the input in `sweep` over all its listed values (start from the unloaded state; a denser curve is fine), and record every listed output. Return one JSON object following answer_format: per simulation id, one curve [[x, y], ...] per output (x = the sweep input; it is read by linear interpolation and listed x values outside your curve fail), or one number where there is no sweep or the output is marked scalar; null where your model cannot run it. Do not tune the model to the reference values.",
   "answer_format": {
     "lum_unloaded": {
       "idp": {
@@ -3399,17 +3399,17 @@
         "T8-T9": "[[N, MPa], ...]"
       },
       "idp_load_slope": {
-        "T4-T5": "kPa/N",
-        "T8-T9": "kPa/N"
+        "T4-T5": "MPa/kN",
+        "T8-T9": "MPa/kN"
       }
     },
     "compression": {
       "idp": "[[N, MPa], ...]",
-      "idp_load_slope": "kPa/N"
+      "idp_load_slope": "MPa/kN"
     },
     "compression_disc_unit": {
       "idp": "[[N, MPa], ...]",
-      "idp_load_slope": "kPa/N"
+      "idp_load_slope": "MPa/kN"
     },
     "frei_idp": {
       "idp": {
@@ -3450,39 +3450,39 @@
     },
     "noribs_follower": {
       "idp_load_slope": {
-        "T4-T5": "kPa/N",
-        "T8-T9": "kPa/N"
+        "T4-T5": "MPa/kN",
+        "T8-T9": "MPa/kN"
       }
     },
     "thor_intact_fl400": {
       "idp_moment_slope": {
         "flexion": {
-          "T4-T5": "kPa/Nm",
-          "T8-T9": "kPa/Nm"
+          "T4-T5": "MPa/Nm",
+          "T8-T9": "MPa/Nm"
         },
         "extension": {
-          "T4-T5": "kPa/Nm",
-          "T8-T9": "kPa/Nm"
+          "T4-T5": "MPa/Nm",
+          "T8-T9": "MPa/Nm"
         },
         "axial rotation (L/R combined)": {
-          "T4-T5": "kPa/Nm",
-          "T8-T9": "kPa/Nm"
+          "T4-T5": "MPa/Nm",
+          "T8-T9": "MPa/Nm"
         }
       }
     },
     "thor_noribs_fl400": {
       "idp_moment_slope": {
         "flexion": {
-          "T4-T5": "kPa/Nm",
-          "T8-T9": "kPa/Nm"
+          "T4-T5": "MPa/Nm",
+          "T8-T9": "MPa/Nm"
         },
         "extension": {
-          "T4-T5": "kPa/Nm",
-          "T8-T9": "kPa/Nm"
+          "T4-T5": "MPa/Nm",
+          "T8-T9": "MPa/Nm"
         },
         "axial rotation (L/R combined)": {
-          "T4-T5": "kPa/Nm",
-          "T8-T9": "kPa/Nm"
+          "T4-T5": "MPa/Nm",
+          "T8-T9": "MPa/Nm"
         }
       }
     }
@@ -4015,7 +4015,7 @@
     {
       "id": "ribcage_follower",
       "title": "T1-T12 with rib cage, follower load: IDP vs follower",
-      "note": "Slope (kPa/N) read from the same loading curve.",
+      "note": "Slope (MPa/kN) read from the same loading curve.",
       "sweep": "load_n",
       "fixed": {
         "specimen": "T1-T12 with rib cage",
@@ -4058,7 +4058,7 @@
     {
       "id": "compression",
       "title": "Lumbar motion segment, axial compression: IDP vs force",
-      "note": "FSUs and disc units of any lumbar level in one band; the slope (kPa/N) is read from the same curve.",
+      "note": "FSUs and disc units of any lumbar level in one band; the slope (MPa/kN) is read from the same curve.",
       "sweep": "load_n",
       "fixed": {},
       "outputs": [

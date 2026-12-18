@@ -1,0 +1,197 @@
+{
+ "id": "trunk_passive_invivo.mcgill1994.relaxed_trunk_moment_angle_fit_fit_beta",
+ "title": "Passive lumbar torso torque-angle in flexion, extension, axial twist (CW/CCW) and right/left lateral bend: exponential fits, males and females - fit beta",
+ "layer": "property",
+ "category": "trunk_passive_invivo",
+ "subcategory": "passive_moment_angle",
+ "region": "lumbar",
+ "levels": [
+  "lumbar (rib cage/xiphoid relative to pelvis; moment about ~L4/L5)"
+ ],
+ "condition": "relaxed (EMG biofeedback), normal breathing, no belt",
+ "quantity": {
+  "name": "fit exponent beta",
+  "definition": "exponent beta of T = lambda exp(beta*alpha), alpha in deg",
+  "unit": "1/deg"
+ },
+ "source": {
+  "short": "McGill 1994",
+  "authors": "McGill S, Seguin J, Bennett G",
+  "year": 1994,
+  "journal": "Spine 19(6):696-704",
+  "doi": "10.1097/00007632-199403001-00009",
+  "n": 37,
+  "sample": "22 male + 15 female undergraduates, no disabling LBP in the previous year",
+  "age": "M 21.1 (1.2) y; F 20.8 (1.8) y",
+  "sex": "22 M, 15 F",
+  "height_cm": "M 176.9 (6.3); F 164.8 (4.5)",
+  "weight_kg": "M 74.9 (7.6); F 62.3 (8.8)"
+ },
+ "protocol": {
+  "summary": "Flexion/extension: side-lying; lateral bend: supine. Pelvis and lower body strapped to a fixed jig, upper torso (top of head to ~T12) strapped in a 'floating' cradle on precision nylon ball bearings over glass (no resistance to planar translation/rotation); scissor jacks aligned the spine in neutral, foam cushions under waist/knees when needed. Bending moment applied to the cradle by a cable kept normal to the cradle (load cell); moment = force x perpendicular distance to the lateral iliac crest (~L4/L5). Axial rotation: upright standing, rib cage fixed by a restraining harness, torque applied to a rotating platform under the feet. Angle = rib cage (3-SPACE Isotrak sensor over xiphoid) relative to pelvis (source strapped to pelvis), accuracy +-0.3 deg. Audio EMG biofeedback (bilateral L3 erector spinae and external oblique) to relax; trials with prolonged EMG repeated. Torque ramped over ~10 s (peak at 7-8 s) until the subject's tolerance limit. 3 trials x 6 directions (flexion, extension, CW twist, CCW twist, right and left lateral bend) x 3 conditions (normal, held breath at maximal inhalation, leather lifting belt 11 cm posterior / 6.5 cm anterior); condition order fixed (normal, breath hold, belt). Mean raw torque-angle data per sex, direction and condition fitted with T = lambda*exp(beta*alpha) (T in Nm, alpha in deg) from 0 Nm up to the torque still tolerated by half the subjects.",
+  "how_to_simulate": [
+   "Flexion/extension: side-lying; lateral bend: supine; pelvis and lower body fixed, upper torso (to ~T12) on a frictionless cradle (no gravity moment in the bending plane, no compressive preload)",
+   "Axial twist: upright standing, rib cage fixed, pelvis/lower body rotated about the vertical axis",
+   "Set all muscle activations to zero (passive tissues and passive muscle only); no belt, normal breathing",
+   "Impose rib cage-to-pelvis rotation in each of the six directions in steps up to the fitted range (data[].note) and compute the passive resisting moment about L4/L5",
+   "Compare torque at each angle with the sex-matched fitted curve; compare stiffness dT/dalpha"
+  ],
+  "subject_model": {
+   "sex": "M",
+   "age": 21.1,
+   "height_cm": 176.9,
+   "weight_kg": 74.9,
+   "disc_area_mm2": null,
+   "source": "Table 1 male means (female cohort: 20.8 y, 164.8 cm, 62.3 kg)"
+  },
+  "notes": "Fits pass through T = lambda (1.2-2.4 Nm) at alpha = 0, not 0 Nm: the fitted exponential does not describe the toe region near neutral, so compare from ~4 deg on. No between-subject SD or fit error reported (Fig 2 shows large inter-subject scatter: at 30 deg extension torques span ~10-30 Nm). The fitted range differs by direction: Fig 3 plots the fits to 10 Nm (flexion, extension, CCW), 8 Nm (CW) and 18 Nm (lateral bend); Table 4 lists male normal values to 16/22/24/20 deg (flexion/extension/CW/R lateral bend). Fig 4 50%-participation torques (digitised) are higher than these plotted ranges (e.g. extension ~16 Nm vs 10 Nm), so the derived points stop at the more conservative limit. CW/CCW are the twist directions as labelled in the paper (torque applied at the feet with the rib cage fixed); the paper does not map them to left/right trunk rotation. Gender differences in curve shape significant for CW twist-normal (GLM)."
+ },
+ "data": [
+  {
+   "x": "fit coefficient beta",
+   "series": "flexion, male, normal (relaxed)",
+   "mean": 0.11,
+   "sd": null,
+   "n": 22,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "extension, male, normal (relaxed)",
+   "mean": 0.08,
+   "sd": null,
+   "n": 22,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "CW twist, male, normal (relaxed)",
+   "mean": 0.07,
+   "sd": null,
+   "n": 22,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "CCW twist, male, normal (relaxed)",
+   "mean": 0.08,
+   "sd": null,
+   "n": 22,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "right lateral bend, male, normal (relaxed)",
+   "mean": 0.11,
+   "sd": null,
+   "n": 22,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "left lateral bend, male, normal (relaxed)",
+   "mean": 0.11,
+   "sd": null,
+   "n": 22,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "flexion, female, normal (relaxed)",
+   "mean": 0.12,
+   "sd": null,
+   "n": 15,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "extension, female, normal (relaxed)",
+   "mean": 0.08,
+   "sd": null,
+   "n": 15,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "CW twist, female, normal (relaxed)",
+   "mean": 0.09,
+   "sd": null,
+   "n": 15,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "CCW twist, female, normal (relaxed)",
+   "mean": 0.07,
+   "sd": null,
+   "n": 15,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "right lateral bend, female, normal (relaxed)",
+   "mean": 0.11,
+   "sd": null,
+   "n": 15,
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "fit coefficient beta",
+   "series": "left lateral bend, female, normal (relaxed)",
+   "mean": 0.12,
+   "sd": null,
+   "n": 15,
+   "min": null,
+   "max": null,
+   "median": null
+  }
+ ],
+ "extraction": {
+  "from": "Table 1 (p.697, subjects), Table 3 (p.701, coefficients), Fig 3 (p.700, fitted torque ranges), Fig 4 (p.702, participation curves)",
+  "method": "table",
+  "uncertainty": "coefficients as printed (2 decimals; beta rounding to 0.01 alone changes T by up to ~20% at 20 deg); Fig 4 50% torques +-0.5 Nm; Fig 4 min/max +-1 Nm",
+  "checked": true,
+  "check_notes": "Scanned PDF (no text layer): Table 3 re-read from a 300 dpi render. Consistency check: Table 4 k recomputed from Table 3 male normal coefficients (flexion 2 deg: 2.12*0.11*e^0.22 = 0.29 = printed 0.29; extension 2 deg: 0.166 vs 0.17) - Table 4 was computed with unrounded beta. Fig 4 digitised on the 300 dpi render by reading the normal (solid, unmarked) line at the bracketing 2-Nm ticks and interpolating linearly to 50% (flexion 54.7% at 12 Nm / 32% at 14 Nm; extension ~48% at 16 Nm; CW 55% at 10 Nm / 37% at 12 Nm; R bend ~50% at 28 Nm). Only male participation curves (4 directions) are printed; female and CCW / L bend not shown. | 2026-12-05 audit: confirmed against PDF (scanned): normal-condition coefficients vs Table 3 (p.701); derived points recomputed (all within 0.005 Nm); Table 1 subjects (p.697); Fig 4 (p.702) 50%-participation torques re-read on a 250-dpi render (flexion ~12.4, extension ~15.8-15.9, CW ~10.6, R bend ~28 Nm). No change. | 2026-12-05 full check: scanned PDF read from 300-dpi renders: Table 3 (all 72 lambda/beta, p.701), Table 1 subjects, Table 2 significance marks (p.699), Fig 3 torque-axis limits and Fig 4 50%-participation torques (12.4/15.9/10.6/28.1 Nm re-read) correct; every derived point recomputed. quantity.unit 'Nm (coefficients as in data[].unit)' -> 'Nm' (coefficient rows keep Nm and 1/deg). Flag: mixed quantities (coefficients + moments), consider split. | 2026-12-05 final check: split from trunk_passive_invivo.mcgill1994.relaxed_trunk_moment_angle_fit (torque points mixed with fit coefficients and other torque quantities); this part: _fit_beta."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "model passive torque within +-25% of the sex-matched fitted curve between 4 deg and the fitted range limit (no SD reported); torque-angle curve monotonically stiffening in every direction"
+ },
+ "combine_group": "trunk_passive_invivo__passive_moment_angle__lumbar__relaxed__side_lying_supine_standing_deg__fit_beta",
+ "tags": [
+  "lumbar",
+  "in vivo",
+  "human",
+  "passive",
+  "axial rotation",
+  "lateral bending",
+  "sex differences"
+ ],
+ "shared_sample_with": [
+  "trunk_passive_invivo.mcgill1994.stiffness_strain_energy_males_normal",
+  "trunk_passive_invivo.mcgill1994.belt_breath_hold_moment_angle_fit",
+  "trunk_passive_invivo.mcgill1994.flexion_torque_vs_pct_elastic_limit"
+ ]
+}

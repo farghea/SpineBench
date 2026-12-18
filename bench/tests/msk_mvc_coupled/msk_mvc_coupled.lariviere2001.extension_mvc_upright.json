@@ -11,7 +11,7 @@
  "condition": "static maximal trunk extension, upright standing, pelvis and knees fixed",
  "quantity": {
   "name": "peak extension moment (MVC)",
-  "definition": "peak L5/S1 extension moment during a 5 s static extension MVC (reported with negative sign = extension)",
+  "definition": "peak L5/S1 extension moment during a 5 s static extension MVC (reported with negative sign = extension) | 2026-12-05: stored as a positive magnitude (printed -250.7 kept in mean_signed_reported).",
   "unit": "Nm"
  },
  "source": {
@@ -49,12 +49,14 @@
    "x": "extension MVC",
    "component": "primary_extension_moment",
    "sex": "M",
-   "mean": -250.7,
+   "mean": 250.7,
    "sd": 51.3,
    "min": null,
    "max": null,
    "median": null,
-   "n": 14
+   "n": 14,
+   "mean_signed_reported": -250.7,
+   "note": "stored as magnitude (paper sign negative = extension)"
   }
  ],
  "extraction": {
@@ -62,7 +64,7 @@
   "method": "text",
   "uncertainty": "as printed (0.1 Nm)",
   "checked": true,
-  "check_notes": "Re-read Results: 'peak extension moment at L5/S1 reached -250.7 Nm (SD: 51.3 Nm)'."
+  "check_notes": "Re-read Results: 'peak extension moment at L5/S1 reached -250.7 Nm (SD: 51.3 Nm)'. | 2026-12-05 audit: confirmed: Results p.82 \"-250.7 Nm (SD 51.3)\" at L5/S1; sign is the platform My convention (extension negative). Other tests in the same combine_group store positive magnitudes (Lariviere 2009 270 Nm): pool the magnitude 250.7. | 2026-12-05 final check: primary extension moment stored as a positive magnitude so the extension MVC group has one sign convention (printed signed value kept in mean_signed_reported)."
  },
  "pass_rule": {
   "template": true,

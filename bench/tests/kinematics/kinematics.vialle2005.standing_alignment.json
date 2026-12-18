@@ -88,30 +88,40 @@
   {
    "x": "lumbar L1-L5 lordosis",
    "load": null,
-   "mean": -43,
+   "mean": 43,
    "sd": 11.2,
-   "min": -69,
-   "max": -13.6,
+   "min": 13.6,
+   "max": 69,
    "median": null,
    "n": 300,
    "se": 0.65,
    "ci95_low": -44.4,
    "ci95_high": -41.86,
-   "group": "all (110 F, 190 M)"
+   "group": "all (110 F, 190 M)",
+   "mean_signed_reported": -43,
+   "range_signed_reported": [
+    -69,
+    -13.6
+   ]
   },
   {
    "x": "maximum lumbar lordosis",
    "load": null,
-   "mean": -60.2,
+   "mean": 60.2,
    "sd": 10.3,
-   "min": -89,
-   "max": -30,
+   "min": 30,
+   "max": 89,
    "median": null,
    "n": 300,
    "se": 0.6,
    "ci95_low": -61.42,
    "ci95_high": -59.08,
-   "group": "all (110 F, 190 M)"
+   "group": "all (110 F, 190 M)",
+   "mean_signed_reported": -60.2,
+   "range_signed_reported": [
+    -89,
+    -30
+   ]
   },
   {
    "x": "T9 sagittal offset",
@@ -234,50 +244,54 @@
   {
    "x": "lumbar L1-L5 lordosis",
    "load": null,
-   "mean": -46.2,
+   "mean": 46.2,
    "sd": 11,
    "min": null,
    "max": null,
    "median": null,
    "n": 110,
    "group": "female",
-   "p_sex": "<0.001"
+   "p_sex": "<0.001",
+   "mean_signed_reported": -46.2
   },
   {
    "x": "lumbar L1-L5 lordosis",
    "load": null,
-   "mean": -41.4,
+   "mean": 41.4,
    "sd": 11,
    "min": null,
    "max": null,
    "median": null,
    "n": 190,
    "group": "male",
-   "p_sex": "<0.001"
+   "p_sex": "<0.001",
+   "mean_signed_reported": -41.4
   },
   {
    "x": "maximum lumbar lordosis",
    "load": null,
-   "mean": -62,
+   "mean": 62,
    "sd": 10,
    "min": null,
    "max": null,
    "median": null,
    "n": 110,
    "group": "female",
-   "p_sex": "<0.001"
+   "p_sex": "<0.001",
+   "mean_signed_reported": -62
   },
   {
    "x": "maximum lumbar lordosis",
    "load": null,
-   "mean": -59.2,
+   "mean": 59.2,
    "sd": 10.12,
    "min": null,
    "max": null,
    "median": null,
    "n": 190,
    "group": "male",
-   "p_sex": "<0.001"
+   "p_sex": "<0.001",
+   "mean_signed_reported": -59.2
   },
   {
    "x": "T9 sagittal offset",
@@ -405,7 +419,7 @@
   "method": "table",
   "uncertainty": "exact (table)",
   "checked": true,
-  "check_notes": "Re-read Tables I, III, V from layout text. Regressions verified against means (SS=7.3+0.63*54.7=41.8; PT=-7+0.37*54.7=13.2; MLL=-16-1.06*41.2=-59.7)."
+  "check_notes": "Re-read Tables I, III, V from layout text. Regressions verified against means (SS=7.3+0.63*54.7=41.8; PT=-7+0.37*54.7=13.2; MLL=-16-1.06*41.2=-59.7). | 2026-12-05 final check: lumbar lordosis rows (6) stored as positive magnitudes (printed negative values kept in mean_signed_reported) so the group has one sign convention (Hasegawa 2016 prints lordosis positive). | 2026-12-05 final check: lordosis min/max also converted to magnitudes (printed range kept in range_signed_reported)."
  },
  "pass_rule": {
   "template": false,

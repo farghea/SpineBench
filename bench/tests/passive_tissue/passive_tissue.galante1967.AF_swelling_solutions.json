@@ -19,9 +19,9 @@
   "journal": "Acta Orthop Scand 38(Suppl 100):1-91",
   "doi": "10.3109/ort.1967.38.suppl-100.01",
   "n": 40,
-  "sample": "40 anterior AF samples (20 x 5 x 1 mm) from 4 lumbar spines, 10 per solution (study total: 592 samples from 68 autopsy lumbar spines)",
-  "age": "see Table I",
-  "sex": "mixed",
+  "sample": "40 anterior AF samples (20 x 5 x 1 mm) from 4 autopsy lumbar spines (subjects 12, 24, 34, 55, experiment 2), 10 per solution (study total: 592 samples from 68 autopsy lumbar spines)",
+  "age": "25, 38, 46, 63 y (subjects 12, 24, 34, 55; Tables I-II pp.27-29)",
+  "sex": "3 M, 1 F",
   "height_cm": null,
   "weight_kg": null
  },
@@ -38,7 +38,7 @@
   {
    "x": "distilled water",
    "load": "",
-   "mean": 2.393,
+   "mean": 2.396,
    "sd": null,
    "min": null,
    "max": null,
@@ -46,9 +46,11 @@
    "n": 10,
    "original_weight_g": 0.1066,
    "original_se": 0.0054,
-   "swollen_weight_g": 0.2551,
+   "swollen_weight_g": 0.2554,
    "swollen_se": 0.018,
-   "note": "ratio of mean weights computed by extractor"
+   "note": "ratio of mean weights computed by extractor",
+   "original_sd_g": 0.0171,
+   "swollen_sd_g": 0.0569
   },
   {
    "x": "0.9% NaCl",
@@ -63,7 +65,9 @@
    "original_se": 0.002,
    "swollen_weight_g": 0.1824,
    "swollen_se": 0.003,
-   "note": "ratio of mean weights computed by extractor"
+   "note": "ratio of mean weights computed by extractor",
+   "original_sd_g": 0.0063,
+   "swollen_sd_g": 0.0095
   },
   {
    "x": "human plasma",
@@ -78,7 +82,9 @@
    "original_se": 0.0061,
    "swollen_weight_g": 0.1702,
    "swollen_se": 0.009,
-   "note": "ratio of mean weights computed by extractor"
+   "note": "ratio of mean weights computed by extractor",
+   "original_sd_g": 0.0193,
+   "swollen_sd_g": 0.0285
   },
   {
    "x": "Rheomacrodex (10% dextran)",
@@ -93,7 +99,9 @@
    "original_se": 0.002,
    "swollen_weight_g": 0.1927,
    "swollen_se": 0.0066,
-   "note": "ratio of mean weights computed by extractor"
+   "note": "ratio of mean weights computed by extractor",
+   "original_sd_g": 0.0063,
+   "swollen_sd_g": 0.0209
   }
  ],
  "extraction": {
@@ -101,7 +109,7 @@
   "method": "table",
   "uncertainty": "ratio derived from printed means",
   "checked": true,
-  "check_notes": "Table IV read from 150-dpi render (OCR corrected: distilled water original SE 0.0054; NaCl swollen weight 0.1824). Values mean +- SE (n=10 each). Ratio = mean swollen / mean original computed by extractor."
+  "check_notes": "Table IV read from 150-dpi render (OCR corrected: distilled water original SE 0.0054; NaCl swollen weight 0.1824). Values mean +- SE (n=10 each). Ratio = mean swollen / mean original computed by extractor. | 2026-12-05 audit: distilled water swollen weight 0.2551 -> 0.2554 g (Table IV p.42, re-read at 600 dpi) and ratio 2.393 -> 2.396; other 3 rows (weights, SE, n=10) verified. Weights are mean +- SE (Statistical methods p.39). Human AF (4 lumbar spines). | 2026-12-05 full check: all 16 weights/SEs and n=10 re-verified against Table IV p.42 (300 dpi render); ratios recomputed (2.396, 1.794, 1.758, 2.095) and match; added original_sd_g / swollen_sd_g = SE x sqrt(10) for the weights (the SD of the ratio cannot be derived from the printed SEs, so the ratio keeps sd null); source.age/sex filled from Tables I-II (experiment 2 subjects)."
  },
  "pass_rule": {
   "template": true,

@@ -13,7 +13,7 @@
  "condition": "MRI grade <= 3",
  "quantity": {
   "name": "fixed charge density",
-  "definition": "fixed charge density (Table 2)",
+  "definition": "fixed charge density at the reference configuration, c_fc0 = Z_cs c_GAG / M_cs (Eq. 6; c_GAG in mg GAG per ml water, Z_cs = 2, M_cs = 513 g/mol), computed from the average GAG and water content of the tested sample and the adjacent tissue (Table 2 footnote ***; Methods p.5); used as input of the biphasic-swelling fit; mM; mean +- SD (Table 2)",
   "unit": "mM"
  },
  "source": {
@@ -57,7 +57,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "PMC author manuscript Table 2, text layer (mean +- SD). Parameters are per-sample fits of the stated model to measured confined-compression data. Unit conversion: kPa -> MPa (x0.001); k0 1e-4 mm4/(N s) = 1e-16 m4/(N s) -> reported in 1e-15 m4/(N s) (x0.1); original in 'orig'. NP beta and M given without SD (fixed/pooled). n per tissue: AF 18 (PAF 6, OAF 7, IAF 5); NP and CEP 12 each as read from Methods level counts."
+  "check_notes": "PMC author manuscript Table 2, text layer (mean +- SD). Parameters are per-sample fits of the stated model to measured confined-compression data. Unit conversion: kPa -> MPa (x0.001); k0 1e-4 mm4/(N s) = 1e-16 m4/(N s) -> reported in 1e-15 m4/(N s) (x0.1); original in 'orig'. NP beta and M given without SD (fixed/pooled). n per tissue: AF 18 (PAF 6, OAF 7, IAF 5); NP and CEP 12 each as read from Methods level counts. | 2026-12-05 audit: verified against Table 2/3 (PMC author manuscript pp.18-19): mean, SD (average +- standard deviation), unit conversions (kPa->MPa; 1e-4 mm4/(N s) -> 1e-15 m4/(N s)) and n=12 (L1-L2 5, L2-L3 6, L3-L4 1) correct; no change. | 2026-12-05 full check: all values re-verified against Table 2 (p.18) of the PMC author manuscript, text layer and 200 dpi page render (mean, SD, kPa->MPa x0.001, 1e-4 mm4/(N s) -> 1e-15 m4/(N s) x0.1, n), Methods pp.2-3 (14 spines, 43-93 y, 11 M/3 F, grade <= 3, AF L3-L4 PAF 6/OAF 7/IAF 5, NP/CEP L1-L2 5, L2-L3 6, L3-L4 1) and the protocol numbers (p.3); values, unit, n, levels and protocol unchanged. quantity.definition rewritten (was 'fixed charge density (Table 2)') to state the formula, basis and statistic (Eq. 6, p.5). Basis now stated (Table 2 footnote ***). Note: the Results text (p.6) gives FCD 'highest in the NP (317 mM) and lowest in the AF (48.1 mM)', which disagrees with Table 2 (NP 128.7, AF 46.5, CEP 220.1 mM) and with the Discussion (CEP highest); Table 2 kept."
  },
  "pass_rule": {
   "template": true,

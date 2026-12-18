@@ -1,0 +1,151 @@
+{
+ "id": "trunk_passive_invivo.drakecallaghan2008.passive_axial_twist_angle_by_flexion_posture_twist_angle_pct_change",
+ "title": "Passive axial twist in flexed/extended postures (Drake & Callaghan 2008) - % change vs neutral",
+ "layer": "property",
+ "category": "trunk_passive_invivo",
+ "subcategory": "passive_moment_angle",
+ "region": "lumbar",
+ "levels": [
+  "lumbar (pelvis vs thorax)"
+ ],
+ "condition": "passive (relaxed, EMG monitored), 7 flexion-extension postures",
+ "quantity": {
+  "name": "change in peak axial twist angle vs neutral",
+  "definition": "% change of the peak axial twist angle relative to the neutral posture",
+  "unit": "% change vs neutral"
+ },
+ "source": {
+  "short": "Drake & Callaghan 2008",
+  "authors": "Drake JDM, Callaghan JP",
+  "year": 2008,
+  "journal": "Clin Biomech 23:510-519",
+  "doi": "10.1016/j.clinbiomech.2007.12.005",
+  "n": 10,
+  "sample": "10 healthy young males, no LBP in previous year, university population; tested in 2 sessions (morning/afternoon)",
+  "age": "23.3 (2.6) y",
+  "sex": "10 M",
+  "height_cm": 179,
+  "weight_kg": 75.6
+ },
+ "protocol": {
+  "summary": "Kneeling; upper body fixed by an adjustable rigid harness of padded wooden supports (thorax fixed), lower body fixed to a cradle resting on a frictionless table (2500 nylon ball bearings); a force couple via cables/pulleys rotated the lower body (pelvis) to the left until no further rotation with increasing moment (each trial <10 s, mean velocity 28.6 (8.1) deg/s). Axial twist moment computed about the centre of L4/L5 from a load cell; angles from Optotrak clusters on chest and pelvis (lumbar = pelvis vs thorax). Seven starting flexion-extension postures (FEP): neutral kneeling, mild/mid/max flexion, mild/mid/max extension (normalised to max flexion/extension; postures reached 93.2% max flexion and 93.4% max extension). Relaxed: instructed not to activate muscles; 14 EMG channels (bilateral RA, EO, IO, LD, thoracic and lumbar ES) monitored; kneeling effort <1% MVC. 3 trials per posture per session.",
+  "how_to_simulate": [
+   "Model kneeling posture with thorax fixed and pelvis free to rotate axially (frictionless support), lumbar spine pre-set to the flexion/extension posture (fractions of the model's max flexion/extension; mild/mid/max)",
+   "Set all muscle activations to zero (passive tissues and passive muscle only)",
+   "Rotate the pelvis relative to the thorax (left axial twist) until the passive moment about L4/L5 reaches ~83 Nm (mean applied moment) and record the twist angle",
+   "Report peak twist angle (absolute and relative to neutral) and coupled lateral bend; compare per posture"
+  ],
+  "subject_model": {
+   "sex": "M",
+   "age": 23.3,
+   "height_cm": 179,
+   "weight_kg": 75.6,
+   "disc_area_mm2": null,
+   "source": "Methods 2.1 means"
+  },
+  "notes": "Applied end-range moment 82.6 (18.1) Nm, not different between postures."
+ },
+ "data": [
+  {
+   "x": "peak axial twist angle, % change vs neutral",
+   "series": "max flexion",
+   "load": "passive left axial twist to end range (~83 Nm)",
+   "mean": 13.8,
+   "sd": 8.9,
+   "n": 10,
+   "source_detail": "text (13.8%, SD 8.9)",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "% of neutral"
+  },
+  {
+   "x": "peak axial twist angle, % change vs neutral",
+   "series": "mid flexion",
+   "load": "passive left axial twist to end range (~83 Nm)",
+   "mean": 7.1,
+   "sd": 7.0,
+   "n": 10,
+   "source_detail": "digitised Fig 6",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "% of neutral"
+  },
+  {
+   "x": "peak axial twist angle, % change vs neutral",
+   "series": "mild flexion",
+   "load": "passive left axial twist to end range (~83 Nm)",
+   "mean": -0.9,
+   "sd": 6.5,
+   "n": 10,
+   "source_detail": "digitised Fig 6",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "% of neutral"
+  },
+  {
+   "x": "peak axial twist angle, % change vs neutral",
+   "series": "mild extension",
+   "load": "passive left axial twist to end range (~83 Nm)",
+   "mean": -8.4,
+   "sd": 8.3,
+   "n": 10,
+   "source_detail": "digitised Fig 6",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "% of neutral"
+  },
+  {
+   "x": "peak axial twist angle, % change vs neutral",
+   "series": "mid extension",
+   "load": "passive left axial twist to end range (~83 Nm)",
+   "mean": -18.2,
+   "sd": 8.5,
+   "n": 10,
+   "source_detail": "digitised Fig 6",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "% of neutral"
+  },
+  {
+   "x": "peak axial twist angle, % change vs neutral",
+   "series": "max extension",
+   "load": "passive left axial twist to end range (~83 Nm)",
+   "mean": -23.8,
+   "sd": 7.8,
+   "n": 10,
+   "source_detail": "text (-23.8%, SD 7.8)",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "% of neutral"
+  }
+ ],
+ "extraction": {
+  "from": "Fig 6 (p.516) bars mean +- SD; Results text p.515",
+  "method": "digitised_figure",
+  "uncertainty": "+-0.5 % for digitised bars, +-1 % for SDs; text values exact",
+  "checked": true,
+  "check_notes": "Bars read against the zero line and tick-label centres (10.03 px per %); max flexion (13.8) and max extension (-23.8, SD 7.8) digitised values agree with text within 0.1-0.2 %. Mid flexion 7.1 and mid extension -18.2 confirmed by pixel scan. | 2026-12-05 audit: confirmed against PDF: text values (39.4/43.9/30.1 deg; 13.8/-23.8 %; coupled lateral bend 11.4/6.5/4.4 deg, Fig 7 axis in degrees) p.515; digitised Fig 6 bars overlaid on the page render (overlay PNG in R3_audit/A2_invivo_muscle/overlays) - all means and SD caps within +-0.6 %. No change. | 2026-12-05 full check: Fig 6 (p.516) re-digitised (200 dpi, ticks 25..-35 calibrated): mid flex 7.09/6.87, mild flex -1.1/6.0-6.7, mild ext -8.6/8.4, mid ext -18.3/8.5 vs stored 7.1/7.0, -0.9/6.5, -8.4/8.3, -18.2/8.5 (within +-0.5); text values (13.8/8.9, -23.8/7.8, 39.4/8.8, 43.9/8.9, 30.1/7.8, lateral bend 11.4/6.3, 6.5/4.5, 4.4/3.8) correct; Fig 7 axis 'Normalized Lateral Bend (Degrees)' confirms deg. quantity.unit 'mixed (deg, % of neutral)' -> '% change vs neutral' (rows keep their own unit). Flag: mixed quantities (% of neutral and deg rows), consider split. | 2026-12-05 final check: split from trunk_passive_invivo.drakecallaghan2008.passive_axial_twist_angle_by_flexion_posture (deg rows and % change rows); this part: _twist_angle_pct_change."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD; ordering of postures"
+ },
+ "combine_group": "trunk_passive_invivo__passive_axial_twist_angle__lumbar__relaxed_kneeling_thorax_fixed__flexion_extension_postures__twist_angle_pct_change",
+ "tags": [
+  "lumbar",
+  "in vivo",
+  "human",
+  "passive",
+  "axial rotation",
+  "coupling"
+ ],
+ "shared_sample_with": [
+  "trunk_passive_invivo.drakecallaghan2008.passive_axial_twist_stiffness_by_flexion_posture"
+ ]
+}

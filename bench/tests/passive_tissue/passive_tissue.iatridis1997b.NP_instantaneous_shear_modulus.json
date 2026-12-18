@@ -13,8 +13,8 @@
  "condition": "normal / mild / severe degeneration",
  "quantity": {
   "name": "instantaneous shear modulus mu",
-  "definition": "fitted instantaneous elastic shear modulus (stress at t->0+ / strain), relaxation at 0.10 rad",
-  "unit": "kPa"
+  "definition": "instantaneous elastic shear modulus mu of the linear viscoelastic law (proportionality between instantaneous peripheral shear stress sigma(t->0+) and shear strain), fitted per specimen to the stress relaxation at gamma0 = 0.10 rad (torsion, shear stress = torque*a/Ip, shear strain = theta*a/h)",
+  "unit": "MPa"
  },
  "source": {
   "short": "Iatridis 1997b",
@@ -43,8 +43,8 @@
   {
    "x": "normal (grade I)",
    "load": "",
-   "mean": 5.82,
-   "sd": 3.74,
+   "mean": 0.00582,
+   "sd": 0.00374,
    "min": null,
    "max": null,
    "median": null,
@@ -53,8 +53,8 @@
   {
    "x": "mild (grades II-III)",
    "load": "",
-   "mean": 17.1,
-   "sd": 10.1,
+   "mean": 0.0171,
+   "sd": 0.0101,
    "min": null,
    "max": null,
    "median": null,
@@ -63,8 +63,8 @@
   {
    "x": "severe (grades IV-V)",
    "load": "",
-   "mean": 22.5,
-   "sd": 7.8,
+   "mean": 0.0225,
+   "sd": 0.0078,
    "min": null,
    "max": null,
    "median": null,
@@ -76,7 +76,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 read from 200-dpi render (mean +- SD). mu and mu(inf) are parameters of the authors' viscoelastic law fitted per specimen to measured relaxation (not raw measurements). |G*| vs grade only in Fig 1 (not digitised). doi not printed."
+  "check_notes": "Table 1 read from 200-dpi render (mean +- SD). mu and mu(inf) are parameters of the authors' viscoelastic law fitted per specimen to measured relaxation (not raw measurements). |G*| vs grade only in Fig 1 (not digitised). doi not printed. | 2026-12-05 audit: verified Table 1 (p.320) values and group n (7/5/7) from Methods; converted kPa -> MPa. Values are fitted model parameters. | 2026-12-05 full check: Table 1 (p.320, 300-dpi render): mu 5.82+-3.74, 17.1+-10.1, 22.5+-7.8 kPa (mean+-SD) -> 0.00582/0.0171/0.0225 MPa (SD 0.00374/0.0101/0.0078), match; Methods p.318-319: 19 spines, 57+-21.5 y (16-88), one 8 mm specimen per disc (L2-L3 n=1, L3-L4 n=16, L4-L5 n=2), thickness 1.78+-0.35 mm n=19, normal (I) n=7, mild (II-III) n=5, severe (IV-V) n=7; 10% compression, gamma0 0.01 rad 1-100 rad/s, ramps 0.05/0.10/0.15 rad ~25 ms, fit at 0.10 rad, tau2 = 600 s; all match. PDF Iatridis1997JOR.pdf confirmed as J Orthop Res 15:318-322, doi 10.1002/jor.1100150224 = 1997b; quantity.definition clarified (shear stress/strain measure, Methods p.319-320)."
  },
  "pass_rule": {
   "template": true,

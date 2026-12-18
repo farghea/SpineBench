@@ -1,0 +1,83 @@
+{
+ "id": "fe_idp_invitro.cannella2008.ACU_intact_idp_load_slope_stress_ratio",
+ "title": "ACU nucleus pressure / applied axial stress ratio (Cannella 2008)",
+ "layer": "outcome",
+ "category": "fe_idp_invitro",
+ "subcategory": "IDP-load slope",
+ "region": "lumbar",
+ "levels": [
+  "T12-L1",
+  "L2-L3",
+  "L4-L5"
+ ],
+ "condition": "anterior column unit, intact disc (DS1)",
+ "quantity": {
+  "name": "IDP to applied axial stress ratio",
+  "definition": "ratio of nucleus pressure to applied axial stress (force / disc area); mean +/- SD",
+  "unit": "dimensionless"
+ },
+ "source": {
+  "short": "Cannella 2008",
+  "authors": "Cannella M, Arthur A, Allen S, Keane M, Joshi A, Vresilovic E, Marcolongo M",
+  "year": 2008,
+  "journal": "J Biomech 41:2104-2111",
+  "doi": "10.1016/j.jbiomech.2008.04.037",
+  "n": 12,
+  "sample": "12 cadaveric anterior column units in two data sets of 6 (DS1: 2 T12-L1, 2 L2-L3, 2 L4-L5; DS2: L1-L2, L2-L3, L3-L4, 3 L4-L5); human cadaver ACUs (posterior elements removed), no severe degeneration",
+  "age": "DS1 47 ± 19 y (30-64); DS2 49 ± 13 y (26-65)",
+  "sex": "3 M / 3 F per data set",
+  "height_cm": null,
+  "weight_kg": null
+ },
+ "protocol": {
+  "summary": "ACUs potted in Smooth-Cast 300 on a servohydraulic frame (Instron 8874); DS2 in a Spenciner-type pure-moment jig (6-DOF load cell, XY table; ~5% off-axis loads), DS2 displacements corrected for jig stiffness (1700 N/mm, 30 Nm/deg torsion, 10 Nm/deg bending). DS1: preconditioning 50 cycles at 3% disc height (1 Hz), then axial 150 N tension to 1500 N compression, 5 cycles, 0.1 Hz; nucleus pressure needle (14 G, transducer) through the anterior annulus, tip in the nucleus at half the minor-axis length from the outer wall. DS2: preconditioning 50 cycles 50-150 N compression (1 Hz), then separately axial 150 N tension to 1000 N compression and ±7.5 Nm AR, LB, FE, 5 sinusoidal cycles at 0.1 Hz. 5th cycle analysed. Neutral position = midpoint of zero-load positions of loading/unloading; NZ = difference between loading and unloading curves at zero load (Wilke 1998); ROM = maximum displacement/rotation in one direction from neutral.",
+  "how_to_simulate": [
+   "Model a lumbar disc-only unit; fix the inferior body",
+   "Apply 50 N axial compression (and the 0-1400 N load steps for the slope)",
+   "Report nucleus pressure at the needle position (nucleus, half the minor-axis length from the anterior outer wall)"
+  ],
+  "notes": "Resection steps (posterolateral 2 mm automated Nucleotome, under 50 N compression): DS1 intact -> intact with pressure needle -> denucleation 5, 10, 15, 20 min cumulative (dry nucleus removed ~37/60/84/100% of the 20-min amount; 20 min ≈ 0.15 g dry); DS2 intact -> single 20-min denucleation. Values after denucleation are normalised to the same specimen's intact value (relative, not absolute).",
+  "subject_model": null
+ },
+ "data": [
+  {
+   "x": "pressure_to_axial_stress_ratio",
+   "load": "-100..1400 N axial",
+   "mean": 1.58,
+   "sd": 0.14,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6,
+   "level": "DS1 ACUs pooled"
+  }
+ ],
+ "extraction": {
+  "from": "Results 3.1 text",
+  "method": "text",
+  "uncertainty": "as printed",
+  "checked": true,
+  "check_notes": "'1.1±0.2 MPa/kN' and '1.58±0.14 times the axial applied stress' re-read in Results 3.1. | verified 2026-11-12 sign check: OK (Table 2 p4 / Fig 5 p5 images: all quantities are magnitudes or ratios, no negative values; tension load -100 N correctly signed) | 2026-12-05 audit: Results 3.1 p.3: 1.1±0.2 MPa/kN and 1.58±0.14 x applied stress confirmed. No change. | 2026-12-05 full check: Results 3.1 (p.3): '1.1±0.2 MPa/kN' and '1.58±0.14 times the axial applied stress' confirmed (n = 6 ACUs of DS1, Table 1). UNIT: quantity.unit was 'MPa/kN ; ratio' (two quantities in one unit field); set to MPa/kN with a per-row unit, the ratio row is dimensionless. Recommend splitting the ratio row into its own test (it is not an IDP-load slope); group fe_idp_invitro__idp_load_slope__lumbar_pooled__disc_only_acu__compression0_1400n 'units' should read MPa/kN. | 2026-12-05 final check: split from fe_idp_invitro.cannella2008.ACU_intact_idp_load_slope (two quantities: IDP-load slope (MPa/kN) and pressure/stress ratio (dimensionless)); this part: _stress_ratio."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD"
+ },
+ "combine_group": "fe_idp_invitro__idp_stress_ratio__lumbar_pooled__disc_only_acu__compression0_1400n",
+ "shared_sample_with": [
+  "fe_rom_lumbar_fsu.cannella2008.ACU_intact_rom",
+  "fe_rom_lumbar_fsu.cannella2008.ACU_intact_nz",
+  "fe_compression_stiffness.cannella2008.ACU_intact_axial_rom",
+  "fe_compression_stiffness.cannella2008.ACU_intact_axial_nz",
+  "fe_idp_invitro.cannella2008.ACU_intact_idp_abs",
+  "fe_resection_lumbar.cannella2008.ACU_denucleation_axial_rel",
+  "fe_idp_invitro.cannella2008.ACU_denucleation_idp_rel",
+  "fe_resection_lumbar.cannella2008.ACU_denucleation_bending_rel"
+ ],
+ "tags": [
+  "lumbar",
+  "in vitro",
+  "IDP",
+  "disc only"
+ ]
+}

@@ -12,8 +12,8 @@
  "condition": "grade II-III, 500 N preload",
  "quantity": {
   "name": "anterior shear strength (peak load)",
-  "definition": "anterior shear strength (peak load); linear fit 0-150 N of 2nd cycle (strength = peak anterior load in overload)",
-  "unit": "kN"
+  "definition": "anterior shear peak load = maximum shear load recorded during anterior shear overload (0.5 mm/s to 15 mm) under 500 N constant axial compression (Table 1 'Peak load', printed in kN, converted to N)",
+  "unit": "N"
  },
  "source": {
   "short": "Skrzypiec 2013",
@@ -42,7 +42,7 @@
   {
    "x": "LUM-01 L4-L5 (22 y, grade II)",
    "load": "",
-   "mean": 2.5,
+   "mean": 2500.0,
    "sd": null,
    "min": null,
    "max": null,
@@ -52,7 +52,7 @@
   {
    "x": "LUM-02 L4-L5 (27 y, grade II)",
    "load": "",
-   "mean": 3.4,
+   "mean": 3400.0,
    "sd": null,
    "min": null,
    "max": null,
@@ -62,7 +62,7 @@
   {
    "x": "LUM-03 L4-L5 (37 y, grade II)",
    "load": "",
-   "mean": 1.86,
+   "mean": 1860.0,
    "sd": null,
    "min": null,
    "max": null,
@@ -72,7 +72,7 @@
   {
    "x": "LUM-04 L4-L5 (22 y, grade III)",
    "load": "",
-   "mean": 1.88,
+   "mean": 1880.0,
    "sd": null,
    "min": null,
    "max": null,
@@ -82,7 +82,7 @@
   {
    "x": "LUM-05 L2-L3 (37 y, grade III)",
    "load": "",
-   "mean": 2.1,
+   "mean": 2100.0,
    "sd": null,
    "min": null,
    "max": null,
@@ -92,7 +92,7 @@
   {
    "x": "LUM-06 L4-L5 (42 y, grade III)",
    "load": "",
-   "mean": 1.61,
+   "mean": 1610.0,
    "sd": null,
    "min": null,
    "max": null,
@@ -104,9 +104,9 @@
    "load": "",
    "mean": null,
    "sd": null,
-   "min": 1.61,
-   "max": 3.4,
-   "median": 1.99,
+   "min": 1610.0,
+   "max": 3400.0,
+   "median": 1990.0,
    "n": 6
   }
  ],
@@ -115,7 +115,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 from text layer (digital PDF). Median row as printed. Note LUM-06 contributed both an MS (L2-L3) and a DS (L4-L5). doi not printed."
+  "check_notes": "Table 1 from text layer (digital PDF). Median row as printed. Note LUM-06 contributed both an MS (L2-L3) and a DS (L4-L5). doi not printed. | 2026-12-05 audit: all per-specimen values, medians, ages, grades and levels re-verified against Table 1 (p.652-653); 11 male spines 21-42 y, 500 N compressive preload, shear cycles +/-200 N at 50 N/s, stiffness fits 0 to +/-150 N of 2nd cycle, overload 0.5 mm/s (Methods 2.1-2.5); no change | 2026-12-05 audit: converted kN (as printed in Table 1) to N (x1000) for the standard force unit | 2026-12-05 full check: quantity.definition was wrong ('linear fit 0-150 N of 2nd cycle' for a peak load) -> maximum shear load in anterior overload (Methods 2.4-2.5 p.652-653); all per-specimen values, ages, grades, levels and medians re-verified against the Table 1 render (p.653); kN -> N conversion checked; 11 male spines 21-42 y (LUM-06 gave both an MS and a DS); DOI 10.1016/j.jbiomech.2012.11.050 printed on p.651."
  },
  "pass_rule": {
   "template": true,

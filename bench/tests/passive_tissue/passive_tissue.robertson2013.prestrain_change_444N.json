@@ -9,8 +9,8 @@
  "condition": "444 N compressive load on FSU",
  "quantity": {
   "name": "change in pre-strain",
-  "definition": "change in ligament strain (percent points) between unloaded neutral and 444 N compressive load through the centre of rotation",
-  "unit": "%"
+  "definition": "change in ligament pre-strain (engineering strain, fraction) between the unloaded neutral FSU and a 444 N compressive load through the FSU centre of rotation; Table 2 heads it 'Relative changes in pre-strain (percent)' and it is read here as a change in strain (percent points) /100: the paper does not say whether 'relative' means strain points or percent of the pre-strain",
+  "unit": "-"
  },
  "source": {
   "short": "Robertson 2013",
@@ -18,10 +18,10 @@
   "year": 2013,
   "journal": "J Mech Behav Biomed Mater 23:44-52",
   "doi": "10.1016/j.jmbbm.2013.04.004",
-  "n": 71,
-  "sample": "71 ligaments (30 ALL, 27 SSL, 14 ISL) from 3 cadaveric T1-S1 spines; +10 ligaments (4 ALL, 3 ISL, 3 SSL) for the 444 N test; human thoracolumbar ALL, SSL, ISL in situ (neutral posture fixed with pedicle screws/plates)",
-  "age": "29, 42, 73 y",
-  "sex": "2 F, 1 M",
+  "n": 10,
+  "sample": "10 ligaments (4 ALL, 3 ISL, 3 SSL) in single-level FSUs from cadaveric spines (Section 2.2/3, p.46-47; number of donors for this test not stated); the in situ pre-strain tests (Table 1) used 71 ligaments (30 ALL, 27 SSL, 14 ISL) from 3 cadaveric T1-S1 spines; human thoracolumbar ALL, SSL, ISL",
+  "age": "29, 42, 73 y (donors of the Table 1 tests; not stated separately for the 444 N test)",
+  "sex": "not stated for the 444 N test (Table 1 donors: 2 F, 1 M)",
   "height_cm": null,
   "weight_kg": null
  },
@@ -38,8 +38,8 @@
   {
    "x": "ALL vertical direction",
    "load": "",
-   "mean": 1.5,
-   "sd": 1.9,
+   "mean": 0.015,
+   "sd": 0.019,
    "min": null,
    "max": null,
    "median": null,
@@ -48,8 +48,8 @@
   {
    "x": "ALL medial-lateral direction",
    "load": "",
-   "mean": 1.6,
-   "sd": 2.6,
+   "mean": 0.016,
+   "sd": 0.026,
    "min": null,
    "max": null,
    "median": null,
@@ -58,8 +58,8 @@
   {
    "x": "ISL superior-inferior direction",
    "load": "",
-   "mean": 0.3,
-   "sd": 4.7,
+   "mean": 0.003,
+   "sd": 0.047,
    "min": null,
    "max": null,
    "median": null,
@@ -68,8 +68,8 @@
   {
    "x": "ISL dorsal-ventral direction",
    "load": "",
-   "mean": 0.6,
-   "sd": 1.2,
+   "mean": 0.006,
+   "sd": 0.012,
    "min": null,
    "max": null,
    "median": null,
@@ -78,8 +78,8 @@
   {
    "x": "SSL",
    "load": "",
-   "mean": -6.0,
-   "sd": 4.2,
+   "mean": -0.06,
+   "sd": 0.042,
    "min": null,
    "max": null,
    "median": null,
@@ -91,7 +91,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 read from render. Levels of the 10 FSU ligaments not specified per value. doi not printed."
+  "check_notes": "Table 2 read from render. Levels of the 10 FSU ligaments not specified per value. doi not printed.\n2026-12-05 audit: Table 1 and Table 2 (p.48) means, SDs and n re-read and confirmed; 3 human cadaveric spines (29 F, 42 F, 73 M).\n2026-12-05 full check: all 15 values (5 rows mean, SD, n) re-checked against Table 2 p.48 (page render; minus sign on SSL confirmed); values correct, SD. Unit % -> fraction (mean, sd /100); quantity.unit \"%\" -> \"-\"; definition \"change in ligament strain (percent points) between unloaded neutral and 444 N compressive load through the centre of rotation\" -> new text. FLAG: Table 2 title says \"Relative changes in pre-strain (percent)\"; reading these as strain points is an interpretation (not stated in the paper).\n2026-12-05 full check: source.n 71 -> 10: 71 is the number of ligaments of the Table 1 pre-strain tests, not of this test; this test used \"Ten additional ligaments (4 ALL, 3 ISL and 3 SSL)\" (Results p.47); the number of donor spines for the 444 N test is not stated (FLAG), so the specimen count is used. source.sample and source.age reworded to say so.\n2026-12-05 full check: source.sex '2 F, 1 M' -> 'not stated for the 444 N test (Table 1 donors: 2 F, 1 M)' (p.47: the 10 ligaments' donors are not described)."
  },
  "pass_rule": {
   "template": true,

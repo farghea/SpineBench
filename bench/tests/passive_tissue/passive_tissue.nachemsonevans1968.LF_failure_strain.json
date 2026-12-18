@@ -11,8 +11,8 @@
  "condition": "autopsy, mixed ages and disc grades",
  "quantity": {
   "name": "rupture strain",
-  "definition": "strain at rupture relative to resting length (optical extensometer)",
-  "unit": "%"
+  "definition": "nominal engineering strain (fraction) at rupture, optical extensometer on marker pins at the bone-ligament junction (Table 2 \"Rupture strain mean (+-%)\" /100); reference length not stated in the paper",
+  "unit": "-"
  },
  "source": {
   "short": "Nachemson 1968",
@@ -41,8 +41,8 @@
   {
    "x": "case 1 (64 y, F, disc grade 2, separated)",
    "load": "",
-   "mean": 49.6,
-   "sd": 7.1,
+   "mean": 0.496,
+   "sd": 0.071,
    "min": null,
    "max": null,
    "median": null,
@@ -53,8 +53,8 @@
   {
    "x": "case 2 (29 y, M, disc grade 0, separated)",
    "load": "",
-   "mean": 62.5,
-   "sd": 7.5,
+   "mean": 0.625,
+   "sd": 0.075,
    "min": null,
    "max": null,
    "median": null,
@@ -65,8 +65,8 @@
   {
    "x": "case 3 (66 y, M, disc grade 3, separated)",
    "load": "",
-   "mean": 33.0,
-   "sd": 1.0,
+   "mean": 0.33,
+   "sd": 0.01,
    "min": null,
    "max": null,
    "median": null,
@@ -77,20 +77,20 @@
   {
    "x": "case 4 (79 y, M, disc grade 1, separated)",
    "load": "",
-   "mean": 21.6,
+   "mean": 0.216,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "21.6 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "mean of left and right halves; SD printed as \"64\" in Table 2 (probably 6.4, decimal point missing) - not used"
   },
   {
    "x": "case 5 (39 y, F, disc grade 0, separated)",
    "load": "",
-   "mean": 80.0,
-   "sd": 12,
+   "mean": 0.8,
+   "sd": 0.12,
    "min": null,
    "max": null,
    "median": null,
@@ -101,8 +101,8 @@
   {
    "x": "case 6 (58 y, M, disc grade 2, separated)",
    "load": "",
-   "mean": 68.5,
-   "sd": 1.5,
+   "mean": 0.685,
+   "sd": 0.015,
    "min": null,
    "max": null,
    "median": null,
@@ -113,8 +113,8 @@
   {
    "x": "case 7 (73 y, M, disc grade 2, separated)",
    "load": "",
-   "mean": 32.8,
-   "sd": 0.3,
+   "mean": 0.328,
+   "sd": 0.003,
    "min": null,
    "max": null,
    "median": null,
@@ -125,8 +125,8 @@
   {
    "x": "case 8 (54 y, M, disc grade 2, separated)",
    "load": "",
-   "mean": 43.3,
-   "sd": 4.3,
+   "mean": 0.433,
+   "sd": 0.043,
    "min": null,
    "max": null,
    "median": null,
@@ -137,7 +137,7 @@
   {
    "x": "case 9 (29 y, M, disc grade 0, whole)",
    "load": "",
-   "mean": 35.5,
+   "mean": 0.355,
    "sd": null,
    "min": null,
    "max": null,
@@ -149,7 +149,7 @@
   {
    "x": "case 10 (13 y, M, disc grade 0, whole)",
    "load": "",
-   "mean": 41.0,
+   "mean": 0.41,
    "sd": null,
    "min": null,
    "max": null,
@@ -164,7 +164,7 @@
   "method": "table",
   "uncertainty": "as printed (0.1 in original units)",
   "checked": true,
-  "check_notes": "Table 2 read from 200-dpi render. Conversions: 1 kg/cm2 = 0.0980665 MPa; 1 kg = 9.80665 N; original value kept in 'orig'. doi not printed. Case 4 strain SD printed as '64' (decimal point missing; likely 6.4) - left null."
+  "check_notes": "Table 2 read from 200-dpi render. Conversions: 1 kg/cm2 = 0.0980665 MPa; 1 kg = 9.80665 N; original value kept in 'orig'. doi not printed. Case 4 strain SD printed as '64' (decimal point missing; likely 6.4) - left null.\n2026-12-05 audit: Table 2 re-read and confirmed; case 4 SD printed \"21.6+-64\" noted as unreadable.\n2026-12-05 full check: all 37 values (10 cases: orig, mean, sd, n) re-checked against Table 2 p.214 (400-dpi render); values correct; case 4 SD printed \"64\" (no decimal point) kept null as before. Unit % -> fraction (mean, sd /100; orig kept); quantity.unit \"%\" -> \"-\"; quantity.definition \"strain at rupture relative to resting length (optical extensometer)\" -> new text (Methods p.214). The \"+-\" in Table 2 is not defined in the paper (spread over the 2 separated halves, or over repeated readings for the whole ligaments 9-10); it is kept as sd. "
  },
  "pass_rule": {
   "template": true,

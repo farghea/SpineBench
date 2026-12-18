@@ -12,7 +12,7 @@
  "quantity": {
   "name": "average trunk bending stiffness Kb = (ME - MS)/(thetaE - thetaS)",
   "definition": "secant stiffness over each interval (0-10% and quartiles) of the imposed flexion (70% of active lumbar range) during the flexion phase; moment about S1 from the harness-rod load cell",
-  "unit": "Nm/rad"
+  "unit": "Nm/deg"
  },
  "source": {
   "short": "Shojaei 2018",
@@ -42,201 +42,86 @@
    "disc_area_mm2": null,
    "source": "Methods 2.1 (mean of male and female means; derived)"
   },
-  "notes": "Watt 2022 used this baseline as passive flexion stiffness (standing) in its meta-analysis. Muscle relaxation not EMG-verified (EMG not normalised), so treat as upright 'quasi-passive'; separate combine group from side-lying relaxed tests. Same lab/apparatus as Shojaei 2016 and Toosizadeh 2012."
+  "notes": "Muscle relaxation not EMG-verified (EMG not normalised), so treat as upright 'quasi-passive'; separate combine group from side-lying relaxed tests. Same lab/apparatus as Shojaei 2016 and Toosizadeh 2012. Raw back/abdominal EMG (microvolts, Table 1) removed: only normalised EMG is kept."
  },
  "data": [
   {
    "x": "0-10%",
    "x_unit": "interval of 70% lumbar flexion range",
    "series": "baseline, no load in hands",
-   "mean": 50.0,
-   "sd": 28.7,
+   "mean": 0.873,
+   "sd": 0.501,
    "n": 20,
-   "unit": "Nm/rad",
-   "mean_Nm_per_deg": 0.873,
+   "unit": "Nm/deg",
    "min": null,
    "max": null,
-   "median": null
+   "median": null,
+   "mean_Nm_per_rad_reported": 50.0,
+   "sd_Nm_per_rad_reported": 28.7
   },
   {
    "x": "1st quartile (0-25%)",
    "x_unit": "interval of 70% lumbar flexion range",
    "series": "baseline, no load in hands",
-   "mean": 48.4,
-   "sd": 30.1,
+   "mean": 0.845,
+   "sd": 0.525,
    "n": 20,
-   "unit": "Nm/rad",
-   "mean_Nm_per_deg": 0.845,
+   "unit": "Nm/deg",
    "min": null,
    "max": null,
-   "median": null
+   "median": null,
+   "mean_Nm_per_rad_reported": 48.4,
+   "sd_Nm_per_rad_reported": 30.1
   },
   {
    "x": "2nd quartile (25-50%)",
    "x_unit": "interval of 70% lumbar flexion range",
    "series": "baseline, no load in hands",
-   "mean": 57.0,
-   "sd": 37.8,
+   "mean": 0.995,
+   "sd": 0.66,
    "n": 20,
-   "unit": "Nm/rad",
-   "mean_Nm_per_deg": 0.995,
+   "unit": "Nm/deg",
    "min": null,
    "max": null,
-   "median": null
+   "median": null,
+   "mean_Nm_per_rad_reported": 57.0,
+   "sd_Nm_per_rad_reported": 37.8
   },
   {
    "x": "3rd quartile (50-75%)",
    "x_unit": "interval of 70% lumbar flexion range",
    "series": "baseline, no load in hands",
-   "mean": 54.7,
-   "sd": 46.4,
+   "mean": 0.955,
+   "sd": 0.81,
    "n": 20,
-   "unit": "Nm/rad",
-   "mean_Nm_per_deg": 0.955,
+   "unit": "Nm/deg",
    "min": null,
    "max": null,
-   "median": null
+   "median": null,
+   "mean_Nm_per_rad_reported": 54.7,
+   "sd_Nm_per_rad_reported": 46.4
   },
   {
    "x": "4th quartile (75-100%)",
    "x_unit": "interval of 70% lumbar flexion range",
    "series": "baseline, no load in hands",
-   "mean": 91.8,
-   "sd": 40.2,
+   "mean": 1.602,
+   "sd": 0.702,
    "n": 20,
-   "unit": "Nm/rad",
-   "mean_Nm_per_deg": 1.602,
+   "unit": "Nm/deg",
    "min": null,
    "max": null,
-   "median": null
-  },
-  {
-   "x": "0-10%",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline back muscle activity (EMG, not normalised)",
-   "mean": 31.6,
-   "sd": 8.0,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "1st quartile (0-25%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline back muscle activity (EMG, not normalised)",
-   "mean": 30.9,
-   "sd": 9.5,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "2nd quartile (25-50%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline back muscle activity (EMG, not normalised)",
-   "mean": 32.7,
-   "sd": 10.1,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "3rd quartile (50-75%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline back muscle activity (EMG, not normalised)",
-   "mean": 30.0,
-   "sd": 8.6,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "4th quartile (75-100%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline back muscle activity (EMG, not normalised)",
-   "mean": 31.5,
-   "sd": 9.1,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "0-10%",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline abdominal muscle activity (EMG, not normalised)",
-   "mean": 49.5,
-   "sd": 14.1,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "1st quartile (0-25%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline abdominal muscle activity (EMG, not normalised)",
-   "mean": 50.3,
-   "sd": 13.0,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "2nd quartile (25-50%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline abdominal muscle activity (EMG, not normalised)",
-   "mean": 48.6,
-   "sd": 13.6,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "3rd quartile (50-75%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline abdominal muscle activity (EMG, not normalised)",
-   "mean": 49.2,
-   "sd": 13.6,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
-  },
-  {
-   "x": "4th quartile (75-100%)",
-   "x_unit": "interval of 70% lumbar flexion range",
-   "series": "baseline abdominal muscle activity (EMG, not normalised)",
-   "mean": 50.9,
-   "sd": 12.1,
-   "n": 20,
-   "unit": "microvolt",
-   "min": null,
-   "max": null,
-   "median": null
+   "median": null,
+   "mean_Nm_per_rad_reported": 91.8,
+   "sd_Nm_per_rad_reported": 40.2
   }
  ],
  "extraction": {
   "from": "Tables 1-2 (p.167)",
   "method": "table",
-  "uncertainty": "tabulated (0.1 Nm/rad)",
+  "uncertainty": "tabulated (0.1 Nm/rad = 0.0017 Nm/deg)",
   "checked": true,
-  "check_notes": "All values re-read from pdftotext of Tables 1-2 (clean layout); baseline identical in both tables. verified 2026-11-12 independent check: OK (Table 1 baseline stiffness and EMG rows, Nm/deg conversion; n=20)"
+  "check_notes": "All values re-read from pdftotext of Tables 1-2 (clean layout); baseline identical in both tables. verified 2026-11-12 independent check: OK (Table 1 baseline stiffness and EMG rows, Nm/deg conversion; n=20) | 2026-12-05 audit: removed 10 raw EMG rows (back and abdominal muscle activity in microvolts, Table 1) per the EMG rule (only normalised EMG kept); stiffness values confirmed against Tables 1-2 (p.167); removed shared_sample_with -> watt2022 (dropped). | 2026-12-05 final check: Table 1 and Table 2 (p.167) re-read: all 5 means and SDs match. Converted Nm/rad -> Nm/deg (x pi/180 = 0.017453) for mean and SD; reported Nm/rad values kept per row as mean_Nm_per_rad_reported/sd_Nm_per_rad_reported; redundant mean_Nm_per_deg removed."
  },
  "pass_rule": {
   "template": true,
@@ -251,7 +136,6 @@
   "upright"
  ],
  "shared_sample_with": [
-  "trunk_passive_invivo.shojaei2018.load_holding_trunk_bending_stiffness",
-  "trunk_passive_invivo.watt2022.meta_analysis_flexion_stiffness_by_quartile"
+  "trunk_passive_invivo.shojaei2018.load_holding_trunk_bending_stiffness"
  ]
 }

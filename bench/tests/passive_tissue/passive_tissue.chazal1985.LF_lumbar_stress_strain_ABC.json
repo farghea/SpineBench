@@ -8,10 +8,10 @@
  "levels": [
   "L3-L4"
  ],
- "condition": "intact (cadaveric + surgical)",
+ "condition": "intact (cadaveric)",
  "quantity": {
   "name": "stress-strain curve points",
-  "definition": "stress = force / smallest CSA (MPa) vs strain = elongation / resting length between nearest bony insertions (%), at A (end of toe), B (end of linear region), C (apex/rupture); mean of per-specimen Table 3 values computed by the extractor",
+  "definition": "stress = force / smallest CSA (MPa) vs strain = elongation / resting length between nearest bony insertions (engineering strain, fraction dl/L0, as printed in Table 3), at A (end of toe), B (end of linear region), C (apex/rupture); mean of per-specimen Table 3 values computed by the extractor",
   "unit": "MPa"
  },
  "source": {
@@ -20,7 +20,7 @@
   "year": 1985,
   "journal": "J Biomech 18(3):167-176",
   "doi": "10.1016/0021-9290(85)90202-7",
-  "n": 43,
+  "n": 18,
   "sample": "43 whole ligaments from 18 spines (34 from 12 fresh cadavers <24 h post mortem, 30-80 y, mean 53; 9 SSL/ISL from living surgical subjects); human whole spinal ligaments (ALL, PLL, LF, ISL+SSL, ITL), cervical to lumbar; bone clamped",
   "age": "cadavers 30-80 y (mean 53); surgical donors 40-73 y",
   "sex": "not reported",
@@ -51,7 +51,7 @@
   },
   {
    "x": "point A, L3-L4 (cadaver, 60 y)",
-   "x_value": 8.0,
+   "x_value": 0.08,
    "load": "",
    "mean": 1.92,
    "sd": null,
@@ -64,7 +64,7 @@
   },
   {
    "x": "point B, L3-L4 (cadaver, 60 y)",
-   "x_value": 20.0,
+   "x_value": 0.2,
    "load": "",
    "mean": 8,
    "sd": null,
@@ -77,7 +77,7 @@
   },
   {
    "x": "point C, L3-L4 (cadaver, 60 y)",
-   "x_value": 25.0,
+   "x_value": 0.25,
    "load": "",
    "mean": 9,
    "sd": null,
@@ -90,7 +90,7 @@
   },
   {
    "x": "mean point A",
-   "x_value": 8.0,
+   "x_value": 0.08,
    "x_sd": null,
    "load": "",
    "mean": 1.92,
@@ -99,11 +99,11 @@
    "max": 1.92,
    "median": null,
    "n": 1,
-   "note": "mean of specimens above (computed by extractor); x_sd = SD of strain (%)"
+   "note": "mean of specimens above (computed by extractor); x_sd = SD of strain (fraction, dl/L0)"
   },
   {
    "x": "mean point B",
-   "x_value": 20.0,
+   "x_value": 0.2,
    "x_sd": null,
    "load": "",
    "mean": 8.0,
@@ -112,11 +112,11 @@
    "max": 8,
    "median": null,
    "n": 1,
-   "note": "mean of specimens above (computed by extractor); x_sd = SD of strain (%)"
+   "note": "mean of specimens above (computed by extractor); x_sd = SD of strain (fraction, dl/L0)"
   },
   {
    "x": "mean point C",
-   "x_value": 25.0,
+   "x_value": 0.25,
    "x_sd": null,
    "load": "",
    "mean": 9.0,
@@ -125,7 +125,7 @@
    "max": 9,
    "median": null,
    "n": 1,
-   "note": "mean of specimens above (computed by extractor); x_sd = SD of strain (%)"
+   "note": "mean of specimens above (computed by extractor); x_sd = SD of strain (fraction, dl/L0)"
   }
  ],
  "extraction": {
@@ -133,7 +133,7 @@
   "method": "table",
   "uncertainty": "as printed; means derived by extractor",
   "checked": true,
-  "check_notes": "Read from 250-dpi renders of the rotated Table 3; consistent with the existing chazal1985 point-C tests (failure force/elongation/strain means reproduced). Points A/B missing for some surgical ISL+SSL specimens (not printed), so n differs per point. Cervical and C7-T1 rows excluded; T12-L1 counted as lumbar (as in the existing tests)."
+  "check_notes": "Read from 250-dpi renders of the rotated Table 3; consistent with the existing chazal1985 point-C tests (failure force/elongation/strain means reproduced). Points A/B missing for some surgical ISL+SSL specimens (not printed), so n differs per point. Cervical and C7-T1 rows excluded; T12-L1 counted as lumbar (as in the existing tests).\n2026-12-05 audit: Per-specimen values re-read from Table 3 (pp.174-175, 250-dpi rotated renders) and matched for every specimen (level, origin, age, CSA, length, F, dl, stress, strain at A/B/C); extractor summary rows recomputed and confirmed.\n2026-12-05 verify: source.n 43 -> 18 (donors): Materials p.167: \"Forty-three ligaments ... from eighteen spines\" (12 fresh cadavers + living surgical subjects); 43 was the sum over all ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: condition \"intact (cadaveric + surgical)\" -> \"intact (cadaveric)\": every specimen in this test is \"dcd\" (deceased) in Table 3; only the 9 ISL+SSL specimens came from living surgical subjects (Materials p.167, Table 3 footnote); unit % -> fraction for the strain axis (x_value and x_sd /100, incl. origin and mean-point rows); curve.x_unit \"%\" -> \"-\", curve.x_name \"strain\" -> \"engineering strain (fraction, dl/L0)\"; quantity.definition and mean-row notes updated. All 38 values re-checked against Table 3 (pp.174-175, 300- and 450-dpi rotated renders); no other change. Summary rows recomputed (sample SD, ddof=1; stiffness summaries from the 1-decimal per-specimen values)."
  },
  "pass_rule": {
   "template": true,
@@ -151,8 +151,8 @@
   "derived"
  ],
  "curve": {
-  "x_name": "strain",
-  "x_unit": "%",
+  "x_name": "engineering strain (fraction, dl/L0)",
+  "x_unit": "-",
   "y_name": "stress",
   "y_unit": "MPa"
  }

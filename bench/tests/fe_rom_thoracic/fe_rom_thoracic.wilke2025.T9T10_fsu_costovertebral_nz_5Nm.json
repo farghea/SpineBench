@@ -11,24 +11,24 @@
  "condition": "fsu_costovertebral",
  "quantity": {
   "name": "NZ",
-  "definition": "full-range neutral zone, 3rd cycle; median with MAD",
+  "definition": "full-range neutral zone: angle between the two zero-moment crossings of the 3rd-cycle hysteresis, both directions together (Wilke 2025 Fig 2), +/-5 Nm; median with MAD; outliers > 2 SD excluded",
   "unit": "deg"
  },
  "source": {
   "short": "Wilke 2025",
-  "authors": "Wilke HJ, et al. (Ulm in vitro database)",
+  "authors": "Wilke HJ, Kienle A, Werner K, Liebsch C",
   "year": 2025,
   "journal": "JOR Spine 8(1):e70052",
   "doi": "10.1002/jsp2.70052",
   "n": 14,
-  "sample": "pooled Ulm database: T9-T10 monosegmental FSUs with costovertebral joints (FE n=14, LB n=14, AR n=14); thoracic FSU pool 129 FSUs, donors 57 (37-80) y, 49 F/80 M",
+  "sample": "pooled Ulm database: T9-T10 monosegmental FSUs with costovertebral joints (FE n=14, LB n=14, AR n=14); thoracic FSU pool 129 FSUs, donor age 57 (37-80) y median (range), 49 F/80 M counted per FSU (Table 1)",
   "age": "57 (37-80) y median (range), thoracic FSU pool",
-  "sex": "49 F / 80 M (thoracic FSU pool)",
+  "sex": "49 F / 80 M counted per FSU (Wilke 2025 Table 1, 129 thoracic FSUs without rib cage), not donors",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Pooled data collection of Ulm in vitro tests 1995-2024 with standard pure moments (5 Nm thoracic), 1 deg/s, 3.5 cycles, 3rd evaluated; monosegmental thoracic FSUs (sources Liebsch 2020 Spine J and Liebsch 2022 Spine J) prepared with costovertebral and costotransverse joints and >=2 cm of ribs.",
+  "summary": "Pooled data collection of Ulm in vitro tests 1995-2024 with standard pure moments (5 Nm thoracic), 1 deg/s, 3.5 cycles, 3rd evaluated; monosegmental thoracic FSUs (sources Liebsch 2020 Spine J and Liebsch 2022 Spine J) prepared with costovertebral and costotransverse joints and rib stumps (>=2 cm per Liebsch 2022 Spine J; ~1.5 cm per Wilke 2017).",
   "how_to_simulate": [
    "Model the FSU with disc, ligaments, facets and costovertebral/costotransverse joints with ~2 cm rib stumps",
    "Fix caudal vertebra, apply pure moment +/-5 Nm to cranial vertebra, no preload",
@@ -75,9 +75,9 @@
  "extraction": {
   "from": "Fig 3 (thoracic rows)",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.1 deg medians, +/-0.15 deg MAD (automated pixel detection at 300 dpi, 22 px/deg); MAD null where whisker caps hidden",
+  "uncertainty": "+/-0.1 deg medians/ring centres, +/-0.05 deg MAD (22 px/deg; 1 px = 0.045 deg)",
   "checked": true,
-  "check_notes": "Bar ends and ring centres checked visually on zoomed LB/FE crops (e.g. LB T1-T2 ROM 8.35, ring 4.95; FE T1-T2 ROM 8.26); MAD from symmetric cap pairs where both visible, else from the outer cap."
+  "check_notes": "Bar ends and ring centres checked visually on zoomed LB/FE crops (e.g. LB T1-T2 ROM 8.35, ring 4.95; FE T1-T2 ROM 8.26); MAD from symmetric cap pairs where both visible, else from the outer cap. | 2026-12-05 audit: checked every median, MAD and n against Fig 3 (p 10) by pixel analysis of the embedded 2082x1042 raster (22.0 px/deg, gridline-fitted); all medians within 0.07 deg and all MADs within 0.05 deg of stored values (stored values sit ~0.04 deg higher, consistent with measuring from the bar base rather than the 0 gridline; within uncertainty). n per level and direction match the printed n. Fig 3 = median with median absolute deviation (MAD), full range (combined flexion+extension, left+right) at 5 Nm, outliers >2 SD excluded (Methods 2.3). Authors completed; shared_sample_with corrected (Wilke 2017 FSU overlap confirmed via Liebsch 2022). Overlay: R3_audit/A4_thoracic_rom/overlays/wilke2025_fig3_thoracic_overlay.png. | 2026-12-05 full check: re-digitised every NZ bar end and MAD cap on the embedded Fig 3 raster (p 10; 2082x1042, gridline fit 22.0-22.1 px/deg; bar end = centre of the dark end outline, MAD = half the cap-to-cap span): FE 1.19+/-0.48; LB 1.37+/-0.46; AR 1.23+/-0.25. Stored medians within 0.04 deg (stored minus measured -0.01 to +0.09 deg, mean +0.05, i.e. read near the outer edge of the outline; within the stated +/-0.1 deg), MADs within 0.01 deg; kept. n per direction matches the printed n. Full range confirmed (Fig 2: ROM peak to peak, NZ between the zero-moment crossings; caption: combined left+right LB and AR). Age 57 (37-80) y and sex 49/80 checked against Table 1 (sex = FSU counts, field clarified). Fixed: pooled_from author label (Liebsch, Jonas & Wilke 2020 Spine J, not Liebsch & Wilke) and overlap note (its 48 FSUs are inside Liebsch 2022's 95; Fig 3 n = 129 exceeds the 95 of the named sources); ribcage.intact_structures (Liebsch 2020 Spine J FSUs kept whole ribs with sternal portion); shared_sample_with updated now that new_downloads/Liebsch2020SpineJ.pdf exists (same 8 donors as Liebsch & Wilke 2020 Front Bioeng confirmed). Unit deg. Overlay: R3_audit/FULL_F4/work_H2/ov_full_*.png, ov_nz_*.png."
  },
  "pass_rule": {
   "template": true,
@@ -94,7 +94,7 @@
  ],
  "ribcage": {
   "present": false,
-  "intact_structures": "rib heads with costovertebral and costotransverse joints, >=2 cm rib stumps"
+  "intact_structures": "costovertebral and costotransverse joints with at least 2 cm of the ribs (Liebsch & Wilke 2022 Spine J p 1914); the 48 Liebsch 2020 Spine J FSUs (T1-T2, T3-T4 ... T11-T12) kept the adjacent ribs with costal cartilage and their transected sternal portion (Liebsch 2020 Spine J p 489); Wilke 2025 counts all as tested without rib cage"
  },
  "loading": {
   "moment_Nm": 5,
@@ -106,19 +106,23 @@
  },
  "pooled_from": [
   {
-   "study": "Liebsch & Wilke 2020 Spine J (Liebsch 2020b)",
+   "study": "Liebsch, Jonas & Wilke 2020 Spine J 20:488-498 (Wilke 2025 Table 3 'Liebsch et al. (2020b)' [63])",
    "n": "8 per level",
-   "levels": "T1-T2, T3-T4, T5-T6, T7-T8, T9-T10, T11-T12"
+   "levels": "T1-T2, T3-T4, T5-T6, T7-T8, T9-T10, T11-T12",
+   "note": "8 male donors (40-68 y); these 48 FSUs are the 5-Nm series (donors 26-33) of Liebsch & Wilke 2022 Spine J (p 1914, ref [11]), so they are contained in the next entry, not additive"
   },
   {
    "study": "Liebsch & Wilke 2022 Spine J",
    "n": "11/4/13/4/11/4/13/4/14/4/13 for T1-T2..T11-T12",
-   "levels": "T1-T2..T11-T12"
+   "levels": "T1-T2..T11-T12",
+   "note": "95 FSUs from 33 donors (15 F/18 M, 37-80 y) = 47 FSUs of donors 1-25 from Wilke 2017 (7.5 Nm, re-evaluated at 5 Nm) + the 48 Liebsch 2020 Spine J FSUs. Fig 3 prints 129 FSUs (FE), so 34 FSUs come from sources Wilke 2025 does not name"
   }
  ],
  "shared_sample_with": [
-  "fe_rom_thoracic.liebsch2022spinej (same FSUs)",
-  "fe_rom_thoracic.liebsch2020spinej (same FSUs)",
-  "fe_resection_thoracic.liebsch2020.*_monoseg_with_ribs_rom_5Nm (same FSUs as Liebsch 2020 Spine J)"
+  "fe_rom_thoracic.liebsch2022spinej.* (Wilke 2025 Table 3 lists Liebsch & Wilke 2022 Spine J as a source of these FSUs)",
+  "fe_rom_thoracic.wilke2017.* (Liebsch 2022 Spine J p 1914-1915: 47 of its 95 FSUs = donors 1-25 of the Wilke 2017 test series [ref 17], originally loaded to 7.5 Nm and re-evaluated at 5 Nm)",
+  "Liebsch, Jonas & Wilke 2020 Spine J 20:488-498 (Wilke 2025 Table 3 'Liebsch et al. 2020b' [63]; n=8 FSUs at each of T1-T2, T3-T4, T5-T6, T7-T8, T9-T10, T11-T12; no SpineBench test; PDF now in new_downloads/Liebsch2020SpineJ.pdf)",
+  "fe_resection_thoracic.liebsch2020.*_monoseg_with_ribs_rom_5Nm and *_fsu_no_ribs_rom_5Nm (confirmed with the Spine J 2020 PDF: its 8 donors have the same BMD, body height and BMI as Liebsch & Wilke 2020 Front Bioeng Table 1, and its two states, FSU with ribs then ribs removed, are steps 3-4 of that study; same FSUs at this level)",
+  "fe_rom_thoracic.wilke2025.*_ribcage_intact_rom_5Nm (same 8 donors: their C7-L1 rib cage specimens, Liebsch & Wilke 2020 Front Bioeng [59], are in the rib cage pool)"
  ]
 }

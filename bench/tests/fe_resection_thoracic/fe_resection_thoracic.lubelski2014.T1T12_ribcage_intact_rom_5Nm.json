@@ -11,7 +11,7 @@
  "condition": "ribcage_intact",
  "quantity": {
   "name": "ROM",
-  "definition": "global T1-T12 rotation range (bilateral, full range) at peak +/-5 Nm, robot-controlled pure moment, ISB coordinate system",
+  "definition": "global T1-T12 rotation range (bilateral, full range) at peak +/-5 Nm, robot-controlled pure moment, ISB coordinate system; full range inferred (paper: ROM at peak moment in FE, bilateral LB and bilateral AR; summing of both directions not stated explicitly, magnitudes consistent with full range)",
   "unit": "deg"
  },
  "source": {
@@ -75,7 +75,7 @@
   "method": "table",
   "uncertainty": "as printed (0.01 deg)",
   "checked": true,
-  "check_notes": "Parsed from text layer; global T8-T9 values identical in Lubelski Tables 2 and 4, intrinsic in Tables 3 and 5."
+  "check_notes": "Parsed from text layer; global T8-T9 values identical in Lubelski Tables 2 and 4, intrinsic in Tables 3 and 5. | 2026-12-05 audit: Tables 2-3 (p.2219-2220) and Tables 4-5 re-checked: no change. T7-T11 intrinsic n=7, T1-T12 global n=10 confirmed (Results p.2219). Different specimens from Healy 2014 (10 vs 9 donors, different demographics). | 2026-12-05 full check: all 9 values (mean, SD, n) confirmed character by character against Lubelski 2014 Table 2 p.2220 (and Table 4 p.2221) on a 200 dpi render (+/- read as \"6\" in the text layer; unit deg, no conversion); n, 5 Nm, levels, step order confirmed. Changes: resection.sequence relabelled from the paper Methods (typo \"TT4-T5\"/\"TT8-T9\" removed; facetectomy/costotransversectomy extent as in Methods p.2217-2218); quantity.definition: noted that full range is inferred."
  },
  "pass_rule": {
   "template": true,
@@ -106,10 +106,10 @@
   "step_name": "Intact",
   "sequence": [
    "intact",
-   "laminectomy T8-T9 (TT8-T9 levels, SIL removed)",
-   "+ unilateral (right) facetectomy T8-T9",
-   "+ unilateral costotransversectomy (transverse process, pedicle, 3-4 cm rib with its articulations)",
-   "(+ pedicle screw fusion - not extracted)"
+   "laminectomy of T8 and T9 (laminae and SIL removed; inferior 20-30% of the T7 spinous process removed)",
+   "+ right facetectomy T8-T9 (complete resection of the T8 inferior and T9 superior articular processes)",
+   "+ unilateral costotransversectomy (T9 transverse process, pedicle and 3-4 cm of rib with its articulations to the vertebral column)",
+   "(+ pedicle screw fusion T7-T11 - not extracted)"
   ],
   "cumulative": true
  },

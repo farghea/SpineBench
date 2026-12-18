@@ -94,13 +94,13 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Re-read from text layer (Table 2 columns aligned by layout)."
+  "check_notes": "Re-read from text layer (Table 2 columns aligned by layout). | 2026-12-05 audit: all values match Tables 2-3 and the 2 Nm values in the text; NZ rows are full range, EZ rows one side (NZ + 2*EZ = ROM, e.g. LB 4.5 + 2*9.4 = 23.3). Specimens: 7 white male donors, true ribs 1-10 and sternum kept, floating ribs and intercostal muscles removed. No change. | 2026-12-05 full check: verified character by character against Table 2 (300 dpi render, p 2064) and Table 3 ranges (p 2065): flexion 7.7 (3.4), extension 9.6 (3.7), FE 17.3 (7.0) 8.0-25.8, LB 23.3 (8.4) 11.2-35.7, AR 26.3 (12.2) 13.3-44.6. LB/AR are total cycles (Results 3.1); FE_total = flexion + extension. Source: 7 white male donors, 71 (7) y, 59-82 (Table 1); T1-T12 with true ribs 1-10, sternum, discs and ligaments only (floating ribs and muscles removed). Mean (SD), n=7. No change. | 2026-12-05 final check: combine_group fe_rom_thoracic__rom__t1_t12__ribcage_intact__5nm -> fe_rom_thoracic__rom__t1_t12__true_ribs_sternum__5nm (different rib cage state: true ribs and sternum only)."
  },
  "pass_rule": {
   "template": true,
   "rule": "|model-mean| <= 1 SD"
  },
- "combine_group": "fe_rom_thoracic__rom__t1_t12__ribcage_intact__5nm",
+ "combine_group": "fe_rom_thoracic__rom__t1_t12__true_ribs_sternum__5nm",
  "tags": [
   "thoracic",
   "in vitro",

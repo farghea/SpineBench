@@ -13,8 +13,8 @@
  "condition": "intact FSU",
  "quantity": {
   "name": "IDP-load slope",
-  "definition": "slope of nucleus pressure (FBG, centre of nucleus) vs axial compressive force, per specimen (mean±SD of the regression across repeats)",
-  "unit": "kPa/N"
+  "definition": "slope of nucleus pressure (FBG, centre of nucleus) vs axial compressive force, per specimen (mean±SD of the regression across repeats). Paper unit kPa/N = MPa/kN (numerically identical).",
+  "unit": "MPa/kN"
  },
  "source": {
   "short": "Dennison 2008",
@@ -34,7 +34,7 @@
   "how_to_simulate": [
    "Model the FSU with both endplates fully bonded to rigid plates; constrain to pure axial compression.",
    "Apply 0-2000 N axial compression quasi-statically.",
-   "Report slope of nucleus (centre) pressure vs compressive force (kPa/N) over the linear range; compare per level/specimen."
+   "Report slope of nucleus (centre) pressure vs compressive force (MPa/kN) over the linear range; compare per level/specimen."
   ],
   "subject_model": null,
   "notes": "Table 1 also gives disc grade (2-3) and major disc diameter 51-63 mm. Abstract prints L1-L2 FBG sensitivity as 0.702±0.043 kPa/N but Table 1 gives 0.705±0.043; Table value used (mean 0.902 kPa/N in text matches Table values)."
@@ -116,7 +116,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "All 5 values, SDs, r2 re-read from Table 1; mean of five = 0.903 vs text 0.902 kPa/N."
+  "check_notes": "All 5 values, SDs, r2 re-read from Table 1; mean of five = 0.903 vs text 0.902 kPa/N. | 2026-12-05 audit: Table 1 (p.3) re-read: all values (FBG mean±SD, r2; strain-gauge sensors 1 and 2), levels, sex-age confirmed; n=5 FSUs. Unit relabelled kPa/N -> MPa/kN (numerically identical). Added shared_sample_with (same 5 FSUs measured with FBG and strain-gauge sensors)."
  },
  "pass_rule": {
   "template": true,
@@ -130,5 +130,8 @@
   "compression",
   "IDP slope",
   "sensor method"
+ ],
+ "shared_sample_with": [
+  "fe_idp_invitro.dennison2008.lumbarFSU_compression_idp_load_slope_straingauge"
  ]
 }

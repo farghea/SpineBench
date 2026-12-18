@@ -35,7 +35,7 @@
    "Report nominal stress (force / undeformed area) vs gauge nominal strain"
   ],
   "subject_model": null,
-  "notes": "x_value = nominal strain (fraction), as plotted (no conversion needed). Symbols = measured data; solid lines in the figure are the cubic fits and were not read. Curves end at the last plotted point (not necessarily failure)."
+  "notes": "x_value = nominal strain (fraction), as plotted (no conversion needed). Symbols = measured data; solid lines in the figure are the cubic fits and were not read. Curves end at the last plotted point (not necessarily failure). Stress = axial force / undeformed cross-sectional area (nominal, 1st Piola-Kirchhoff); strain = change in gauge-mark length / initial gauge length (engineering strain), p.455."
  },
  "data": [
   {
@@ -891,7 +891,7 @@
   "method": "digitised_figure",
   "uncertainty": "strain +/-0.002, stress +/-0.02 MPa (+/-0.01 MPa for PI)",
   "checked": true,
-  "check_notes": "Native scan image (photograph of the printed page, ~1 deg rotated). Axes calibrated on tick marks: x ticks 0.04/0.08/0.12/0.16/0.20 (spacing 144-149 px, slightly non-uniform, interpolated piecewise), y ticks 0.5-2.5 MPa (106.2 px per 0.5 MPa); rotation (y axis tilt 0.0174 rad) and residual x-axis curvature (<=3.6 px) corrected. Symbol centres found by blob detection (filled symbols: morphological opening; open symbols: enclosed holes) and re-plotted on the figure as an overlay - all crosses fall on symbol centres. Points omitted where symbols merge: AO below 2.7 % strain (hidden in the fit line and other symbols), two pairs of merged AI squares (near 3.4 % and 8.1 %). PI points at 1.0 % and 2.0 % are partly covered squares (+/-0.01 MPa). Origin (0,0) added (0.1 N tare). One specimen per region (n=1 each)."
+  "check_notes": "Native scan image (photograph of the printed page, ~1 deg rotated). Axes calibrated on tick marks: x ticks 0.04/0.08/0.12/0.16/0.20 (spacing 144-149 px, slightly non-uniform, interpolated piecewise), y ticks 0.5-2.5 MPa (106.2 px per 0.5 MPa); rotation (y axis tilt 0.0174 rad) and residual x-axis curvature (<=3.6 px) corrected. Symbol centres found by blob detection (filled symbols: morphological opening; open symbols: enclosed holes) and re-plotted on the figure as an overlay - all crosses fall on symbol centres. Points omitted where symbols merge: AO below 2.7 % strain (hidden in the fit line and other symbols), two pairs of merged AI squares (near 3.4 % and 8.1 %). PI points at 1.0 % and 2.0 % are partly covered squares (+/-0.01 MPa). Origin (0,0) added (0.1 N tare). One specimen per region (n=1 each). | 2026-12-05 audit: independent overlay on Fig 4 (p.455) native scan, axes calibrated on ticks with baseline tilt correction (overlays/passive_tissue.ebara1996.AF_circ_stress_strain_typical.png): all points fall on or within ~0.002 strain of the AO/AI/PO/PI symbols; four series kept separate; specimen = one grade I, 28-y L3-L4 disc (caption). No value change. | 2026-12-05 full check: independent overlay of all 83 stored points on Fig 4 (p.455) native scan with my own tick calibration (overlays/H5_ebara1996_fig4_overlay.png): every point on its symbol within ~0.001 strain / ~0.015 MPa (residual offset from a slightly different rotation correction), four series separate; specimen = grade I, 28 y, L3-L4 (caption). Not every plotted symbol is stored (merged symbols omitted, as noted). No change."
  },
  "pass_rule": {
   "template": true,

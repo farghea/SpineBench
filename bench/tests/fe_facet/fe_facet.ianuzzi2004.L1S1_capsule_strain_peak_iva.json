@@ -1,0 +1,125 @@
+{
+ "id": "fe_facet.ianuzzi2004.L1S1_capsule_strain_peak_iva",
+ "title": "L1-S1 maximum intervertebral angle at 40 mm T12 displacement",
+ "layer": "outcome",
+ "category": "fe_facet",
+ "subcategory": "facet capsule strain",
+ "region": "lumbar",
+ "levels": [
+  "L1-L2",
+  "L2-L3",
+  "L3-L4",
+  "L4-L5",
+  "L5-S1"
+ ],
+ "condition": "intact ligamentous spine, displacement-controlled",
+ "quantity": {
+  "name": "intervertebral angle",
+  "definition": "maximum mean intervertebral angle per level at 40 mm T12 displacement (Table 1; signed as printed: negative = flexion/right bending direction in the paper convention); means over 7 specimens",
+  "unit": "deg"
+ },
+ "source": {
+  "short": "Ianuzzi 2004",
+  "authors": "Ianuzzi A, Little JS, Chiu JB, Baitner A, Kawchuk G, Khalsa PS",
+  "year": 2004,
+  "journal": "Spine J 4:141-152",
+  "doi": "10.1016/j.spinee.2003.07.008",
+  "n": 7,
+  "sample": "7 specimens (human ligamentous T12-sacrum); 7 unembalmed human ligamentous lumbar spines T12-sacrum, superficial tissue incl. multifidus insertions removed, capsules intact",
+  "age": "mean 50 +- 12.96 (range 38-64)",
+  "sex": "6 M, 1 F",
+  "height_cm": null,
+  "weight_kg": null
+ },
+ "protocol": {
+  "summary": "DISPLACEMENT-CONTROLLED (not pure moment): sacrum potted in epoxy with L3/L4 endplates horizontal; horizontal displacement of T12 by 10, 20, 30, 40 mm at 10 mm/s via a linear actuator coupled through a force transducer and U-shaped collar (no moment at the point of application); flexion, extension, left and right bending; 10 cycles per trial, 3 min recovery between trials; L5-S1 moments kept < 10 Nm (max mean joint moment -4.8 Nm extension, 2.8 Nm flexion at L5-S1). IVA by biaxial inclinometers on adjacent vertebral bodies; capsule plane strains from 3x3 (or 3x2) IR marker arrays (1.16 mm radius) tracked by 2 CCD cameras, 3D-corrected 2D isoparametric method; principal strains organised as maximum (E1, positive) and minimum (E2, negative).",
+  "how_to_simulate": [
+   "Fix the sacrum; apply a horizontal force at T12 (no moment at the application point) so that T12 translates 40 mm anteriorly (flexion), posteriorly (extension) or laterally (left/right bending)",
+   "Report intervertebral angle at each level (L1-L2 ... L5-S1) and facet capsule surface maximum/minimum principal strains (Lagrangian, in-plane) on the left and right capsules"
+  ],
+  "subject_model": null,
+  "notes": "Mean strains vs displacement per level and side are in Figs 6-7 and IVA/moment vs displacement in Figs 3-5; these overlapping-marker line plots were not digitised in this pass. SDs at each displacement are tabulated inside Figs 6-7. Capsules appeared preloaded in neutral; negative E2 interpreted as relaxation, not compression."
+ },
+ "data": [
+  {
+   "x": "ROM_IVA_max",
+   "load": "T12 40 mm, right bending",
+   "mean": -6.77,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7,
+   "level": "L1-L2",
+   "quantity": "max IVA (deg), Table 1"
+  },
+  {
+   "x": "ROM_IVA_max",
+   "load": "T12 40 mm, left bending",
+   "mean": 5.44,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7,
+   "level": "L2-L3",
+   "quantity": "max IVA (deg), Table 1"
+  },
+  {
+   "x": "ROM_IVA_max",
+   "load": "T12 40 mm, right bending",
+   "mean": -6.0,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7,
+   "level": "L3-L4",
+   "quantity": "max IVA (deg), Table 1; text gives 6.6 deg max LB at L3-L4"
+  },
+  {
+   "x": "ROM_IVA_max",
+   "load": "T12 40 mm, flexion",
+   "mean": -4.54,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7,
+   "level": "L4-L5",
+   "quantity": "max IVA (deg), Table 1"
+  },
+  {
+   "x": "ROM_IVA_max",
+   "load": "T12 40 mm, extension",
+   "mean": 5.18,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7,
+   "level": "L5-S1",
+   "quantity": "max IVA (deg), Table 1"
+  }
+ ],
+ "extraction": {
+  "from": "Results text pp.146-149; Table 1; Fig 5 caption",
+  "method": "table",
+  "uncertainty": "exact as printed; values are means at the largest displacement, no SD given with them",
+  "checked": true,
+  "check_notes": "All values re-read from text/Table 1. Inconsistencies kept as printed: Table 1 L3-L4 max IVA RB -6.0 vs Discussion 'maximum IVA during lateral bending at L3-L4 (6.6 degrees)'; Fig 5 caption IVA 4.7 at L5-S1 extension vs Table 1 5.18. | 2026-12-05 audit: all strains confirmed against Results text pp.146-148 (11.0, 7.7, 7.5, 14.6, 8.6, 7.9, 9.4, 6.1 % strain) and Table 1; IVA magnitudes match Table 1 (Table prints magnitudes only; the signs stored here are assigned from the text convention: flexion and right bending negative). Moments 4.8/2.8 Nm from Fig 5 caption. n=7, age 50+-12.96 (38-64), 6 M/1 F confirmed. No change. | 2026-12-05 full check: all 19 values re-read from Results text pp.145-149, Table 1 (p.149) and Fig 5 caption (p.146): strains 0.110/0.077/0.075/0.146/0.140/0.086/0.079/0.094/0.061/0.050/0.090/0.086, IVA 6.77/5.44/6.0/4.54/5.18 deg, moments 4.8/2.8 Nm all correct; n=7, age, sex correct. Unit field 'strain (-) / deg' replaced by a per-row 'unit' (fraction / deg / Nm) because the test mixes three quantities (strain, IVA, joint moment). Flag: one test holds three different quantities; scoring should use the strain rows only or the test should be split. | 2026-12-05 final check: split from fe_facet.ianuzzi2004.L1S1_capsule_strain_peak (three quantities in one test: strain (fraction), IVA (deg), joint moment (Nm)); this part: _iva."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "indicative: model capsule principal strain of correct sign and within +-50% of the reported mean at matched IVA"
+ },
+ "combine_group": "fe_facet__iva_max__l1_s1__intact_displacement_control__t12_40mm",
+ "tags": [
+  "lumbar",
+  "in vitro",
+  "facet capsule",
+  "strain",
+  "displacement control",
+  "human"
+ ]
+}

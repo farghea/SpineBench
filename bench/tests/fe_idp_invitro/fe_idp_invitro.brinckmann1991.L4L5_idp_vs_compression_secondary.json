@@ -1,6 +1,6 @@
 {
  "id": "fe_idp_invitro.brinckmann1991.L4L5_idp_vs_compression_secondary",
- "title": "Nucleus pressure vs axial compression, 5 lumbar segments (Brinckmann & Grootenboer 1991, via Dreischarf 2014)",
+ "title": "L4-L5 nucleus pressure vs axial compression, 5 lumbar segments (median and range)",
  "layer": "outcome",
  "category": "fe_idp_invitro",
  "subcategory": "IDP vs compression (secondary)",
@@ -15,7 +15,7 @@
   "unit": "MPa"
  },
  "source": {
-  "short": "Brinckmann 1991 (via Dreischarf 2014)",
+  "short": "Brinckmann 1991",
   "authors": "Brinckmann P, Grootenboer H",
   "year": 1991,
   "journal": "Spine 16(6):641-646",
@@ -54,7 +54,7 @@
    "sd": null,
    "min": null,
    "max": 0.08,
-   "median": 0.03,
+   "median": 0.05,
    "n": 5,
    "force_N": 0,
    "level": "L4-L5",
@@ -79,7 +79,7 @@
    "sd": null,
    "min": 0.66,
    "max": 1.38,
-   "median": 0.94,
+   "median": 0.95,
    "n": 5,
    "force_N": 1000,
    "level": "L4-L5"
@@ -90,16 +90,15 @@
   "method": "digitised_figure",
   "uncertainty": "+/-0.02 MPa (1 px = 0.013 MPa)",
   "checked": true,
-  "check_notes": "Re-read 2026-11-13 on the native bitmap: x frame cols 324 = 0 N, 532 = 1000 N (300 N at col 386); y row 350 = 0 MPa, 76 px/MPa (gridlines every 19 px = 0.25 MPa). Red bar at 300 N rows 315-335 -> 0.20-0.46 MPa, marker rows 325-328 -> 0.31; red bar at 1000 N rows 245-300 -> 0.66-1.38 MPa. Same as the earlier verified test (0.31 [0.20, 0.46], 0.94 [0.66, 1.38]). Owner targets fe.json 'comp.L2L3.idp_300N.fig2d' 0.3 [0.19, 0.47] and 'comp.L2L3.idp_1000N.fig2d' 0.95 [0.65, 1.4]: same values within 0.02 MPa, i.e. the owner re-plotted this Dreischarf range; the 'L2L3' label there is the owner's model level, not the specimens' level."
+  "check_notes": "Re-read 2026-11-13 on the native bitmap: x frame cols 324 = 0 N, 532 = 1000 N (300 N at col 386); y row 350 = 0 MPa, 76 px/MPa (gridlines every 19 px = 0.25 MPa). Red bar at 300 N rows 315-335 -> 0.20-0.46 MPa, marker rows 325-328 -> 0.31; red bar at 1000 N rows 245-300 -> 0.66-1.38 MPa. Same as the earlier verified test (0.31 [0.20, 0.46], 0.94 [0.66, 1.38]). Owner targets fe.json 'comp.L2L3.idp_300N.fig2d' 0.3 [0.19, 0.47] and 'comp.L2L3.idp_1000N.fig2d' 0.95 [0.65, 1.4]: same values within 0.02 MPa, i.e. the owner re-plotted this Dreischarf range; the 'L2L3' label there is the owner's model level, not the specimens' level. | 2026-12-05 audit: Re-checked against Dreischarf 2014 Fig 2d (native 552x415 bitmap; frame rows 235.5 = 1.5 MPa, 350.5 = 0 MPa; cols 324 = 0 N, 532 = 1000 N): ranges 0.20-0.46 (300 N), 0.66-1.38 (1000 N), max 0.08 (0 N) and medians confirmed within ±0.02 MPa (overlay F1a_brinckmann1991_via_dreischarf2014_fig2d_overlay.png). Study label changed from \"Brinckmann 1991 (via Dreischarf 2014)\" to \"Brinckmann 1991\"; title no longer names the secondary source. The ORIGINAL paper (Spine 16:641) is not on disk: level, n, and values could NOT be checked against it. | 2026-12-05 audit (lead reconciliation with fe_model_comparison.dreischarf2014 duplicate): intensity-weighted centroid of the black median markers in Dreischarf 2014 Fig 2d (native bitmap, frame rows 235.5=1.5 MPa, 350.5=0 MPa) gives 0.046 MPa at 0 N and 0.950 MPa at 1000 N; medians changed 0.03->0.05 (0 N) and 0.94->0.95 (1000 N), both within the stated +/-0.02 MPa. 300 N median 0.31 confirmed. | 2026-12-05 audit: combine_group changed from secondary__fe_idp_invitro__idp_abs__l4_l5__intact__compression (which lists only the Dreischarf 2014 duplicate) to fe_idp_invitro__idp_abs__l4_l5__intact__compression0_1000n. | 2026-12-05 full check: Dreischarf 2014 Fig 2d (p.11 native bitmap) re-read independently: ranges 0.20-0.46 (300 N), 0.66-1.38 (1000 N), max 0.085 (0 N); median markers 0.046 / 0.31 / 0.95 MPa - all as stored. FLAG: the original paper (Brinckmann & Grootenboer 1991, Spine 16:641-646) is not on disk, so n = 5, the level (L4-L5), the loads and the values come only from the Dreischarf re-plot and could not be checked against the original; the label names the original while every number is secondary (secondary_source block kept). shared_sample_with: removed a free-text entry (not a test id). DUPLICATE of fe_model_comparison.dreischarf2014.L4L5_invitro_idp_compression_secondary (same figure, different group). | 2026-12-05 final check: kept as the single copy; duplicate Dreischarf 2014 secondary test dropped."
  },
  "pass_rule": {
   "template": true,
   "rule": "min <= model <= max at 300 and 1000 N"
  },
- "combine_group": "secondary__fe_idp_invitro__idp_abs__l4_l5__intact__compression",
+ "combine_group": "fe_idp_invitro__idp_abs__l4_l5__intact__compression0_1000n",
  "shared_sample_with": [
-  "fe_model_comparison.dreischarf2014.L4L5_invitro_idp_compression_secondary",
-  "brinckmann1991: primary (Spine 16:641), not on disk"
+  "fe_model_comparison.dreischarf2014.L4L5_invitro_idp_compression_secondary"
  ],
  "tags": [
   "lumbar",

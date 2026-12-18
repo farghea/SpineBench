@@ -46,7 +46,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 2.7,
+   "median": 2.6,
    "n": 8
   },
   {
@@ -56,7 +56,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 2.6,
+   "median": 2.7,
    "n": 8
   },
   {
@@ -76,7 +76,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 8.1,
+   "median": 7.9,
    "n": 8
   },
   {
@@ -103,15 +103,15 @@
  "extraction": {
   "from": "Figs 3-5",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.3 deg (pixel measurement at 200 dpi, 5.2 px/deg, bar borders; raster figure)",
+  "uncertainty": "+/-0.15 deg (1 px = 0.13 deg)",
   "checked": true,
-  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %)."
+  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %). | 2026-12-05 audit: all medians re-digitised from the embedded Fig 3-5 rasters by pixel analysis (bar end vs fitted gridlines; overlay overlays/liebsch2018_fig*_overlay.png in R3_audit/A4_thoracic_rom). Corrected: LB_right -> AR_right (ipsilateral) 8.1->7.9. Range whiskers not extracted (whisker ends inside hatched bars not reliably readable). | 2026-12-05 full check: re-digitised from the embedded Fig 4-5 raster (gridline fit, ~7.8 px/deg; bar end measured both from the fitted zero and as bar length from its own base border; best estimate = mean of the two, changed only where the stored value was >=0.095 deg off). Changed LB_left -> extension 2.7 -> 2.6 (Fig 4 top-left FE row: 2.63/2.56) and LB_right -> extension 2.6 -> 2.7 (Fig 4 top-right: 2.72/2.67); with these values the FL reductions are -66 %/-79 %, matching the text (-67 %/-80 %), the old pair gave -70 %/-73 %. Confirmed: LB_left -> AR_left 8.0 (8.01/7.97), LB_right -> AR_right 7.9 (7.87/7.92), AR_left -> LB_right 4.2 (4.27/4.21), AR_right -> LB_left 4.1 (4.14/4.22). Directions checked on the figure row labels: secondary AR in LB is ipsilateral, secondary LB in AR contralateral, secondary FE in LB is extension on both sides (Results text agrees). Values are one primary direction each (one-side, median n=8). | 2026-12-05 final check: combine_group fe_rom_thoracic__coupled_rom__t1_t12__ribcage_intact__5nm -> fe_rom_thoracic__coupled_rom__t1_t12__ribcage_intact__5nm__per_direction (per-direction coupled rotation, not full range)."
  },
  "pass_rule": {
   "template": true,
   "rule": "model within [min,max] of specimens (median as target)"
  },
- "combine_group": "fe_rom_thoracic__coupled_rom__t1_t12__ribcage_intact__5nm",
+ "combine_group": "fe_rom_thoracic__coupled_rom__t1_t12__ribcage_intact__5nm__per_direction",
  "tags": [
   "thoracic",
   "in vitro",

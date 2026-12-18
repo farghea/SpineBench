@@ -11,7 +11,7 @@
  "condition": "intact",
  "quantity": {
   "name": "ROM",
-  "definition": "L1-L2 intervertebral rotation at 7.5 Nm (FL-EX total; LB and AR one side), quasi-static, mean +- SD, n=6",
+  "definition": "L1-L2 intervertebral rotation at 7.5 Nm (FL-EX total; LB and AR one side), quasi-static, mean +- SD, n=6. The paper (p.2648) gives 'mean ROM' of the T12-L2 specimens without naming the level; L1-L2 is assumed because the study measured L1-L2 facet loads (unverified)",
   "unit": "deg"
  },
  "source": {
@@ -30,7 +30,7 @@
  "protocol": {
   "summary": "T12-L2 specimens, end vertebrae potted in fixture cups; pure moments 7.5 Nm in FL, EX, right/left AR, right/left LB (standard flexibility test, Crawford 1995): 3 preconditioning cycles at peak load, then quasi-static 1.5 Nm increments to 7.5 Nm, each held 45 s; no preload; facet capsules intact.",
   "how_to_simulate": [
-   "Fix L2; apply pure moments to T12, no preload",
+   "Fix L2 and potted T12 end vertebra; apply pure moments to T12, no preload (T12-L2 specimen)",
    "Apply 7.5 Nm in FL/EX, LB and AR",
    "Report L1-L2 rotation: flexion+extension total, lateral bending and axial rotation one side"
   ],
@@ -42,34 +42,37 @@
    "x": "flexion_extension_total",
    "load": "7.5 Nm",
    "mean": 7.2,
-   "sd": 0.6,
+   "sd": 0.61,
    "min": null,
    "max": null,
    "median": null,
    "n": 6,
-   "level": "L1-L2"
+   "level": "L1-L2",
+   "note": "flexion + extension summed (FL-EX)"
   },
   {
    "x": "lateral_bending",
    "load": "7.5 Nm",
    "mean": 3.6,
-   "sd": 1.2,
+   "sd": 1.21,
    "min": null,
    "max": null,
    "median": null,
    "n": 6,
-   "level": "L1-L2"
+   "level": "L1-L2",
+   "note": "one side (paper: unilateral LB)"
   },
   {
    "x": "axial_rotation",
    "load": "7.5 Nm",
    "mean": 1.3,
-   "sd": 0.6,
+   "sd": 0.61,
    "min": null,
    "max": null,
    "median": null,
    "n": 6,
-   "level": "L1-L2"
+   "level": "L1-L2",
+   "note": "one side (paper: unilateral AR)"
   }
  ],
  "extraction": {
@@ -77,13 +80,13 @@
   "method": "text",
   "uncertainty": "exact",
   "checked": true,
-  "check_notes": "Read from rendered page (pdftotext had garbled +- and degree signs)."
+  "check_notes": "Read from rendered page (pdftotext had garbled +- and degree signs). | 2026-12-05 audit: values 7.2+-0.6 (FL-EX total), 3.6+-1.2 (unilateral LB), 1.3+-0.6 (unilateral AR) confirmed (p.2648). Added caveat that the paper does not state the level of the ROM (L1-L2 assumed). Flexibility protocol: 3 preconditioning cycles then quasi-static 1.5 Nm steps held 45 s, no preload (follower load only in the later stiffness test). | 2026-12-05 audit: combine_group fe_rom_lumbar_fsu__rom__l1_l2__intact__7_5nm -> fe_rom_lumbar_fsu__rom_mixed_sided__l1_l2__intact__7_5nm_quasistatic: Sawa 2008 reports FL-EX as total range but lateral bending and axial rotation as one side (p.2648), quasi-static; Wilke 2025 reports full range in all three planes, so LB and AR are not comparable (factor ~2). | 2026-12-05 full check: SD 0.6/1.2/0.6 -> 0.61/1.21/0.61 as printed (Results p.2648: 7.2+-0.61 FL-EX, 3.6+-1.21 unilateral LB, 1.3+-0.61 unilateral AR); per-row note states FL-EX summed vs LB/AR one side. Level of the ROM still not named in the paper (flagged)."
  },
  "pass_rule": {
   "template": true,
   "rule": "|model-mean| <= 1 SD"
  },
- "combine_group": "fe_rom_lumbar_fsu__rom__l1_l2__intact__7_5nm",
+ "combine_group": "fe_rom_lumbar_fsu__rom_mixed_sided__l1_l2__intact__7_5nm_quasistatic",
  "shared_sample_with": [
   "fe_facet.sawa2008.L1L2_intact_facet_force"
  ],

@@ -14,8 +14,8 @@
  "condition": "intact, young non-degenerate",
  "quantity": {
   "name": "crosshead strain at failure",
-  "definition": "crosshead displacement / motion-segment height (e_MSH)",
-  "unit": "%"
+  "definition": "engineering strain (fraction) at failure from the crosshead: crosshead displacement / anterior motion-segment height (e_MSH); zero strain at 100 N preload",
+  "unit": "-"
  },
  "source": {
   "short": "Neumann 1992",
@@ -23,7 +23,7 @@
   "year": 1992,
   "journal": "J Biomech 25(10):1185-1194",
   "doi": "10.1016/0021-9290(92)90074-b",
-  "n": 6,
+  "n": 3,
   "sample": "6 bone-ALL-bone preparations from 3 male cadavers (21, 29, 43 y); human lumbar ALL (T12-L1 to L4-L5), young donors, normal discs",
   "age": "21, 29, 43 y",
   "sex": "3 male",
@@ -44,7 +44,7 @@
   {
    "x": "prep 1 T12-L1 (21 y)",
    "load": "",
-   "mean": 14.0,
+   "mean": 0.14,
    "sd": null,
    "min": null,
    "max": null,
@@ -54,7 +54,7 @@
   {
    "x": "prep 2 L2-L3 (21 y)",
    "load": "",
-   "mean": 32.0,
+   "mean": 0.32,
    "sd": null,
    "min": null,
    "max": null,
@@ -64,7 +64,7 @@
   {
    "x": "prep 3 L4-L5 (21 y)",
    "load": "",
-   "mean": 18.3,
+   "mean": 0.183,
    "sd": null,
    "min": null,
    "max": null,
@@ -74,7 +74,7 @@
   {
    "x": "prep 4 L1-L2 (29 y)",
    "load": "",
-   "mean": 17.1,
+   "mean": 0.171,
    "sd": null,
    "min": null,
    "max": null,
@@ -84,7 +84,7 @@
   {
    "x": "prep 5 T12-L1 (43 y)",
    "load": "",
-   "mean": 23.2,
+   "mean": 0.232,
    "sd": null,
    "min": null,
    "max": null,
@@ -94,7 +94,7 @@
   {
    "x": "prep 6 L2-L3 (43 y)",
    "load": "",
-   "mean": 13.3,
+   "mean": 0.133,
    "sd": null,
    "min": null,
    "max": null,
@@ -104,8 +104,8 @@
   {
    "x": "mean (reported in text/abstract)",
    "load": "",
-   "mean": 19.7,
-   "sd": 7.0,
+   "mean": 0.197,
+   "sd": 0.07,
    "min": null,
    "max": null,
    "median": null,
@@ -117,7 +117,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 read from 200-dpi render (OCR error corrected: prep 2 e_S = 7.72). doi not printed."
+  "check_notes": "Table 2 read from 200-dpi render (OCR error corrected: prep 2 e_S = 7.72). doi not printed.\n2026-12-05 audit: Per-preparation values re-read from Tables 1-2 (pp.1187, 1189) and reported means/SDs from Results text; all confirmed.\n2026-12-05 full check: all 15 values (6 preparations, reported mean/SD, n) re-checked against Table 2 p.1189 and Results text (render); values correct. Unit % -> fraction (mean, sd /100); quantity.unit \"%\" -> \"-\"; definition \"crosshead displacement / motion-segment height (e_MSH)\" -> \"engineering strain (fraction) at failure from the crosshead: crosshead displacement / anterior motion-segment height (e_MSH); zero strain at 100 N preload\" (Methods p.1188).\n2026-12-05 full check: source.n 6 -> 3 (donors: \"six specimens were subsequently obtained from three male cadavers aged 21, 29 and 43 yr\", p.1186; the 6 bone-ALL-bone preparations stay in data[].n and sample text)."
  },
  "pass_rule": {
   "template": true,

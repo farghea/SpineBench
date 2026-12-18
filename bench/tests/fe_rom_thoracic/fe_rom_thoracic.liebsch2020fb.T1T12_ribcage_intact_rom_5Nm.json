@@ -32,7 +32,7 @@
   "summary": "C7-L1 with intact rib cage, C7 and L1 potted; pure moments +/-5 Nm FE/LB/AR, 1 deg/s, 3.5 cycles (3rd evaluated), no preload. Intact condition (step 1). Steps 2-5 (T6 vertebral body replacement, uni/bilateral approach, long T4-T8 or short T5-T7 instrumentation) are in fe_instrumented.liebsch2020fb.*",
   "how_to_simulate": [
    "Fix L1, apply pure moments +/-5 Nm to C7 in FE, LB, AR, no preload",
-   "Model full rib cage (sternum, costal cartilage, ribs, costovertebral joints; no intercostal muscles); use osteoporotic bone properties if relevant",
+   "Model full rib cage (sternum, costal cartilage, ribs, costovertebral joints; with intercostal muscles); use osteoporotic bone properties if relevant",
    "Report total T1-T12 rotation (full range) in the primary plane and coupled planes at peak moment"
   ],
   "subject_model": null,
@@ -73,9 +73,9 @@
  "extraction": {
   "from": "Figs 3-5 (intact condition, primary ROM bars)",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.4 deg medians, +/-0.5 deg whisker ends",
+  "uncertainty": "+/-0.15 deg (1 px = 0.107 deg)",
   "checked": true,
-  "check_notes": "Pixel-scanned at 200 dpi (5.1-5.2 px/deg); intact primary medians agree with red reference line; re-scanned adjacent columns for 2 bars (same pixel rows)."
+  "check_notes": "Pixel-scanned at 200 dpi (5.1-5.2 px/deg); intact primary medians agree with red reference line; re-scanned adjacent columns for 2 bars (same pixel rows). | 2026-12-05 audit: FE 26.3 (10.0-31.4), LB 34.0 (11.7-40.0), AR 32.6 (10.8-42.2) re-digitised from Figs 3-5: all within 0.1 deg of stored values (red median reference line also matches). Intercostal-muscle statement corrected. | 2026-12-05 full check: verified against the embedded Fig 3-5 rasters (9.3-9.4 px/deg; local gridline interpolation and global fit): FE_total 26.32 (10.02-31.36), LB_total 33.80-33.91 (11.67-39.95), AR_total 32.47 (10.71/10.78-42.24); all within 0.1 deg of the stored values; red intact-median reference line agrees. Full range (both directions summed: FE 26 deg here vs ~10 deg per direction in Liebsch 2018), median (min-max) of n=6; donors 4M/2F, 81+/-13 y (63-99), BMD 38+/-35 mgHA/cm3 (Table 1); intact rib cage incl. intercostal muscles, all bony, cartilaginous and ligamentous structures (Methods). No change."
  },
  "pass_rule": {
   "template": true,
@@ -93,7 +93,7 @@
  ],
  "ribcage": {
   "present": true,
-  "intact_structures": "entire rib cage with sternum, costal cartilage, ribs and costovertebral joints; muscles incl. intercostal muscles removed"
+  "intact_structures": "entire rib cage with sternum, costal cartilage, ribs, costovertebral joints, all ligaments and the intercostal muscles (fat and other muscles removed)"
  },
  "loading": {
   "moment_Nm": 5,

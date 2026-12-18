@@ -32,14 +32,14 @@
   "n": 132,
   "sample": "132 successfully tested AF slices (39 inner, 46 middle, 47 outer) from discs adjacent to 47 thoracolumbar motion segments (T8-T9 to L5-S1) of 30 cadavers (20 female, 27 male segments); degeneration grades 1-4 (mostly 2-3)",
   "age": "48-91 y (mean 75)",
-  "sex": "mixed",
+  "sex": "20 F, 27 M motion segments (donor sex split not reported)",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "2.2-mm-thick circumferential (tangential) slices of anterolateral AF cut with parallel razor blades from partially frozen discs, designated outer/middle/inner third; dumbbell specimens (narrowed region typically 6 x 2 x 2.2 mm) cut with curved blades; ends glued (cyanoacrylate) to folded sandpaper and clamped; test region wrapped in cling film, then a drop of saline; tested in air within 5 min (outer AF hydration 63 % -> 57.5 % in simulated tests). Preconditioning 4 cycles to ~20 % strain at 1 mm/s, then stretched to failure at 1 mm/s (~15 %/s; NOT quasi-static). Strain and stiffness from clamp separation (length L between sandpaper edges); stress = force / initial cross-section. If two specimens came from one region the stronger was kept.",
+  "summary": "2.2-mm-thick circumferential (tangential) slices of anterolateral AF cut with parallel razor blades from partially frozen discs, designated outer/middle/inner third; dumbbell specimens (narrowed region typically 6 x 2 x 2.2 mm) cut with curved blades; ends glued (cyanoacrylate) to folded sandpaper and clamped; test region wrapped in cling film, then a drop of saline; tested in air within 5 min (outer AF hydration 63 % -> 57.5 % in simulated tests). Preconditioning 4 cycles to ~20 % strain at 1 mm/s, then stretched to failure at 1 mm/s (~15 %/s for L ~6.5 mm, derived; NOT quasi-static). Strain and stiffness from clamp separation (length L between sandpaper edges); stress = force / initial cross-section. If two specimens came from one region the stronger was kept.",
   "how_to_simulate": [
-   "Dumbbell circumferential AF slice (narrowed region ~6.5 x 2.1 x 2.3 mm), lamellae at about +-30 deg to the load axis, region inner/middle/outer anterolateral AF",
+   "Dumbbell circumferential AF slice (narrowed region ~6.5 x 2.1 x 2.3 mm, Table 1 means), region inner/middle/outer anterolateral AF; fibre angle not reported in the paper (lamellae typically ~+-30 deg to the circumferential axis)",
    "Pull along the circumference at 1 mm/s (clamp separation) to failure",
    "Report the requested quantity per region"
   ],
@@ -86,7 +86,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1, mean (SD); n = 39/46/47 specimens (inner/middle/outer). Regional differences P < 0.01; gender and level effects slight (P > 0.2). Unit printed as 'N/mm'; an energy must be N.mm (mJ), printing error assumed."
+  "check_notes": "Table 1, mean (SD); n = 39/46/47 specimens (inner/middle/outer). Regional differences P < 0.01; gender and level effects slight (P > 0.2). Unit printed as 'N/mm'; an energy must be N.mm (mJ), printing error assumed. | 2026-12-05 audit: all values re-verified against Table 1 (p.2458, mean and SD explicitly labelled), Results (p.2458) and Discussion (p.2459) text; 30 cadavers 48-91 y (mean 75), 47 motion segments (20 F, 27 M) confirmed (p.2456); stress = force/initial CSA (nominal), elongation = clamp-separation (engineering, grip-to-grip) strain; no change | 2026-12-05 full check: source.sex 'mixed' -> '20 F, 27 M motion segments (donor sex split not reported)' (p.2456); how_to_simulate: '+-30 deg lamellae' is not from this paper, now marked as not reported; unit check: printed 'N/mm' cannot be energy per CSA (33.2 N/mm x 4.84 mm2 = 161 N.mm would exceed failure force x elongation = 34.8 N x ~2.5 mm = 87 N.mm), so N.mm (mJ) kept; all values re-verified against Table 1 (p.2458) page render, Results p.2457-2458 (132 specimens, hydration 63% -> 57.5%, n = 5 + 5), Fig 4 caption (>25%) and Methods p.2456 (30 cadavers, 47 segments, 48-91 y, mean 75, -20 C storage); DOI confirmed (Crossref)."
  },
  "pass_rule": {
   "template": true,

@@ -1,0 +1,143 @@
+{
+ "id": "msk_flexion_relaxation.zwambag2020.l4l5_demand_at_fr_model_moment_components",
+ "title": "Model-estimated L4/L5 moment components at FR (Zwambag 2020)",
+ "subcategory": "FR critical point (moment)",
+ "levels": [
+  "L4-L5"
+ ],
+ "condition": "standing flexion; control, 2.3, 4.5, 6.8 kg counterweight at T5",
+ "quantity": {
+  "name": "model-estimated L4/L5 moment components at FR",
+  "definition": "disc, ligament, passive muscle and active muscle moments estimated by the authors model at flexion-relaxation (model output, not measured)",
+  "unit": "Nm"
+ },
+ "source": {
+  "short": "Zwambag 2020",
+  "authors": "Zwambag DP, Brown SHM",
+  "year": 2020,
+  "journal": "J Biomech 102:109431",
+  "doi": "10.1016/j.jbiomech.2019.109431",
+  "n": 10,
+  "sample": "same 10 healthy males as Zwambag 2016",
+  "age": "25 +/- 2.5",
+  "sex": "M",
+  "height_cm": 181,
+  "weight_kg": 82
+ },
+ "protocol": {
+  "summary": "Re-analysis of the Zwambag 2016 data set with a passive tissue model (48 muscle fascicles, 14 ligaments, disc).",
+  "how_to_simulate": [
+   "Scale to protocol.subject_model (male, 25 y, 181 cm, 82 kg)",
+   "Quasi-static trunk flexion to full flexion (T12/S1 ~53 deg)",
+   "External load: an upward cable force at ~T5 equal to the counterweight (0, 22.2, 44.5, 66.7 N) via an overhead pulley; no hand load",
+   "Output: lumbar flexion, trunk inclination and the external L4/L5 moment at the instant the model's lumbar ES activation reaches ~0 (critical point)"
+  ],
+  "subject_model": {
+   "sex": "male",
+   "age": 25,
+   "height_cm": 181,
+   "weight_kg": 82,
+   "sd": {
+    "age": 2.5,
+    "height_cm": 5.8,
+    "weight_kg": 11.2
+   },
+   "source": "Zwambag 2016 Sec 2.1 (same in Zwambag 2020)"
+  },
+  "notes": "Surface EMG bilateral: lumbar ES at L3, thoracic ES at T9, latissimus at T12, RA 2 cm lateral to navel, EO 14 cm lateral to midline, IO 2 cm medial/inferior to ASIS; fine-wire multifidus 1.5 cm lateral to L1 and L4 spinous processes. EMG high-pass 100 Hz, rectified, 2.5 Hz low-pass, %MVIC. Critical point = LES activity crosses mean + 2 SD of its quiet (full-flexion) period for > 20 ms. Lumbar flexion = T12 vs S1 rigid bodies (0 = neutral standing); trunk inclination = T12 rigid body vs horizontal (0 = standing). L4/L5 moment from a 2-D dynamic bottom-up linked-segment model (force plate). Task: flex to full flexion in 3 s, hold 3 s, return in 3 s; counterweights 0/5/10/15 lb (0/2.3/4.5/6.8 kg) on a cable attached at ~T5 over an overhead pulley (reduces the flexion moment). Lumbar ES became inactive ~2-3 deg before full spine flexion (T12/S1 53 +/- 1.38 deg) in the control condition. Only the demand rows are targets."
+ },
+ "data": [
+  {
+   "x": "MODEL: disc moment, control",
+   "load": "none",
+   "mean": 15,
+   "sd": 0.4,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": null,
+   "model_output": true
+  },
+  {
+   "x": "MODEL: ligament moment, control",
+   "load": "none",
+   "mean": 28,
+   "sd": 2.0,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": null,
+   "model_output": true
+  },
+  {
+   "x": "MODEL: passive muscle moment, control",
+   "load": "none",
+   "mean": 41,
+   "sd": 1.1,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": null,
+   "model_output": true
+  },
+  {
+   "x": "MODEL: active muscle moment, control",
+   "load": "none",
+   "mean": 10,
+   "sd": 5.2,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": null,
+   "model_output": true
+  },
+  {
+   "x": "MODEL: active muscle moment, 4.5 kg",
+   "load": "4.5 kg counterweight",
+   "mean": -5,
+   "sd": 4.8,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": null,
+   "model_output": true
+  },
+  {
+   "x": "MODEL: active muscle moment, 6.8 kg",
+   "load": "6.8 kg counterweight",
+   "mean": -6,
+   "sd": 5.6,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": null,
+   "model_output": true
+  }
+ ],
+ "extraction": {
+  "from": "Zwambag 2020 Table 1 and Results text p.4",
+  "method": "table",
+  "uncertainty": "sd = printed SEM x sqrt(10) (n=10 participants); printed SEM in 'sem'",
+  "checked": true,
+  "check_notes": "Table 1 checked against the page image; negative active moments (-5, -6 Nm) lost by pdftotext, restored from the image. verified 2026-11-12 independent check: OK (Table 1 and Results text p.4: demands, model partitions incl. negative active moments per footnote, flexion angles; SEM correctly labelled; n=10). Minor: text gives full flexion as 53 ± 1.38 deg on p.4 but 53 ± 1.8 deg on p.5; kept 1.38. | 2026-12-05 audit: confirmed demand rows, flexion angles and model rows against Table 1 (p.4) and Results text. Corrected 'load' of the two model rows at 4.5 and 6.8 kg from 'none' to the counterweight. Note: the demand rows are the same measurements as Zwambag 2016 Sec 3.1 (rounded) but with different SEMs (2020: 3.4/2.9/3.2/3.0; 2016: 2.5/2.4/2.4/2.2). | 2026-12-05 full check: SEM converted to SD with n=10 (sd x sqrt(10); printed SEM kept in 'sem'): 3.4->10.75, 2.9->9.17, 3.2->10.12, 3.0->9.49, 1.38->4.36, 1.2->3.79. All values incl. the minus signs of the 4.5/6.8 kg active-muscle model rows confirmed on a 400-dpi render of Table 1 p.4. | 2026-12-05 final check: split from msk_flexion_relaxation.zwambag2020.l4l5_demand_at_fr (Nm, model-component and deg rows); this part: _model_moment_components."
+ },
+ "combine_group": "msk_flexion_relaxation__fr_critical_point_l4l5_moment_lumbar_flexion__lumbar_es_l3__standing_flexion__torso_counterweight__model_moment_components",
+ "shared_sample_with": [
+  "msk_flexion_relaxation.zwambag2016.critical_point_counterweights"
+ ],
+ "tags": [
+  "in vivo",
+  "flexion-relaxation",
+  "healthy",
+  "male",
+  "SEM",
+  "partly model output"
+ ],
+ "layer": "outcome",
+ "category": "msk_flexion_relaxation",
+ "region": "lumbar",
+ "pass_rule": {
+  "template": true,
+  "rule": "|model - mean| <= 1 SD (angles); for SEM-reported data use SD = SEM x sqrt(n)"
+ }
+}

@@ -22,7 +22,7 @@
   "year": 2024,
   "journal": "J Mech Behav Biomed Mater 151:106404",
   "doi": "10.1016/j.jmbbm.2024.106404",
-  "n": 100,
+  "n": 4,
   "sample": "4 thoracic spines (body donors); 17 ALL, 19 PLL, 31 CL, 17 LF, 16 ISL+SSL bone-ligament-bone samples; human thoracic ligaments Th1-Th12, BLB samples",
   "age": "72-90 y (77.75+-8.26)",
   "sex": "not reported in extracted text",
@@ -30,7 +30,7 @@
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Bone-ligament-bone samples (frozen -20 C, thawed in saline), bones reinforced and potted in PMMA cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to rupture; environmental chamber 36.6 C, >=95% humidity. Failure = point where further elongation gives no force increase. Transition points I/II = start/end of linear region (<1% deviation between polynomial fit and linear approximation).",
+  "summary": "Bone-ligament-bone samples (frozen -20 C, thawed in saline), bones reinforced and potted in epoxy resin (Technovit 3040) in 3D-printed mounting cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to rupture; environmental chamber 36.6 C, >=95% humidity. Failure = point where further elongation gives no force increase. Transition points I/II = start/end of linear region (<1% deviation between polynomial fit and linear approximation).",
   "how_to_simulate": [
    "Model the thoracic ligament as a bone-ligament-bone unit with the measured initial length/width (Table 1)",
    "Apply 5 N preload, then tension at strain rate 0.5 /s to failure",
@@ -78,7 +78,7 @@
   "method": "table + digitised_figure",
   "uncertainty": "table: as printed; digitised subsystem rows +/-5 N (mean), SD +/- 2x that",
   "checked": true,
-  "check_notes": "Table values from text layer of publisher PDF (digital, clean); cross-checked row/column alignment manually. Subsystem rows digitised at 200 dpi by colour segmentation of bars (y calibrated on axis ticks); Th1-Th12 table value lies between the two subsystem means for all ligaments (consistency check passed); error-bar tops checked visually; legend-overlapping bars re-measured on the centre-column dark run."
+  "check_notes": "Table values from text layer of publisher PDF (digital, clean); cross-checked row/column alignment manually. Subsystem rows digitised at 200 dpi by colour segmentation of bars (y calibrated on axis ticks); Th1-Th12 table value lies between the two subsystem means for all ligaments (consistency check passed); error-bar tops checked visually; legend-overlapping bars re-measured on the centre-column dark run.\n2026-12-05 audit: Table 1 value confirmed; Fig 7C/D subsystem bars and lower error-bar ends re-measured from the embedded image, all within 2% of axis range. Note: the text percentages for subsystem changes (e.g. ISL+SSL force +34.89%, ALL elongation +22.15%) do not match the bars in Fig 7; bar values kept.\n2026-12-05 verify: source.n 100 -> 4 (donors): Methods p.2: \"Four human thoracic spines\" (17 ALL, 19 PLL, 31 CL, 17 LF, 16 ISL+SSL samples); 100 was the sum of samples over all five ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: all 9 values re-checked against Table 1 p.4; Fig 7C p.7; no change. Details: Th1-Th12 row = Table 1 p.4 (300 dpi render) 294.62 +- 147.37, n 17; subsystem rows re-digitised independently from the embedded Fig 7C raster (p.7, y calibrated on the tick marks, bar top and error-bar cap): Th1-Th6 319.7 +- 101, Th7-Th12 282.8 +- 161 N vs stored 321 +- 100 and 282 +- 166, all within 2% of the axis range; stored values kept (overlay R3_audit/FULL_F8/render/wolny2024/fig7CD_overlay_crop.png).\n2026-12-05 full check: protocol.summary 'potted in PMMA cups' -> 'potted in epoxy resin (Technovit 3040) in 3D-printed mounting cups' (Methods p.2)."
  },
  "pass_rule": {
   "template": true,

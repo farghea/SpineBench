@@ -14,7 +14,7 @@
  "condition": "grade I-II",
  "quantity": {
   "name": "ultimate stress",
-  "definition": "max load / original CSA",
+  "definition": "ultimate stress = maximum load / original (nominal as-cut 1.0 x 3.2 mm) cross-sectional area, nominal (1st Piola-Kirchhoff) stress; strain = grip travel / gauge length",
   "unit": "MPa"
  },
  "source": {
@@ -24,9 +24,9 @@
   "journal": "J Orthop Res 15:814-819",
   "doi": "10.1002/jor.1100150605",
   "n": 183,
-  "sample": "183 analysed radial AF strips (196 tested) from 15 lumbar discs (L1-L2 to L4-L5) of 8 cadaveric spines; 8 grade I and 7 grade II discs",
-  "age": "not extracted",
-  "sex": "2 M, 6 F (catalog)",
+  "sample": "183 analysed radial AF strips (196 tested) from 15 lumbar discs (L1-L2 to L4-L5) of 8 cadaveric spines; 8 grade I (nondegenerated) and 7 grade II (moderately degenerated, Thompson) discs",
+  "age": "average age 50-70 years (as printed)",
+  "sex": "2 M, 6 F",
   "height_cm": null,
   "weight_kg": null
  },
@@ -127,7 +127,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Tables 1-2 read from 200-dpi render. Grade II = moderately degenerated in this paper (Thompson); rows pooled over grades I+II except the grade rows. Strains converted to % (x100). doi not printed."
+  "check_notes": "Tables 1-2 read from 200-dpi render. Grade II = moderately degenerated in this paper (Thompson); rows pooled over grades I+II except the grade rows. Strains converted to % (x100). doi not printed. | 2026-12-05 audit: all values re-verified against Tables 1-2 (p.817) / Results text; source.age and sex filled from Methods p.816; grade II = moderately degenerated (combine_group name says nondegen: pooled rows include grade II) | 2026-12-05 full check: quantity.definition now states the stress measure (nominal, load / as-cut area) and strain measure (engineering, grip travel / gauge length) (Methods p.815-816). All 8 means, SDs and n re-verified against Tables 1-2 (p.817, mean +- SD; Table 1 n=183/59/60/67/89/97, Table 2 n=94/89), Methods p.815-816 (render 300 dpi)."
  },
  "pass_rule": {
   "template": true,

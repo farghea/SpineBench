@@ -23,8 +23,8 @@
  "subcategory": "EMG at MVC",
  "quantity": {
   "name": "normalised peak EMG at axial rotation MVC",
-  "definition": "mean peak linear-envelope EMG (8 Hz RC filter) during maximal axial rotation; 'normalised' = peak in that direction / larger of the two directions' peaks for the same muscle (100% in the direction where the muscle is most active). NOT %MVC of a muscle-specific reference contraction.",
-  "unit": "%"
+  "definition": "mean peak linear-envelope EMG (8 Hz RC filter) during maximal isometric axial rotation, normalised within subject to the same muscle's peak in the two maximal axial-rotation exertions (left and right), i.e. %MVC with the reference contraction = the larger of the two axial-rotation MVCs (Table 2 caption 'normalized (within subjects)'; the values reproduce the ratio of the raw peaks, e.g. male LEO 315/952 uV = 33 %, REO 287/997 uV = 29 %). Not normalised to a muscle-specific reference contraction in other directions (unlike Thelen 1995).",
+  "unit": "%MVC"
  },
  "source": {
   "short": "Kumar 2001",
@@ -735,7 +735,7 @@
   "method": "table",
   "uncertainty": "none (table); no SD reported",
   "checked": true,
-  "check_notes": "Column order confirmed: first pair = rotation to left (REO, LIO, LLD = 100%), second = right. Re-checked all 56 normalised values against Table 2; consistent with raw-peak ratios in the table (e.g. LEO 33%)."
+  "check_notes": "Column order confirmed: first pair = rotation to left (REO, LIO, LLD = 100%), second = right. Re-checked all 56 normalised values against Table 2; consistent with raw-peak ratios in the table (e.g. LEO 33%). | 2026-12-05 audit: confirmed: all 56 normalised values match Table 2 (p.57). Normalisation is within subject to the larger peak of the same muscle in the two maximal rotations (stated reference contraction), not %MVC; raw uV columns not stored. Both column pairs are printed as \"Left peak EMG\" in the table; the second pair is the right rotation (agonist pattern). | 2026-12-05 final check: Table 2 p.57 re-read from the page render (text layer is garbled): all 56 normalised values match (rotation-left pair: REO, LIO, LLD = 100; right pair second). % EMG reference resolved: within-subject normalisation to the same muscle's peak in the larger of the two maximal axial-rotation exertions (Table 2 caption; male LEO 315/952 uV = 33 %, REO 287/997 = 29 %, LRA 209/354 = 59 %; Results p.57 'contralateral EO 29-33 % of the ipsilateral'). quantity.unit '%' -> '%MVC' with that reference stated in the definition (no number changed)."
  },
  "combine_group": "msk_mvc_coupled__emg_at_mvc_pct_larger_rotation_peak__kumar_14_sites__seated_arot_pelvis_fixed__axial_rotation_left_right"
 }

@@ -32,7 +32,7 @@
   "summary": "C7-L1 with intact rib cage, C7 and L1 potted; pure moments +/-5 Nm FE/LB/AR, 1 deg/s, 3.5 cycles (3rd evaluated), no preload. Intact condition (step 1). Steps 2-5 (T6 vertebral body replacement, uni/bilateral approach, long T4-T8 or short T5-T7 instrumentation) are in fe_instrumented.liebsch2020fb.*",
   "how_to_simulate": [
    "Fix L1, apply pure moments +/-5 Nm to C7 in FE, LB, AR, no preload",
-   "Model full rib cage (sternum, costal cartilage, ribs, costovertebral joints; no intercostal muscles); use osteoporotic bone properties if relevant",
+   "Model full rib cage (sternum, costal cartilage, ribs, costovertebral joints; with intercostal muscles); use osteoporotic bone properties if relevant",
    "Report total T1-T12 rotation (full range) in the primary plane and coupled planes at peak moment"
   ],
   "subject_model": null,
@@ -44,9 +44,9 @@
    "load": "5 Nm",
    "mean": null,
    "sd": null,
-   "min": -1.8,
-   "max": 2.4,
-   "median": -0.7,
+   "min": -1.6,
+   "max": 2.5,
+   "median": -0.5,
    "n": 6
   },
   {
@@ -64,8 +64,8 @@
    "load": "5 Nm",
    "mean": null,
    "sd": null,
-   "min": -1.3,
-   "max": 2.2,
+   "min": -1.1,
+   "max": 2.4,
    "median": 0.4,
    "n": 6
   },
@@ -74,11 +74,11 @@
    "load": "5 Nm",
    "mean": null,
    "sd": null,
-   "min": 3.1,
+   "min": 3.2,
    "max": 23.8,
    "median": 16.3,
    "n": 6,
-   "note": "grey NZ portion of this coupled bar ~5.8 deg"
+   "note": "grey NZ portion of this coupled bar ~6.0 deg"
   },
   {
    "x": "AR_total -> FE",
@@ -96,7 +96,7 @@
    "mean": null,
    "sd": null,
    "min": 4.1,
-   "max": 11.1,
+   "max": 11.3,
    "median": 8.2,
    "n": 6
   }
@@ -104,9 +104,9 @@
  "extraction": {
   "from": "Figs 3-5 (secondary ROM bars, intact)",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.4 deg; near-zero bars only resolvable to +/-0.4 deg",
+  "uncertainty": "+/-0.15 deg (1 px = 0.107 deg)",
   "checked": true,
-  "check_notes": "Pixel-scanned at 200 dpi (5.1-5.2 px/deg); intact primary medians agree with red reference line; re-scanned adjacent columns for 2 bars (same pixel rows)."
+  "check_notes": "Pixel-scanned at 200 dpi (5.1-5.2 px/deg); intact primary medians agree with red reference line; re-scanned adjacent columns for 2 bars (same pixel rows). | 2026-12-05 audit: all 18 numbers re-digitised from Figs 3-5 intact group (bar ends = border centres; whisker caps); 6 corrected (see R3 corrections). Overlay overlays/liebsch2020fb_fig3-5_overlay.png. | 2026-12-05 full check: re-digitised all 18 values from the embedded Fig 3-5 rasters (9.3-9.4 px/deg; local interpolation between gridlines and global gridline fit, mean of the two). Changed LB_total -> AR (ipsilateral) min 3.1 -> 3.2 (lower whisker cap y=452.9 px: 3.20/3.24). All other 17 values within 0.1 deg (largest: AR_total -> LB max 11.3 vs 11.18/11.24, LB_total -> FE max 2.4 vs 2.30/2.33, AR_total -> FE min -1.9 vs -1.81; kept, within 1 px). Coupled values are full-range (primary motion over the whole cycle; Methods), median (min-max) of n=6; ipsilateral/contralateral from the figure legends. Overlay: R3_audit/FULL_F4/work_H4/L20_fig*_overlay.png."
  },
  "pass_rule": {
   "template": true,
@@ -125,7 +125,7 @@
  ],
  "ribcage": {
   "present": true,
-  "intact_structures": "entire rib cage with sternum, costal cartilage, ribs and costovertebral joints; muscles incl. intercostal muscles removed"
+  "intact_structures": "entire rib cage with sternum, costal cartilage, ribs, costovertebral joints, all ligaments and the intercostal muscles (fat and other muscles removed)"
  },
  "loading": {
   "moment_Nm": 5,

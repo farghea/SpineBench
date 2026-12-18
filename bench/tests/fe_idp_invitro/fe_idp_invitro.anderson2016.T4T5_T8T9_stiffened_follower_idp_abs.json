@@ -13,7 +13,7 @@
  "quantity": {
   "name": "IDP",
   "definition": "absolute nucleus pressure (mean over specimens) at static follower load 0-600 N, no moment",
-  "unit": "kPa"
+  "unit": "MPa"
  },
  "source": {
   "short": "Anderson 2016",
@@ -36,13 +36,13 @@
    "Read absolute nucleus pressure at the centre of the T4-T5 and T8-T9 discs at each load step."
   ],
   "subject_model": null,
-  "notes": "Authors state testing order (intact always first) likely confounds rib-cage effects; pressure-follower slope 1.24 kPa/N (T4-T5) and 1.00 kPa/N (T8-T9) intact (Table 1). No Ribs T4-T5 at 0 N recorded as 0 kPa (at/below sensor minimum) in all specimens (text)."
+  "notes": "Authors state testing order (intact always first) likely confounds rib-cage effects; pressure-follower slope 1.24 MPa/kN (T4-T5) and 1.00 MPa/kN (T8-T9) intact (Table 1). No Ribs T4-T5 at 0 N recorded as 0 MPa (at/below sensor minimum) in all specimens (text)."
  },
  "data": [
   {
    "x": "compression",
    "load": "0 N follower",
-   "mean": 113,
+   "mean": 0.113,
    "sd": null,
    "min": null,
    "max": null,
@@ -54,7 +54,7 @@
   {
    "x": "compression",
    "load": "200 N follower",
-   "mean": 334,
+   "mean": 0.334,
    "sd": null,
    "min": null,
    "max": null,
@@ -66,7 +66,7 @@
   {
    "x": "compression",
    "load": "400 N follower",
-   "mean": 602,
+   "mean": 0.602,
    "sd": null,
    "min": null,
    "max": null,
@@ -78,7 +78,7 @@
   {
    "x": "compression",
    "load": "600 N follower",
-   "mean": 844,
+   "mean": 0.844,
    "sd": null,
    "min": null,
    "max": null,
@@ -90,7 +90,7 @@
   {
    "x": "compression",
    "load": "0 N follower",
-   "mean": 71,
+   "mean": 0.071,
    "sd": null,
    "min": null,
    "max": null,
@@ -102,7 +102,7 @@
   {
    "x": "compression",
    "load": "200 N follower",
-   "mean": 295,
+   "mean": 0.295,
    "sd": null,
    "min": null,
    "max": null,
@@ -114,7 +114,7 @@
   {
    "x": "compression",
    "load": "400 N follower",
-   "mean": 498,
+   "mean": 0.498,
    "sd": null,
    "min": null,
    "max": null,
@@ -122,7 +122,7 @@
    "n": 8,
    "n_note": "<=8; discs without useful pressure excluded (number not reported)",
    "level": "T8-T9",
-   "note": "marker partly hidden behind Intact marker; ±20 kPa"
+   "note": "marker partly hidden behind Intact marker; ±0.020 MPa"
   },
   {
    "x": "compression",
@@ -141,13 +141,13 @@
  "extraction": {
   "from": "Fig 3 (mean pressures; no error bars in figure)",
   "method": "digitised_figure",
-  "uncertainty": "±10 kPa (marker centre, 1 px = 2.6 kPa); ±20 kPa where markers overlap",
+  "uncertainty": "±0.010 MPa (marker centre, 1 px = 2.6 kPa at native image resolution); ±0.020 MPa where markers overlap",
   "checked": true,
-  "check_notes": "Pixel-centroid digitisation against gridlines (0-1000 kPa, 200 kPa grid). Cross-checked against Table 1 regression lines: e.g. intact T4-T5 600 N 928 vs 180+1.24*600=924; No Ribs T4-T5 600 N 685 vs 681; intact T8-T9 600 N 717 vs 694. n per point not reported (8 specimens minus excluded discs)."
+  "check_notes": "Pixel-centroid digitisation against gridlines (0-1000 kPa, 200 kPa grid). Cross-checked against Table 1 regression lines: e.g. intact T4-T5 600 N 928 vs 180+1.24*600=924; No Ribs T4-T5 600 N 685 vs 681; intact T8-T9 600 N 717 vs 694. n per point not reported (8 specimens minus excluded discs). | 2026-12-05 audit: Fig 3 (p.13, native 924x936 bitmap) re-digitised against gridlines (0-1000 kPa, 0.38 px/kPa); every marker confirmed within ±10 kPa (overlay F1a_anderson2016_fig3_overlay.png); n=8 (4F/4M, 67 y, 61-71) confirmed p.3. Unit converted kPa -> MPa (values /1000) to the SpineBench IDP standard; no value changed otherwise. | 2026-12-05 full check: Fig 3 (p.13, native 924x936 image) re-digitised from scratch (gridlines 0-1000 kPa, 0.382 px/kPa): all 7-8 markers within +-8 kPa of stored values (overlay FULL_F6/work_A/and16_fig3_overlay.png); n=8 (4F/4M, mean 67 y, 61-71) p.3; values in MPa. Only change: pass_rule tolerance written in the test unit (50 kPa -> 0.05 MPa, same value)."
  },
  "pass_rule": {
   "template": true,
-  "rule": "|model-mean| <= max(50 kPa, 15%) (no SD reported)"
+  "rule": "|model-mean| <= max(0.05 MPa, 15%) (no SD reported)"
  },
  "combine_group": "fe_idp_invitro__idp_abs__t4_t5_t8_t9__stiffened_ribcage__follower0_600n",
  "tags": [

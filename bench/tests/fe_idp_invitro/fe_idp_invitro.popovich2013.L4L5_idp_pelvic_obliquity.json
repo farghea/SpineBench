@@ -23,7 +23,7 @@
     "n": 8,
     "sample": "8 specimens (7 L1-sacrum, 1 L3-sacrum); measurements at L4-L5; 8 fresh-frozen human lumbosacral spines (7 L1-S, 1 L3-S) without gross deformity or major degeneration",
     "age": "mean 58.6 +- 22.2",
-    "sex": "",
+    "sex": "not reported",
     "height_cm": null,
     "weight_kg": null
   },
@@ -140,13 +140,13 @@
     "method": "text",
     "uncertainty": "exact for text values; extension digitised +-3 kPa (0.62 px/kPa at 300 dpi; text-reported bars re-digitised 0.3-1.6 kPa high)",
     "checked": true,
-    "check_notes": "Re-digitised all six bars: FL 430.6/213.7, LB 496.9/280.0, AR 254.1/136.0, 5deg 255.8/134.4, 10deg 268.7/127.9 vs text 429.0/212.9, 495.6/280.9, 253.2/135.0, 255.5/132.7, 267.1/127.1. | converted kPa->MPa (original kept in orig_kpa)."
+    "check_notes": "Re-digitised all six bars: FL 430.6/213.7, LB 496.9/280.0, AR 254.1/136.0, 5deg 255.8/134.4, 10deg 268.7/127.9 vs text 429.0/212.9, 495.6/280.9, 253.2/135.0, 255.5/132.7, 267.1/127.1. | converted kPa->MPa (original kept in orig_kpa). | 2026-12-05 audit: text values (Abstract/Results p.1584) confirmed; extension re-digitised from Fig 6 native image: 354.5 (SD 217.4) kPa vs stored 354.5 (218.5), within uncertainty. kPa->MPa conversion checked. Recommend removing this test from group fe_idp_invitro__idp_abs__l4_l5__intact__10nm (mean of 9 directional needle sensors, annulus+nucleus, L1/L3-S specimens: not the same quantity as Heuer 2007b nucleus-centre FSU IDP). No value change. | 2026-12-05 audit: combine_group changed from fe_idp_invitro__idp_abs__l4_l5__intact__10nm to fe_idp_invitro__idp_mean9sensors__l4_l5__intact_lumbosacral__10nm (different quantity from Heuer 2007b nucleus-centre IDP). | 2026-12-05 full check: Abstract/Results p.1584 text values (FL 429.0±212.9, LB 495.6±280.9, AR 253.2±135.0, 5 deg 255.5±132.7, 10 deg 267.1±127.1 kPa) confirmed; Fig 6 (native 981x687 bitmap, 0-900 kPa ticks, 0.6165 px/kPa) re-digitised: EX 354.5 kPa, SD 217.4 kPa (stored 218.5, within +/-3 kPa); text-reported bars re-digitised within 1.2 kPa. Error bars = 1 SD (caption). n = 8 (7 L1-S, 1 L3-S; age 58.6±22.2). kPa->MPa conversion checked. source.sex '' -> 'not reported' (Methods p.1582 give no sex)."
   },
   "pass_rule": {
     "template": true,
     "rule": "|model-mean| <= 1 SD"
   },
-  "combine_group": "fe_idp_invitro__idp_abs__l4_l5__intact__10nm",
+  "combine_group": "fe_idp_invitro__idp_mean9sensors__l4_l5__intact_lumbosacral__10nm",
   "shared_sample_with": [
     "fe_facet.popovich2013.L4L5_facet_force_pelvic_obliquity"
   ],

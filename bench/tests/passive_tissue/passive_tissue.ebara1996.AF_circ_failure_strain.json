@@ -11,8 +11,8 @@
  "condition": "non-degenerate (Thompson grade I-II)",
  "quantity": {
   "name": "failure strain",
-  "definition": "nominal gauge strain at the maximum stress before failure, gauge-region failures only, ~0.0001 /s",
-  "unit": "%"
+  "definition": "nominal (engineering) strain = change in gauge-mark length / initial gauge length, as a fraction, at the maximum stress before failure; gauge-region failures only; ~0.0001 /s",
+  "unit": "-"
  },
  "source": {
   "short": "Ebara 1996",
@@ -21,7 +21,7 @@
   "journal": "Spine 21(4):452-461",
   "doi": "10.1097/00007632-199602150-00009",
   "n": 60,
-  "sample": "60 multiple-layer circumferential AF specimens, 15 per region (anterior outer AO, anterior inner AI, posterolateral outer PO, posterolateral inner PI), from the L3-L4 discs of 15 lumbar spines (autopsy, frozen -20 C), Thompson grade I-II",
+  "sample": "60 multiple-layer circumferential AF specimens, 15 per region (anterior outer AO, anterior inner AI, posterolateral outer PO, posterolateral inner PI), from the L3-L4 discs of 15 lumbar spines (autopsy, frozen -20 C), Thompson grade I-II Failure properties: only the 32 specimens that failed in the gauge region (AO 5, AI 12, PO 8, PI 7).",
   "age": "26-53 y",
   "sex": "not reported",
   "height_cm": null,
@@ -35,14 +35,14 @@
    "Report nominal stress (force / undeformed area) vs gauge nominal strain"
   ],
   "subject_model": null,
-  "notes": ""
+  "notes": "Stress = axial force / undeformed cross-sectional area (nominal, 1st Piola-Kirchhoff); strain = change in gauge-mark length / initial gauge length (engineering strain), p.455."
  },
  "data": [
   {
    "x": "AO (anterior outer)",
    "load": "",
-   "mean": 9.95,
-   "sd": 5.96,
+   "mean": 0.0995,
+   "sd": 0.0596,
    "min": null,
    "max": null,
    "median": null,
@@ -51,8 +51,8 @@
   {
    "x": "AI (anterior inner)",
    "load": "",
-   "mean": 13.94,
-   "sd": 7.95,
+   "mean": 0.1394,
+   "sd": 0.0795,
    "min": null,
    "max": null,
    "median": null,
@@ -61,8 +61,8 @@
   {
    "x": "PO (posterolateral outer)",
    "load": "",
-   "mean": 10.83,
-   "sd": 7.0,
+   "mean": 0.1083,
+   "sd": 0.07,
    "min": null,
    "max": null,
    "median": null,
@@ -71,8 +71,8 @@
   {
    "x": "PI (posterolateral inner)",
    "load": "",
-   "mean": 18.77,
-   "sd": 9.0,
+   "mean": 0.1877,
+   "sd": 0.09,
    "min": null,
    "max": null,
    "median": null,
@@ -82,9 +82,9 @@
  "extraction": {
   "from": "Fig 6b (p.457)",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.3 % (means), +/-0.5 % (SD)",
+  "uncertainty": "+/-0.003 (means), +/-0.005 (SD), strain as fraction",
   "checked": true,
-  "check_notes": "Bar chart read from the native page scan: frame top/bottom located per column (the printed frame is rotated ~1 deg and slightly keystoned), bar top and SD whisker cap located by pixel runs; value = axis_max x (bottom - y)/(bottom - top). Axis 0-30 % (13.8 px per %). n = 5/12/8/7."
+  "check_notes": "Bar chart read from the native page scan: frame top/bottom located per column (the printed frame is rotated ~1 deg and slightly keystoned), bar top and SD whisker cap located by pixel runs; value = axis_max x (bottom - y)/(bottom - top). Axis 0-30 % (13.8 px per %). n = 5/12/8/7. | 2026-12-05 audit: re-read Fig 6b (p.457) on the native page scan against the tilted frame baseline: bar heights and SD whiskers agree with stored values within the stated uncertainty; n per region (15, or 5/12/8/7 for gauge-region failures) and pooled text values verified. No value change. | 2026-12-05 full check: strain converted % -> fraction (/100; Fig 6b axis is in %); uncertainty restated in fraction. Independent re-read of Fig 6b (p.457) on the native scan, per-column frame calibration: AO 9.94+-5.96, AI 13.99+-7.93, PO 10.96+-6.99, PI 18.91+-9.04 % vs stored 9.95/13.94/10.83/18.77 (+-5.96/7.95/7.0/9.0) %: all within +-0.15 % -> no value change; n 5/12/8/7 verified (Fig 6 labels). Overlay: overlays/H5_ebara1996_fig6_overlay.png."
  },
  "pass_rule": {
   "template": true,

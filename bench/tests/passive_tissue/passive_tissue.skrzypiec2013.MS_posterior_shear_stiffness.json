@@ -11,7 +11,7 @@
  "condition": "grade II-III, 500 N preload",
  "quantity": {
   "name": "posterior shear stiffness",
-  "definition": "posterior shear stiffness; linear fit 0-150 N of 2nd cycle (strength = peak anterior load in overload)",
+  "definition": "posterior shear stiffness = linear regression of the 2nd loading cycle from 0 to 150 N posterior shear (negative direction in the paper's sign convention; reported positive) under 500 N constant axial compression",
   "unit": "N/mm"
  },
  "source": {
@@ -114,7 +114,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 from text layer (digital PDF). Median row as printed. Note LUM-06 contributed both an MS (L2-L3) and a DS (L4-L5). doi not printed."
+  "check_notes": "Table 1 from text layer (digital PDF). Median row as printed. Note LUM-06 contributed both an MS (L2-L3) and a DS (L4-L5). doi not printed. | 2026-12-05 audit: all per-specimen values, medians, ages, grades and levels re-verified against Table 1 (p.652-653); 11 male spines 21-42 y, 500 N compressive preload, shear cycles +/-200 N at 50 N/s, stiffness fits 0 to +/-150 N of 2nd cycle, overload 0.5 mm/s (Methods 2.1-2.5); no change | 2026-12-05 full check: quantity.definition cleaned (copied strength text removed; fit range per Methods 2.5 p.652); all per-specimen values, ages, grades, levels and medians re-verified against the Table 1 render (p.653); kN -> N conversion checked; 11 male spines 21-42 y (LUM-06 gave both an MS and a DS); DOI 10.1016/j.jbiomech.2012.11.050 printed on p.651."
  },
  "pass_rule": {
   "template": true,

@@ -821,7 +821,10 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--by-study", action="store_true", help="print the per-study table of every card")
+    ap.add_argument("--plots", metavar="DIR", help="also write the validation plots into DIR (tools/plots/make_all.py)")
     a = ap.parse_args()
+    if a.plots and a.card:
+        ap.error("--plots needs the whole submission (drop --card)")
     cards = load(a.answers)
     if a.selftest:
         mid, means, shifted = selftest_subs(cards)
@@ -867,6 +870,9 @@ def main():
             for uid, x in res.items():
                 print(f"  {cid}/{uid}: {'PASS' if x.get('pass') else 'fail'}  "
                       + ", ".join(f"{k}={v}" for k, v in x.items() if k not in ("pass", "studies_hit", "studies", "sim", "failed_points")))
+    if a.plots:  # the same submission and score, plotted (see tools/plots/README.md)
+        from plots.make_all import make_all
+        make_all(sub, a.plots, score=r, answers=a.answers)
 
 
 if __name__ == "__main__":

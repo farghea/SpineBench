@@ -122,6 +122,8 @@ def load_tests(dirs):
         for path in sorted(base.rglob("*.json")):
             if "outcomes" in path.relative_to(base).parts:
                 continue
+            if any(part.startswith("_") for part in path.relative_to(base).parts[:-1]):
+                continue  # bench/tests/_dropped/...: superseded or removed tests are not part of the catalogue
             try:
                 t = json.loads(path.read_text(encoding="utf-8"))
             except Exception as e:  # noqa: BLE001

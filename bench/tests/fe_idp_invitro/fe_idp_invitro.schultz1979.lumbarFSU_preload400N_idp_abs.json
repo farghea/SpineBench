@@ -15,7 +15,7 @@
  "quantity": {
   "name": "IDP",
   "definition": "absolute intradiscal needle pressure under 400 N compressive preload before moments; mean only (SD not given here; reported in Part II, Berkson 1979)",
-  "unit": "kPa"
+  "unit": "MPa"
  },
  "source": {
   "short": "Schultz 1979",
@@ -24,7 +24,7 @@
   "journal": "J Biomech Eng 101:46-52",
   "doi": "10.1115/1.3426223",
   "n": 42,
-  "sample": "42 lumbar motion segments from 23 cadavers (16 segments from 10 F, 26 from 13 M); posterior elements removed in the first 18; human cadaver lumbar FSUs L1-L2 to L4-L5 (levels pooled; 3 segments from a Marfan donor, 1 herniated disc), degeneration grade 0-4",
+  "sample": "42 lumbar motion segments from 24 fresh lumbar spine sections (Methods p.46; 16 segments from 10 F and 26 from 13 M, i.e. 23 donors as printed - the paper does not resolve 24 vs 23); posterior elements removed in the first 18; human cadaver lumbar FSUs L1-L2 to L4-L5 (levels pooled; 3 segments from a Marfan donor, 1 herniated disc), degeneration grade 0-4",
   "age": "21-60 y (mean 43)",
   "sex": "10 F / 13 M donors",
   "height_cm": null,
@@ -44,14 +44,17 @@
   {
    "x": "compression",
    "load": "400 N axial",
-   "mean": 262,
+   "mean": 0.262,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": null,
    "level": "L1-L5 FSUs pooled",
-   "note": "Table 3 caption (\"mean initial pressure was 262 kPa\"); text cites Part II"
+   "note": "Table 3 caption (\"mean initial pressure was 262 kPa\"); text cites Part II",
+   "orig_kpa": {
+    "mean": 262
+   }
   }
  ],
  "extraction": {
@@ -59,11 +62,11 @@
   "method": "text",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "262 kPa confirmed in Table 3 caption and Results text. | verified 2026-11-12 independent check: OK (262 kPa, Table 3 caption and text p.49; 42 segments)"
+  "check_notes": "262 kPa confirmed in Table 3 caption and Results text. | verified 2026-11-12 independent check: OK (262 kPa, Table 3 caption and text p.49; 42 segments) | 2026-12-05 audit: 262 kPa confirmed (Table 3 caption; Results p.49). Converted kPa -> MPa (mean, sd /1000; originals kept in data[].orig_kpa; quantity.unit kPa -> MPa). | 2026-12-05 audit: shared_sample_with += Berkson 1979 tests (Part II of the same study; same 42 lumbar segments). | 2026-12-05 full check: Table 3 (p.49) re-read on the 200-dpi page render: all means/SDs and the caption value 262 kPa confirmed; '( ) = standard deviation', '(a) = 3 specimens only'; posterior elements removed from the first 18 specimens (p.48). Sample text corrected: Methods p.46 says 24 spine sections (10 F + 13 M donors = 23 as printed), not '23 cadavers'. kPa->MPa conversion checked."
  },
  "pass_rule": {
   "template": true,
-  "rule": "within ±25% of 262 kPa (no SD available)"
+  "rule": "within ±25% of 0.262 MPa (262 kPa; no SD available)"
  },
  "combine_group": "fe_idp_invitro__idp_abs__lumbar_pooled__intact__compression400n",
  "shared_sample_with": [
@@ -72,7 +75,9 @@
   "fe_rom_lumbar_fsu.schultz1979.lumbarFSU_intact_coupled10Nm",
   "fe_resection_lumbar.schultz1979.lumbarFSU_woPE_coupled10Nm",
   "fe_idp_invitro.schultz1979.lumbarFSU_intact_idp_increase",
-  "fe_idp_invitro.schultz1979.lumbarFSU_woPE_idp_increase"
+  "fe_idp_invitro.schultz1979.lumbarFSU_woPE_idp_increase",
+  "segment_stiffness.berkson1979.lumbar_FSU_compression_shear_displacement",
+  "segment_stiffness.berkson1979.lumbar_FSU_coupled_motions_400N_compression_145N_shear"
  ],
  "tags": [
   "lumbar",

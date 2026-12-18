@@ -6,7 +6,7 @@
  "subcategory": "costovertebral_joint",
  "region": "thoracic",
  "levels": [
-  "ribs 2-12"
+  "ribs 2, 4, 6, 8, 10, 12 (right side)"
  ],
  "condition": "cadaveric",
  "quantity": {
@@ -18,20 +18,21 @@
   "short": "Schultz 1974b",
   "authors": "Schultz AB, Benson DR, Hirsch C",
   "year": 1974,
-  "journal": "J Biomech (1974); volume/first page not printed in PDF (last page 318)",
+  "journal": "J Biomech 7:311-318",
   "doi": "10.1016/0021-9290(74)90024-4",
-  "n": 10,
-  "sample": "5 sterna with costal cartilages (costo-sternal) and 5 right-side costo-vertebral specimens (ribs 2-12) from 9 male cadavers; tabulated load-deflection shown for one cadaver each (1101 sternum, 1387 rib heads)",
-  "age": "see Table 1",
+  "n": 5,
+  "sample": "5 thoracic spines (right-side costo-vertebral articulations of ribs 2, 4, 6, 8, 10, 12; 28 rib-head specimens) from 5 of 9 fresh male cadavers (suicide/accident victims); Table 6 tabulates the load-deflection data of one cadaver (1387) only",
+  "age": "rib-head donors 16-30 y (Table 1: 1273 30 y 7 mo, 1292 20 y 1 mo, 1355 16 y 0 mo, 1370 29 y 8 mo, 1387 25 y 5 mo); tabulated cadaver 1387: 25 y 5 mo",
   "sex": "male",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Costo-vertebral specimens: vertebral column fixed, rib cut to a short portion near the head with a loading pin; dead-weight loads 0.25, 0.50, 0.75 kp applied to the rib-head pin in superior, inferior, anterior, posterior and lateral directions (turntable re-orientation); pin deflection in load direction measured photographically ~1 min after load. 1 kp = 9.80665 N.",
+  "summary": "Rib-head specimens: the two vertebrae with which the rib head articulates plus the postero-medial portion of the rib; all costo-vertebral articulations left intact (right-side ligaments and joint capsules kept). The vertebrae were bonded to a stiff cylinder (left transverse processes embedded in acrylic cement, spinal canal filled with cement) held in a rotating-turntable fixture with the disc mid-plane horizontal. A wire loading pin was placed about 1 cm medial of the lateral end of the rib portion; dead-weight loads of 0.25, 0.50 and 0.75 kp (2.45, 4.90, 7.35 N; 1 kp = 9.80665 N) were applied in superior, inferior, anterior, posterior and lateral directions; pin deflection in the load direction was measured photographically about 1 min after loading. Pin coordinates per rib in Table 4 (cm).",
   "how_to_simulate": [
-   "Fix the vertebrae; apply 2.45-7.35 N forces at the rib-head pin location (Tables 3-4 geometry) in 5 directions",
-   "Report pin deflection in the load direction"
+   "Fix both vertebrae of each rib-head specimen; keep only the short postero-medial rib portion",
+   "Apply 2.45, 4.90 and 7.35 N at the rib-head pin point (Table 4 coordinates for cadaver 1387) in superior, inferior, anterior, posterior and lateral directions",
+   "Report pin deflection in the load direction (mm)"
   ],
   "subject_model": null,
   "notes": ""
@@ -905,9 +906,9 @@
  "extraction": {
   "from": "Table 6",
   "method": "table",
-  "uncertainty": "+/-0.05 cm photographic accuracy (authors note poor reproducibility in some cases)",
+  "uncertainty": "as printed (photographic measurement; the authors report that reproducibility was not good in a few cases, p.314)",
   "checked": true,
-  "check_notes": "Read from 200-dpi render (OCR garbled; values re-read visually). Converted: load kp -> N (x9.80665) on x; deflection cm -> mm (x10) as y. Blank cells = intermediate positions obscured in photographs. ONE cadaver per table."
+  "check_notes": "Read from 200-dpi render (OCR garbled; values re-read visually). Converted: load kp -> N (x9.80665) on x; deflection cm -> mm (x10) as y. Blank cells = intermediate positions obscured in photographs. ONE cadaver per table.\n2026-12-05 audit: Every entry of Table 6 (p.318, rib heads of cadaver 1387) re-read from the rendered page and confirmed, incl. omitted cells; kp -> N and cm -> mm confirmed.\n2026-12-05 full check: all 90 Table 6 cells (p.318, rib heads of cadaver 1387; 72 printed values + 18 omitted) re-read from a 300-dpi page render: stored values match (cm x 10 -> mm; kp x 9.80665 -> N: 2.45/4.90/7.35 N). Fixed: (1) source.n 10 -> 5 (5 rib-head spines from 5 cadavers; the 10 counted the 5 sterna of the other test as well); the tabulated data are one cadaver (rows n = 1). (2) source.age 'see Table 1' -> actual ages from Table 1. (3) journal -> J Biomech 7:311-318. (4) protocol.summary fixation corrected ('vertebral column fixed' -> the two vertebrae of each specimen cemented to the fixture cylinder, p.313). (5) extraction.uncertainty '+/-0.05 cm photographic accuracy' is not stated in the paper; replaced by the paper's own statement."
  },
  "pass_rule": {
   "template": true,

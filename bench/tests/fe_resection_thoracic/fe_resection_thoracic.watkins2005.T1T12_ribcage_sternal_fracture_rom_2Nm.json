@@ -21,7 +21,7 @@
   "journal": "Spine 30(11):1283-1286",
   "doi": "10.1097/01.brs.0000164257.69354.bb",
   "n": 10,
-  "sample": "10 fresh-frozen human C7-L1 thoracic spines with intact rib cage, sternum and intercostal muscles (4 specimens had 2-3 rib fractures, repaired with 1/3 tubular plates before testing)",
+  "sample": "10 fresh-frozen human C7-L1 thoracic spines with intact rib cage, sternum and intercostal muscles (4 specimens had 2-3 rib fractures near the sternocostal junction, repaired with 1/3 tubular plates; tested before and after fixation, post-fixation state used as intact)",
   "age": "mean 72 y (range 55-91)",
   "sex": "6 F, 4 M",
   "height_cm": null,
@@ -35,7 +35,7 @@
    "Report overall T1-T12 rotation range (FE: flexion+extension summed; neutral point not identified in the study)"
   ],
   "subject_model": null,
-  "notes": "Primary PDF read 2026-11-12 (replaces values previously taken from Mannen 2015 Table 3 / Liebsch & Wilke 2022). Values = mean (min-max range) of 10; no SD reported. FE is explicitly overall flexion-extension ('flexion and extension moments were not isolated, and a neutral point was not identified'); LB and AR presumably also full range (both sides) - not stated explicitly. Only data sets with all three conditions were analysed (n per condition not stated; 10 assumed). pct_of_intact = % increase vs intact as printed in Table 1 (equals ratio of printed means). Axial compression displacement (50-500 N: 4.72/5.31/5.95 mm) not extracted into this test."
+  "notes": "Primary PDF read 2026-11-12 (replaces values previously taken from Mannen 2015 Table 3 / Liebsch & Wilke 2022). Values = mean (min-max range) of 10; no SD reported. FE is explicitly overall flexion-extension ('flexion and extension moments were not isolated, and a neutral point was not identified'); LB and AR presumably also full range (both sides) - not stated explicitly. Only data sets with all three conditions were analysed (n per condition not stated; 10 assumed). pct_increase_vs_intact = % increase vs intact as printed in Table 1 (equals ratio of printed means). Axial compression displacement (50-500 N: 4.72/5.31/5.95 mm) not extracted into this test."
  },
  "data": [
   {
@@ -47,7 +47,7 @@
    "max": 25.64,
    "median": null,
    "n": 10,
-   "pct_of_intact": 41.7,
+   "pct_increase_vs_intact": 41.7,
    "p_vs_intact": 0.036
   },
   {
@@ -59,7 +59,7 @@
    "max": 26.3,
    "median": null,
    "n": 10,
-   "pct_of_intact": 21.7,
+   "pct_increase_vs_intact": 21.7,
    "p_vs_intact": 0.038
   }
  ],
@@ -68,7 +68,7 @@
   "method": "text",
   "uncertainty": "as printed (0.01 deg)",
   "checked": true,
-  "check_notes": "Read from the primary PDF text layer. Table 1 % increases equal the ratio of printed means (11.24/7.93 = 1.417, 13.17/7.93 = 1.66, 12.61/10.36 = 1.217, 16.04/10.36 = 1.548, 26.59/23.03 = 1.155, 33.60/23.03 = 1.459). Earlier secondary values (FE 11.2 / 13.2, LB 16.0, AR 33.6 deg) agree with the primary to rounding; primary adds min-max ranges for the resection steps and the sternal-fracture LB and AR values."
+  "check_notes": "Read from the primary PDF text layer. Table 1 % increases equal the ratio of printed means (11.24/7.93 = 1.417, 13.17/7.93 = 1.66, 12.61/10.36 = 1.217, 16.04/10.36 = 1.548, 26.59/23.03 = 1.155, 33.60/23.03 = 1.459). Earlier secondary values (FE 11.2 / 13.2, LB 16.0, AR 33.6 deg) agree with the primary to rounding; primary adds min-max ranges for the resection steps and the sternal-fracture LB and AR values. | 2026-12-05 audit: all values (mean, min-max, % increase, p) re-checked against the primary PDF (Results p.1284, Table 1 p.1285): no change. Rib cage removal step = ribs severed 3 cm lateral to the costovertebral joints (rib stumps left), sternum and intercostals removed with it. | 2026-12-05 full check: confirmed every mean and min-max range (Results p.1284, page render), % increase and P (= exact values, render shows 'P = ') vs Table 1 p.1285; moments 2 Nm FE/LB and 5 Nm AR with 50 N axial preload (Methods p.1284); T1 relative to T12 (Optotrak, T12 fixed); n=10, mean 72 y (55-91), 6 F/4 M; step order intact -> sternal fracture -> ribs severed 3 cm lateral to costovertebral articulations (p.1284). Changed source.sample: '...repaired with 1/3 tubular plates before testing' -> '...repaired with 1/3 tubular plates; tested before and after fixation, post-fixation state used as intact' (Results p.1284, Discussion p.1286). DOI not printed in the PDF (Spine 30(11):1283-1286; DOI from papers_all.csv, Crossref-checked). FLAG: pct_increase_vs_intact holds the % INCREASE vs intact (e.g. 66 = 166 % of intact), same convention as Liebsch 2017 tests; LB/AR full range not stated explicitly; n per condition not stated (only complete data sets analysed). Unit deg (as printed). | 2026-12-05 final check: row field pct_of_intact renamed pct_increase_vs_intact (2 rows): the printed values are the % increase relative to intact (checked: mean/intact - 1 reproduces them, e.g. Watkins 2005 anterior removed FE 13.17/7.93 -> +66 %). No tools/ or site/ code reads this field."
  },
  "pass_rule": {
   "template": true,

@@ -11,7 +11,7 @@
  "condition": "ribcage_intact",
  "quantity": {
   "name": "NZ",
-  "definition": "total T1-T12 neutral zone (full range, 0 Nm crossing of 3rd-cycle hysteresis) at +/-5 Nm; grey bar in Fig 3 (median, n=8; range not shown for NZ)",
+  "definition": "total T1-T12 neutral zone in the motion plane at +/-5 Nm, third cycle (the paper does not define NZ; the usual Ulm full-range NZ at 0 Nm is assumed); grey bar in Fig 3 (median, n=8; range not shown for NZ)",
   "unit": "deg"
  },
  "source": {
@@ -76,7 +76,7 @@
   "method": "digitised_figure",
   "uncertainty": "+/-0.6 deg (pixel measurement, 2.79 px/deg; ROM bar tops reproduced Table 2 medians within 0.3 deg)",
   "checked": true,
-  "check_notes": "Calibration check: digitised ROM bars 28.5/31.0/35.0/38.5/28.9/49.3 vs table 28.4/30.8/35.0/38.8/28.8/49.6. NZ re-read visually in 2x zoom: consistent."
+  "check_notes": "Calibration check: digitised ROM bars 28.5/31.0/35.0/38.5/28.9/49.3 vs table 28.4/30.8/35.0/38.8/28.8/49.6. NZ re-read visually in 2x zoom: consistent. | 2026-12-05 audit: Fig 3 NZ bars re-measured on the embedded raster (6.0 px/deg; ROM bar tops reproduce Table 2 within 0.4 deg): 9.57/12.57/16.07/20.56/4.08/8.08 vs stored 9.5/12.4/16.0/20.6/4.1/8.1: no change. Overlay png/OVERLAY_liebsch2020_T1T12_NZ_fig3.png. | 2026-12-05 full check: quantity.definition: removed the stated NZ definition '0 Nm crossing of 3rd-cycle hysteresis' as if from the paper; marked as assumed (paper gives no NZ definition); confirmed Fig 3 (p.4, embedded raster 2059x872, gridlines 6.0 px/deg) grey NZ bar tops FE/LB/AR read 9.42/16.00/3.92 vs stored 9.5/16.0/4.1; same reading of the ROM bar tops reproduces Table 2 medians within 0.4 deg and the whiskers match Table 2 max/min; NZ range not shown, min/max null is right; n=8; paper/DOI/authors/year (Liebsch C, Wilke H-J, Front Bioeng Biotechnol 2020;8:46, doi 10.3389/fbioe.2020.00046) confirmed on PDF p.1; 8 human male C7-L1 rib-cage specimens, source n/age 56+/-7/sex/height/BMD/BMI vs Table 1 p.2; 5 Nm pure moment, no preload, 1 deg/s, 3rd of 3.5 cycles (p.2); step Poly intact [1] = step 1 of the 4-step order of Methods p.2 and Fig 2 caption p.3 (step_index 0-based); unit deg as printed, no conversion."
  },
  "pass_rule": {
   "template": true,

@@ -11,7 +11,7 @@
  "condition": "laminectomy",
  "quantity": {
   "name": "ROM",
-  "definition": "intrinsic T7-T11 rotation range (bilateral, full range) at peak +/-5 Nm, robot-controlled pure moment, ISB coordinate system",
+  "definition": "intrinsic T7-T11 rotation range (bilateral, full range) at peak +/-5 Nm, robot-controlled pure moment, ISB coordinate system; full range inferred (paper: ROM at peak moment in FE, bilateral LB and bilateral AR; summing of both directions not stated explicitly, magnitudes consistent with full range)",
   "unit": "deg"
  },
  "source": {
@@ -20,9 +20,9 @@
   "year": 2014,
   "journal": "Spine J 14:2216-2223",
   "doi": "10.1016/j.spinee.2014.03.026",
-  "sample": "10 fresh-frozen human C7-L1 thoracic torsos with sternum, ribs and all articulations (decompression at T8-T9)",
-  "age": "median 60.5 y (43-70); per specimen 62, 43, 69, 69, 57, 70, 69, 56, 55, 59",
-  "sex": "4 M, 6 F",
+  "sample": "10 fresh-frozen human C7-L1 thoracic torsos with sternum, ribs and all articulations (decompression at T8-T9); intrinsic T7-T11 ROM measured only in the last 7 specimens (T7/T11 sensors added after the first 3), p.2219",
+  "age": "median 60.5 y (43-70); per specimen 62, 43, 69, 69, 57, 70, 69, 56, 55, 59 (all 10 donors; subset not reported separately)",
+  "sex": "4 M, 6 F (all 10 donors)",
   "height_cm": "169 (152-185)",
   "weight_kg": "77 (50-113)",
   "n": 7
@@ -75,7 +75,7 @@
   "method": "table",
   "uncertainty": "as printed (0.01 deg)",
   "checked": true,
-  "check_notes": "Parsed from text layer; global T8-T9 values identical in Lubelski Tables 2 and 4, intrinsic in Tables 3 and 5."
+  "check_notes": "Parsed from text layer; global T8-T9 values identical in Lubelski Tables 2 and 4, intrinsic in Tables 3 and 5. | 2026-12-05 audit: Tables 2-3 (p.2219-2220) and Tables 4-5 re-checked: no change. T7-T11 intrinsic n=7, T1-T12 global n=10 confirmed (Results p.2219). Different specimens from Healy 2014 (10 vs 9 donors, different demographics). | 2026-12-05 full check: all 9 values (mean, SD, n) confirmed character by character against Lubelski 2014 Table 3 p.2220 (and Table 5 p.2221) on a 200 dpi render (+/- read as \"6\" in the text layer; unit deg, no conversion); n, 5 Nm, levels, step order confirmed. Changes: resection.sequence relabelled from the paper Methods (typo \"TT4-T5\"/\"TT8-T9\" removed; facetectomy/costotransversectomy extent as in Methods p.2217-2218); quantity.definition: noted that full range is inferred; source.sample/age/sex: stated that n=7 is a subset and demographics refer to all donors."
  },
  "pass_rule": {
   "template": true,
@@ -106,10 +106,10 @@
   "step_name": "Laminectomy",
   "sequence": [
    "intact",
-   "laminectomy T8-T9 (TT8-T9 levels, SIL removed)",
-   "+ unilateral (right) facetectomy T8-T9",
-   "+ unilateral costotransversectomy (transverse process, pedicle, 3-4 cm rib with its articulations)",
-   "(+ pedicle screw fusion - not extracted)"
+   "laminectomy of T8 and T9 (laminae and SIL removed; inferior 20-30% of the T7 spinous process removed)",
+   "+ right facetectomy T8-T9 (complete resection of the T8 inferior and T9 superior articular processes)",
+   "+ unilateral costotransversectomy (T9 transverse process, pedicle and 3-4 cm of rib with its articulations to the vertebral column)",
+   "(+ pedicle screw fusion T7-T11 - not extracted)"
   ],
   "cumulative": true
  },

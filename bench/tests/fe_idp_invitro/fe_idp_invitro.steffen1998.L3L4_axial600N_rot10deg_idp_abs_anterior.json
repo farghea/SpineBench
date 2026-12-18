@@ -11,8 +11,8 @@
  "condition": "intact (in L1-S1 specimen)",
  "quantity": {
   "name": "IDP",
-  "definition": "absolute pressure (mean, SEM) at 6, 9, 12 mm from the outer anterior disc border (mid-sagittal needle)",
-  "unit": "kPa"
+  "definition": "absolute pressure (mean; SD = SEM x sqrt(16); MPa, converted from kPa) at 6, 9, 12 mm from the outer anterior disc border (mid-sagittal needle)",
+  "unit": "MPa"
  },
  "source": {
   "short": "Steffen 1998",
@@ -28,7 +28,7 @@
   "weight_kg": null
  },
  "protocol": {
-  "summary": "L1-S1 spine, L1/L2 and L5/S1 fused, ends in plaster with L3/L4 disc parallel to fixtures; 6-DOF custom machine: upper platform displacement-controlled (compression, AR, FE), lower platform free in LB and both horizontal translations. 300 N held 15 min, then 600 N axial compression with whole-specimen positions upright, 15 deg flexion, 10 deg extension; at each, 10 deg axial rotation to each side (whole specimen); 2 preconditioning cycles, then a recording cycle (left-to-right and right-to-left, averaged). IDP: three 2.1 mm needles in the mid-plane of L3/L4 (anterior mid-sagittal; left and right posterolateral at 30 deg to sagittal plane), each with three 1.6 mm strain-gauge transducers 6, 9, 12 mm from the outer disc border facing upward. Absolute pressure (kPa), mean (SEM).",
+  "summary": "L1-S1 spine, L1/L2 and L5/S1 fused, ends in plaster with L3/L4 disc parallel to fixtures; 6-DOF custom machine: upper platform displacement-controlled (compression, AR, FE), lower platform free in LB and both horizontal translations. 300 N held 15 min, then 600 N axial compression with whole-specimen positions upright, 15 deg flexion, 10 deg extension; at each, 10 deg axial rotation to each side (whole specimen); 2 preconditioning cycles, then a recording cycle (left-to-right and right-to-left, averaged). IDP: three 2.1 mm needles in the mid-plane of L3/L4 (anterior mid-sagittal; left and right posterolateral at 30 deg to sagittal plane), each with three 1.6 mm strain-gauge transducers 6, 9, 12 mm from the outer disc border facing upward. Absolute pressure reported in kPa (stored in MPa), mean (SEM).",
   "how_to_simulate": [
    "Model L1-S1 (or L2-L5 with rigid ends) with L3/L4 disc horizontal; apply 600 N axial compression on the upper end.",
    "Impose whole-specimen sagittal posture (upright, 15 deg flexion, 10 deg extension) and then 10 deg axial rotation to each side (displacement control; lateral bending and horizontal translations free).",
@@ -41,380 +41,488 @@
   {
    "x": "upright_neutral",
    "load": "600 N axial + posture",
-   "mean": 775.8,
-   "sd": null,
+   "mean": 0.7758,
+   "sd": 0.364,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 91.0,
+   "sem": 0.091,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 775.8,
+    "sem": 91.0
+   }
   },
   {
    "x": "upright_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 886.1,
-   "sd": null,
+   "mean": 0.8861,
+   "sd": 0.362,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 90.5,
+   "sem": 0.0905,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 886.1,
+    "sem": 90.5
+   }
   },
   {
    "x": "upright_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 916.6,
-   "sd": null,
+   "mean": 0.9166,
+   "sd": 0.36,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 90.0,
+   "sem": 0.09,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 916.6,
+    "sem": 90.0
+   }
   },
   {
    "x": "upright_neutral",
    "load": "600 N axial + posture",
-   "mean": 906.3,
-   "sd": null,
+   "mean": 0.9063,
+   "sd": 0.31,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 77.5,
+   "sem": 0.0775,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 906.3,
+    "sem": 77.5
+   }
   },
   {
    "x": "upright_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 1032.9,
-   "sd": null,
+   "mean": 1.0329,
+   "sd": 0.2876,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 71.9,
+   "sem": 0.0719,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1032.9,
+    "sem": 71.9
+   }
   },
   {
    "x": "upright_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 1049.6,
-   "sd": null,
+   "mean": 1.0496,
+   "sd": 0.3672,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 91.8,
+   "sem": 0.0918,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1049.6,
+    "sem": 91.8
+   }
   },
   {
    "x": "upright_neutral",
    "load": "600 N axial + posture",
-   "mean": 858.9,
-   "sd": null,
+   "mean": 0.8589,
+   "sd": 0.3872,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 96.8,
+   "sem": 0.0968,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 858.9,
+    "sem": 96.8
+   }
   },
   {
    "x": "upright_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 998.0,
-   "sd": null,
+   "mean": 0.998,
+   "sd": 0.3768,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 94.2,
+   "sem": 0.0942,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 998.0,
+    "sem": 94.2
+   }
   },
   {
    "x": "upright_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 1033.8,
-   "sd": null,
+   "mean": 1.0338,
+   "sd": 0.3588,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 89.7,
+   "sem": 0.0897,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1033.8,
+    "sem": 89.7
+   }
   },
   {
    "x": "flexion15_neutral",
    "load": "600 N axial + posture",
-   "mean": 810.9,
-   "sd": null,
+   "mean": 0.8109,
+   "sd": 0.3764,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 94.1,
+   "sem": 0.0941,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 810.9,
+    "sem": 94.1
+   }
   },
   {
    "x": "flexion15_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 939.3,
-   "sd": null,
+   "mean": 0.9393,
+   "sd": 0.3856,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 96.4,
+   "sem": 0.0964,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 939.3,
+    "sem": 96.4
+   }
   },
   {
    "x": "flexion15_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 948.4,
-   "sd": null,
+   "mean": 0.9484,
+   "sd": 0.4052,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 101.3,
+   "sem": 0.1013,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 948.4,
+    "sem": 101.3
+   }
   },
   {
    "x": "flexion15_neutral",
    "load": "600 N axial + posture",
-   "mean": 923.1,
-   "sd": null,
+   "mean": 0.9231,
+   "sd": 0.3512,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 87.8,
+   "sem": 0.0878,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 923.1,
+    "sem": 87.8
+   }
   },
   {
    "x": "flexion15_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 1001.6,
-   "sd": null,
+   "mean": 1.0016,
+   "sd": 0.3924,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 98.1,
+   "sem": 0.0981,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1001.6,
+    "sem": 98.1
+   }
   },
   {
    "x": "flexion15_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 1050.1,
-   "sd": null,
+   "mean": 1.0501,
+   "sd": 0.442,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 110.5,
+   "sem": 0.1105,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1050.1,
+    "sem": 110.5
+   }
   },
   {
    "x": "flexion15_neutral",
    "load": "600 N axial + posture",
-   "mean": 949.3,
-   "sd": null,
+   "mean": 0.9493,
+   "sd": 0.4448,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 111.2,
+   "sem": 0.1112,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 949.3,
+    "sem": 111.2
+   }
   },
   {
    "x": "flexion15_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 1085.7,
-   "sd": null,
+   "mean": 1.0857,
+   "sd": 0.4432,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 110.8,
+   "sem": 0.1108,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1085.7,
+    "sem": 110.8
+   }
   },
   {
    "x": "flexion15_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 1101.4,
-   "sd": null,
+   "mean": 1.1014,
+   "sd": 0.4628,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 115.7,
+   "sem": 0.1157,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1101.4,
+    "sem": 115.7
+   }
   },
   {
    "x": "extension10_neutral",
    "load": "600 N axial + posture",
-   "mean": 895.8,
-   "sd": null,
+   "mean": 0.8958,
+   "sd": 0.412,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 103.0,
+   "sem": 0.103,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 895.8,
+    "sem": 103.0
+   }
   },
   {
    "x": "extension10_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 990.3,
-   "sd": null,
+   "mean": 0.9903,
+   "sd": 0.4304,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 107.6,
+   "sem": 0.1076,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 990.3,
+    "sem": 107.6
+   }
   },
   {
    "x": "extension10_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 994.7,
-   "sd": null,
+   "mean": 0.9947,
+   "sd": 0.3688,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 92.2,
+   "sem": 0.0922,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 12,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 994.7,
+    "sem": 92.2
+   }
   },
   {
    "x": "extension10_neutral",
    "load": "600 N axial + posture",
-   "mean": 1016.4,
-   "sd": null,
+   "mean": 1.0164,
+   "sd": 0.358,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 89.5,
+   "sem": 0.0895,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1016.4,
+    "sem": 89.5
+   }
   },
   {
    "x": "extension10_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 1120.4,
-   "sd": null,
+   "mean": 1.1204,
+   "sd": 0.3732,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 93.3,
+   "sem": 0.0933,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1120.4,
+    "sem": 93.3
+   }
   },
   {
    "x": "extension10_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 1136.6,
-   "sd": null,
+   "mean": 1.1366,
+   "sd": 0.386,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 96.5,
+   "sem": 0.0965,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 9,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1136.6,
+    "sem": 96.5
+   }
   },
   {
    "x": "extension10_neutral",
    "load": "600 N axial + posture",
-   "mean": 926.4,
-   "sd": null,
+   "mean": 0.9264,
+   "sd": 0.3744,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 93.6,
+   "sem": 0.0936,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 926.4,
+    "sem": 93.6
+   }
   },
   {
    "x": "extension10_axial_rotation_10deg_left",
    "load": "600 N axial + posture + 10 deg whole-specimen left AR",
-   "mean": 1035.5,
-   "sd": null,
+   "mean": 1.0355,
+   "sd": 0.366,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 91.5,
+   "sem": 0.0915,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1035.5,
+    "sem": 91.5
+   }
   },
   {
    "x": "extension10_axial_rotation_10deg_right",
    "load": "600 N axial + posture + 10 deg whole-specimen right AR",
-   "mean": 1057.9,
-   "sd": null,
+   "mean": 1.0579,
+   "sd": 0.378,
    "min": null,
    "max": null,
    "median": null,
    "n": 16,
-   "sem": 94.5,
+   "sem": 0.0945,
    "needle": "anterior",
    "sensor_mm_from_outer_border": 6,
-   "level": "L3-L4"
+   "level": "L3-L4",
+   "orig_kpa": {
+    "mean": 1057.9,
+    "sem": 94.5
+   }
   }
  ],
  "extraction": {
@@ -422,7 +530,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "All 27 means and SEMs re-read; pdftotext layout matched the table."
+  "check_notes": "All 27 means and SEMs re-read; pdftotext layout matched the table. | 2026-12-05 audit: Table 2 (p.500): all 27 means and SEMs re-read from the rendered page image (scanned PDF; OCR text order unreliable) - all confirmed; spread is SEM (caption), kept as sem. Converted kPa -> MPa (mean, sem /1000; originals in data[].orig_kpa; quantity.unit kPa -> MPa). | 2026-12-05 full check: Table 2 (p.500) re-read from the 220-dpi page render: all 27 means and SEMs confirmed character by character; 16 specimens (Results p.499: 'mean pressure values obtained from the 16 specimens'; 10 M / 6 F, 46.3 y, 29-63). UNIT/SPREAD: the table gives SEM; added data[].sd = SEM x sqrt(16) = 4 x SEM (MPa), SEM kept in data[].sem."
  },
  "pass_rule": {
   "template": true,

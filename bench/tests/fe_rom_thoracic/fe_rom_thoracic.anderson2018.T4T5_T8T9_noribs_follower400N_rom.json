@@ -12,7 +12,7 @@
  "condition": "rib cage removed",
  "quantity": {
   "name": "ROM",
-  "definition": "maximum intervertebral rotation in the loading direction from 0 to 5 Nm (one side), 3rd cycle, mixed-effects estimate with 95% CI",
+  "definition": "maximum intervertebral rotation in the direction of the applied moment from 0 to 5 Nm (Fig 3 caption), 3rd cycle, mixed-effects estimate with 95% CI; flexion, extension, LB_left, LB_right = one direction each; AR (both levels) and LB at T8-T9 = left and right directions combined in the mixed model (Results p 4), i.e. one-side value (mean of the two directions), not the sum",
   "unit": "deg"
  },
  "source": {
@@ -40,7 +40,7 @@
  },
  "data": [
   {
-   "x": "axial_rotation",
+   "x": "AR_one_side",
    "load": "5 Nm + 400 N follower",
    "mean": 1.66,
    "sd": null,
@@ -79,7 +79,7 @@
    "ci95_hi": 1.12
   },
   {
-   "x": "lateral_bending_left",
+   "x": "LB_left",
    "load": "5 Nm + 400 N follower",
    "mean": 0.31,
    "sd": null,
@@ -92,7 +92,7 @@
    "ci95_hi": 0.46
   },
   {
-   "x": "lateral_bending_right",
+   "x": "LB_right",
    "load": "5 Nm + 400 N follower",
    "mean": 0.3,
    "sd": null,
@@ -106,7 +106,7 @@
    "note": "text reports +76% for right LB at T4-T5, but figure shows ~+27% and no significance star; digitised values kept"
   },
   {
-   "x": "axial_rotation",
+   "x": "AR_one_side",
    "load": "5 Nm + 400 N follower",
    "mean": 2.18,
    "sd": null,
@@ -145,7 +145,7 @@
    "ci95_hi": 1.18
   },
   {
-   "x": "lateral_bending",
+   "x": "LB_one_side",
    "load": "5 Nm + 400 N follower",
    "mean": 0.43,
    "sd": null,
@@ -163,7 +163,7 @@
   "method": "digitised_figure",
   "uncertainty": "±0.02 deg bars, ±0.03 deg caps (1 px = 0.01 deg; 0.5 deg gridlines)",
   "checked": true,
-  "check_notes": "Pixel digitisation. Check vs text % ROM increase with rib removal: T4-T5 AR 152% (digitised +153%), flexion 57% (+57%), extension 68% (+65%), left LB 48% (+50%); T8-T9 AR 27% (+27%), LB 72% (+74%). Right LB T4-T5 text 76% vs digitised +27% - discrepancy in paper, figure kept."
+  "check_notes": "Pixel digitisation. Check vs text % ROM increase with rib removal: T4-T5 AR 152% (digitised +153%), flexion 57% (+57%), extension 68% (+65%), left LB 48% (+50%); T8-T9 AR 27% (+27%), LB 72% (+74%). Right LB T4-T5 text 76% vs digitised +27% - discrepancy in paper, figure kept. | 2026-12-05 audit: Fig 3 re-digitised by pixel analysis (bar tops and CI caps vs gridlines, 131 px/deg): all 9 estimates and CIs within 0.02 deg; overlay overlays/anderson2018_fig3_overlay.png. Right LB T4-T5: figure has no significance star while text quotes +76% (the same 76% as the pressure-moment slope sentence) - likely a text error in the paper. shared_sample_with extended (Sis 2016, Mannen 2018). | 2026-12-05 full check: Fig 3 re-digitised from the embedded image (3141x2283 px, 392 px/deg on the 0.5-deg gridlines): all 9 estimates and 18 CI bounds within 0.01 deg of stored values; n = 7 (3F/4M, 66+/-4 y, 1.71 m, 75.8 kg). FIXED direction labels: x 'axial_rotation' -> 'AR_one_side', 'lateral_bending' (T8-T9) -> 'LB_one_side', 'lateral_bending_left/right' -> 'LB_left/LB_right' (directions combined for AR at both levels and LB at T8-T9, Results p 4; ROM = 0 to 5 Nm in the moment direction, Fig 3 caption); quantity.definition updated. Values unchanged. Rib removal = ribs cut ~2 cm lateral to costotransverse joints (Methods p 3)."
  },
  "pass_rule": {
   "template": true,
@@ -180,6 +180,8 @@
   "digitised"
  ],
  "shared_sample_with": [
-  "anderson2016: same specimens"
+  "fe_rom_thoracic.anderson2016.* (same specimens)",
+  "fe_rom_thoracic.sis2016.* (same specimens, stated)",
+  "fe_resection_thoracic.mannen2018.* (same specimens)"
  ]
 }

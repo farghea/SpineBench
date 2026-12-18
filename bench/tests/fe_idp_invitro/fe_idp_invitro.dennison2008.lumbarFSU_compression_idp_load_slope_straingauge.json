@@ -13,8 +13,8 @@
  "condition": "intact FSU",
  "quantity": {
   "name": "IDP-load slope",
-  "definition": "slope of nucleus pressure vs axial compressive force measured with two needle-mounted strain-gauge sensors (Sensor 1, Sensor 2) at the nucleus centre, per specimen",
-  "unit": "kPa/N"
+  "definition": "slope of nucleus pressure vs axial compressive force measured with two needle-mounted strain-gauge sensors (Sensor 1, Sensor 2) at the nucleus centre, per specimen. Paper unit kPa/N = MPa/kN (numerically identical).",
+  "unit": "MPa/kN"
  },
  "source": {
   "short": "Dennison 2008",
@@ -34,7 +34,7 @@
   "how_to_simulate": [
    "Model the FSU with both endplates fully bonded to rigid plates; constrain to pure axial compression.",
    "Apply 0-2000 N axial compression quasi-statically.",
-   "Report slope of nucleus (centre) pressure vs compressive force (kPa/N) over the linear range; compare per level/specimen."
+   "Report slope of nucleus (centre) pressure vs compressive force (MPa/kN) over the linear range; compare per level/specimen."
   ],
   "subject_model": null,
   "notes": "Table 1 also gives disc grade (2-3) and major disc diameter 51-63 mm. Abstract prints L1-L2 FBG sensitivity as 0.702±0.043 kPa/N but Table 1 gives 0.705±0.043; Table value used (mean 0.902 kPa/N in text matches Table values)."
@@ -176,7 +176,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "All 10 values re-read from Table 1. Strain-gauge slopes (0.251-0.850) are systematically lower than FBG (0.705-1.07); authors suspect non-hydrostatic nucleus."
+  "check_notes": "All 10 values re-read from Table 1. Strain-gauge slopes (0.251-0.850) are systematically lower than FBG (0.705-1.07); authors suspect non-hydrostatic nucleus. | 2026-12-05 audit: Table 1 (p.3) re-read: all values (FBG mean±SD, r2; strain-gauge sensors 1 and 2), levels, sex-age confirmed; n=5 FSUs. Unit relabelled kPa/N -> MPa/kN (numerically identical). Added shared_sample_with (same 5 FSUs measured with FBG and strain-gauge sensors)."
  },
  "pass_rule": {
   "template": true,
@@ -190,5 +190,8 @@
   "compression",
   "IDP slope",
   "sensor method"
+ ],
+ "shared_sample_with": [
+  "fe_idp_invitro.dennison2008.lumbarFSU_compression_idp_load_slope_FBG"
  ]
 }

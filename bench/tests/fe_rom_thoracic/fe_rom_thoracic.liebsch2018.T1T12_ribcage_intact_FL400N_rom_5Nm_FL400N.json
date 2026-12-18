@@ -56,7 +56,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 5.6,
+   "median": 5.5,
    "n": 8
   },
   {
@@ -66,7 +66,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 3.6,
+   "median": 3.4,
    "n": 8
   },
   {
@@ -86,7 +86,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 8.9,
+   "median": 8.7,
    "n": 8
   },
   {
@@ -96,16 +96,16 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 8.6,
+   "median": 8.7,
    "n": 8
   }
  ],
  "extraction": {
   "from": "Figs 3-5",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.3 deg (pixel measurement at 200 dpi, 5.2 px/deg, bar borders; raster figure)",
+  "uncertainty": "+/-0.15 deg (1 px = 0.13 deg)",
   "checked": true,
-  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %)."
+  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %). | 2026-12-05 audit: all medians re-digitised from the embedded Fig 3-5 rasters by pixel analysis (bar end vs fitted gridlines; overlay overlays/liebsch2018_fig*_overlay.png in R3_audit/A4_thoracic_rom). Corrected: LB_left 3.6->3.4. Range whiskers not extracted (whisker ends inside hatched bars not reliably readable). | 2026-12-05 full check: re-digitised from the embedded Fig 3-5 raster (gridline fit, ~7.8 px/deg; bar end measured both from the fitted zero and as bar length from its own base border; best estimate = mean of the two, changed only where the stored value was >=0.095 deg off). Changed extension 5.6 -> 5.5 (Fig 3 bottom-right: 5.55/5.40; text -46 % of 10.0 = 5.4), AR_right 8.6 -> 8.7 (Fig 5 bottom-left: 8.68/8.80; text -26 % of 11.7 = 8.7), AR_left 8.9 -> 8.7 (Fig 5 bottom-right: 8.83/8.66; text -26 % of 11.8 = 8.7). Flexion 6.3 (6.27/6.36), LB_left 3.4 (3.44/3.52), LB_right 3.5 (3.58/3.53) confirmed. 400 N follower load (40 kg dead weight), same 8 specimens. Overlays in R3_audit/FULL_F4/work_H4/L18_fig*_overlay.png."
  },
  "pass_rule": {
   "template": true,

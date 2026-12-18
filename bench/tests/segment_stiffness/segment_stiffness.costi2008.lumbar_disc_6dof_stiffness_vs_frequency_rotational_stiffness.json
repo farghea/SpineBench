@@ -1,0 +1,262 @@
+{
+ "id": "segment_stiffness.costi2008.lumbar_disc_6dof_stiffness_vs_frequency_rotational_stiffness",
+ "title": "Lumbar disc (posterior elements removed) stiffness in 6 DOF at 0.001-1 Hz under 0.4 MPa preload - rotational stiffness",
+ "layer": "property",
+ "category": "segment_stiffness",
+ "subcategory": "dynamic_stiffness",
+ "region": "lumbar",
+ "levels": [
+  "L1-L2",
+  "L2-L3",
+  "L3-L4"
+ ],
+ "condition": "vertebra-disc-vertebra, posterior elements removed",
+ "quantity": {
+  "name": "dynamic stiffness per DOF vs frequency - rotational stiffness",
+  "definition": "slope of force (moment) vs translation (rotation) over cycles 2..end at each frequency. Hexapod axes: +x anterior, +y left lateral, +z superior; rotations about the disc centre (from radiographs); upper vertebra driven, lower fixed. Posterior elements (transverse/spinous processes and facet joints) removed; ALL and PLL preserved. [this test: rows in Nm/deg only, split 2026-12-05]",
+  "unit": "Nm/deg"
+ },
+ "source": {
+  "short": "Costi 2008",
+  "authors": "Costi JJ, Stokes IA, Gardner-Morse MG, Iatridis JC",
+  "year": 2008,
+  "journal": "Spine 33(16):1731-1738",
+  "doi": "10.1097/BRS.0b013e31817bb116",
+  "n": 9,
+  "sample": "9 lumbar vertebra-disc-vertebra segments (L1-L2 x3, L2-L3 x3, L3-L4 x3) from 7 spines; analysed n 6-9 per DOF; human cadaveric lumbar discs (donor weight 84.5 (20.8) kg), Thompson grade 1 (2), 3 (5), 4 (1), 5 (1)",
+  "age": "mean (SD) 41.9 (18.4) y, range 16-60",
+  "sex": "5 M, 2 F (donors)",
+  "height_cm": null,
+  "weight_kg": null
+ },
+ "protocol": {
+  "summary": "Hexapod robot in 37 C PBS with protease inhibitors; 0.4 MPa axial preload for ~16 h overnight, maintained during all tests; sinusoids at 0.001/0.01/0.1/1 Hz (2/5/10/10 cycles) in random DOF/frequency order with recovery at 0.4 MPa between tests (~44 h per disc).",
+  "how_to_simulate": [
+   "Model a vertebra-disc-vertebra segment without posterior elements (keep ALL/PLL); fix the lower vertebra; rotation centre = disc centre",
+   "Equilibrate under 0.4 MPa axial compressive stress (x disc area; paper assumed ~1500 mm2 -> ~600 N) at 37 C if the model is poroelastic",
+   "Apply sinusoidal displacement in one DOF at a time: +-0.25 mm compression, +-0.6 mm A-P/lateral shear, +-2 deg flexion-extension, +-3 deg lateral bending, +-2 deg axial rotation, at 0.001, 0.01, 0.1 and 1 Hz (other DOF held)",
+   "Stiffness = linear regression slope of force/moment vs displacement over cycles 2..end (loading and unloading; asymmetric DOFs split by direction); phase angle from cross-spectral density"
+  ],
+  "subject_model": null,
+  "notes": "Coordinate system: Hexapod axes: +x anterior, +y left lateral, +z superior; rotations about the disc centre (from radiographs); upper vertebra driven, lower fixed. Posterior elements (transverse/spinous processes and facet joints) removed; ALL and PLL preserved. Values are mean (95% CI); sd derived as CI/t(0.975,n-1)*sqrt(n). Compressive stiffness converted by the authors (Table 3) to apparent modulus 23.6-34.4 MPa assuming 1500 mm2 area and 10 mm height."
+ },
+ "data": [
+  {
+   "x": "lateral bending",
+   "frequency_Hz": 0.001,
+   "load": "sinusoid at 0.001 Hz, 0.4 MPa axial preload",
+   "mean": 3.4,
+   "sd": 1.62,
+   "ci95_half": 1.5,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "lateral bending",
+   "frequency_Hz": 0.01,
+   "load": "sinusoid at 0.01 Hz, 0.4 MPa axial preload",
+   "mean": 3.8,
+   "sd": 1.62,
+   "ci95_half": 1.5,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "lateral bending",
+   "frequency_Hz": 0.1,
+   "load": "sinusoid at 0.1 Hz, 0.4 MPa axial preload",
+   "mean": 4.1,
+   "sd": 1.73,
+   "ci95_half": 1.6,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "lateral bending",
+   "frequency_Hz": 1,
+   "load": "sinusoid at 1 Hz, 0.4 MPa axial preload",
+   "mean": 4.6,
+   "sd": 2.27,
+   "ci95_half": 2.1,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7
+  },
+  {
+   "x": "flexion",
+   "frequency_Hz": 0.001,
+   "load": "sinusoid at 0.001 Hz, 0.4 MPa axial preload",
+   "mean": 2.3,
+   "sd": 2.1,
+   "ci95_half": 2.2,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "flexion",
+   "frequency_Hz": 0.01,
+   "load": "sinusoid at 0.01 Hz, 0.4 MPa axial preload",
+   "mean": 2.8,
+   "sd": 2.29,
+   "ci95_half": 2.4,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "flexion",
+   "frequency_Hz": 0.1,
+   "load": "sinusoid at 0.1 Hz, 0.4 MPa axial preload",
+   "mean": 3.0,
+   "sd": 2.38,
+   "ci95_half": 2.5,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "flexion",
+   "frequency_Hz": 1,
+   "load": "sinusoid at 1 Hz, 0.4 MPa axial preload",
+   "mean": 3.3,
+   "sd": 2.76,
+   "ci95_half": 2.9,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "extension",
+   "frequency_Hz": 0.001,
+   "load": "sinusoid at 0.001 Hz, 0.4 MPa axial preload",
+   "mean": 2.1,
+   "sd": 1.52,
+   "ci95_half": 1.6,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "extension",
+   "frequency_Hz": 0.01,
+   "load": "sinusoid at 0.01 Hz, 0.4 MPa axial preload",
+   "mean": 2.8,
+   "sd": 1.91,
+   "ci95_half": 2.0,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "extension",
+   "frequency_Hz": 0.1,
+   "load": "sinusoid at 0.1 Hz, 0.4 MPa axial preload",
+   "mean": 3.0,
+   "sd": 2.0,
+   "ci95_half": 2.1,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "extension",
+   "frequency_Hz": 1,
+   "load": "sinusoid at 1 Hz, 0.4 MPa axial preload",
+   "mean": 3.5,
+   "sd": 2.29,
+   "ci95_half": 2.4,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "axial rotation",
+   "frequency_Hz": 0.001,
+   "load": "sinusoid at 0.001 Hz, 0.4 MPa axial preload",
+   "mean": 2.3,
+   "sd": 0.781,
+   "ci95_half": 0.6,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 9
+  },
+  {
+   "x": "axial rotation",
+   "frequency_Hz": 0.01,
+   "load": "sinusoid at 0.01 Hz, 0.4 MPa axial preload",
+   "mean": 2.6,
+   "sd": 0.911,
+   "ci95_half": 0.7,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 9
+  },
+  {
+   "x": "axial rotation",
+   "frequency_Hz": 0.1,
+   "load": "sinusoid at 0.1 Hz, 0.4 MPa axial preload",
+   "mean": 2.7,
+   "sd": 0.911,
+   "ci95_half": 0.7,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 9
+  },
+  {
+   "x": "axial rotation",
+   "frequency_Hz": 1,
+   "load": "sinusoid at 1 Hz, 0.4 MPa axial preload",
+   "mean": 2.9,
+   "sd": 1.04,
+   "ci95_half": 0.8,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 9
+  }
+ ],
+ "extraction": {
+  "from": "Table 1 (PMC author manuscript p.14)",
+  "method": "table",
+  "uncertainty": "tabulated",
+  "checked": true,
+  "check_notes": "All 32 values compared between pdftotext output and the rendered (rotated) table image; axial-rotation column read from the image (cut off in text). | 2026-12-05 audit: all 32 Table 1 values (PMC author manuscript p.14) re-checked incl. per-DOF N: correct. Parenthesised values are 95% CI (caption 'Mean (95% Confidence Interval)'), stored as ci95_half (interpreted as half-width; paper does not say +/-); sd back-computed. Sample (9 segments from 7 spines, 5M/2F, 41.9 (18.4) y, 16-60, grades), amplitudes, 0.4 MPa preload, 37 C, frequencies confirmed (Methods p.3). Units N/mm (translations) and Nm/deg (rotations) as printed. PDF in folder is the PMC author manuscript (page numbers refer to it). Unchanged. | 2026-12-05 full check: all 32 Table 1 means and 95% CI values plus per-DOF N re-read from a 200 dpi render of the PMC manuscript p.14: correct; sd = CI/t(0.975,n-1)*sqrt(n) recomputed. Sample (9 segments, 7 spines, 5M/2F, 41.9 (18.4) y, 16-60), amplitudes, 0.4 MPa, Table 3 modulus range 23.6-34.4 MPa confirmed. quantity.unit 'mixed' replaced by explicit units (paper: N/mm and Nm/degree); no value changed. | 2026-12-05 final check: split from segment_stiffness.costi2008.lumbar_disc_6dof_stiffness_vs_frequency (quantity.unit listed several units: N/mm, Nm/deg); this part: _rotational_stiffness."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD at each frequency; for elastic (rate-independent) models compare with the 0.001 Hz (quasi-static) row"
+ },
+ "combine_group": "segment_stiffness__dynamic_stiffness_vs_frequency__lumbar_disc__posterior_elements_removed__0_4mpa_preload_0_001_1hz",
+ "tags": [
+  "lumbar",
+  "in vitro",
+  "human",
+  "disc",
+  "posterior elements removed",
+  "viscoelastic",
+  "hexapod",
+  "passive"
+ ],
+ "shared_sample_with": [
+  "segment_stiffness.costi2008.lumbar_disc_6dof_phase_angle_vs_frequency"
+ ]
+}

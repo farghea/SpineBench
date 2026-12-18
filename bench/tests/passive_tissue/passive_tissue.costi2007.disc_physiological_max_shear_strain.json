@@ -9,13 +9,14 @@
   "T12-L1",
   "L1-L2",
   "L2-L3",
+  "L3-L4",
   "L4-L5"
  ],
  "condition": "grade 1-3, 100 N preload",
  "quantity": {
   "name": "physiological maximum shear strain",
-  "definition": "largest regional MSS per unit input x maximum reported lumbar segmental ROM (extrapolated)",
-  "unit": "%"
+  "definition": "largest regional maximum shear strain (tensorial, (P1-P3)/2 of the small-strain 3-D tensor; fraction, 0.126 = 12.6 %) MSS per unit input x maximum reported lumbar segmental ROM (extrapolated); small-strain 3-D tensor from wire-grid displacements (in-plane by linear shape functions, z strain = dZ/Z0); MSS = (P1-P3)/2 (tensorial, not engineering shear strain); values are mean with 95% CI (no SD reported)",
+  "unit": "fraction"
  },
  "source": {
   "short": "Costi 2007",
@@ -24,11 +25,11 @@
   "journal": "J Biomech 40(11):2457-2466",
   "doi": "10.1016/j.jbiomech.2006.11.006",
   "n": 9,
-  "sample": "9 lumbar disc (vertebra-disc-vertebra hemi-body) specimens (T12-L1 to L4-L5) from 3 male spines; 7 grade 1, 2 grade 2-3",
+  "sample": "9 lumbar disc (vertebra-disc-vertebra hemi-body) specimens from 3 male spines: T12-L1 x2, L1-L2 x1, L2-L3 x3, L3-L4 x2, L4-L5 x1; Thompson grade: 7 grade 1, 2 between grades 2 and 3",
   "age": "29, 32, 54 y",
   "sex": "3 male",
-  "height_cm": null,
-  "weight_kg": null
+  "height_cm": 172.7,
+  "weight_kg": 79.5
  },
  "protocol": {
   "summary": "Discs tagged with radiographic markers (endplates, periphery band, mid-transverse grid of 0.25 mm tantalum wires at +-45 deg); hemi-vertebrae potted; 0.15 M PBS at 4 C; 100 N compressive preload 3 h; 10-min ramp displacements/rotations (mean compression 1.1 mm, lateral shear +-0.7 mm, AP shear +-0.9 mm, flexion/extension +-5.3 deg, axial rotation +-2.5 deg, lateral bending +-4.8 deg), stereo-radiography; 3-D maximum shear strain (MSS) from marker triads/tetrahedra, normalised per mm or per degree; largest regional MSS reported; physiological MSS = largest regional MSS x maximum reported ROM.",
@@ -44,114 +45,130 @@
   {
    "x": "compression",
    "load": "max ROM 1.4 mm",
-   "mean": 12.6,
+   "mean": 0.126,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
-   "n": 9,
+   "n": 5,
    "ci95": [
-    11.9,
-    13.3
-   ]
+    0.119,
+    0.133
+   ],
+   "n_note": "N=5",
+   "mean_pct_reported": 12.6
   },
   {
    "x": "anterior shear",
    "load": "max ROM 1.4 mm",
-   "mean": 11.5,
+   "mean": 0.115,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
-   "n": 9,
+   "n": 8,
    "ci95": [
-    10.6,
-    12.5
-   ]
+    0.106,
+    0.125
+   ],
+   "n_note": "N=8 (all shear tests)",
+   "mean_pct_reported": 11.5
   },
   {
    "x": "posterior shear",
    "load": "max ROM 1.5 mm",
-   "mean": 11.6,
+   "mean": 0.116,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
-   "n": 9,
+   "n": 8,
    "ci95": [
-    11.3,
-    11.9
-   ]
+    0.113,
+    0.119
+   ],
+   "n_note": "N=8 (all shear tests)",
+   "mean_pct_reported": 11.6
   },
   {
    "x": "lateral shear",
    "load": "max ROM 1.5 mm",
-   "mean": 14.4,
+   "mean": 0.144,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
-   "n": 9,
+   "n": 8,
    "ci95": [
-    13.4,
-    15.5
-   ]
+    0.134,
+    0.155
+   ],
+   "n_note": "N=8 (all shear tests); left/right pooled",
+   "mean_pct_reported": 14.4
   },
   {
    "x": "flexion",
    "load": "max ROM 13 deg",
-   "mean": 38.3,
+   "mean": 0.383,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
-   "n": 9,
+   "n": 7,
    "ci95": [
-    35.1,
-    41.6
-   ]
+    0.351,
+    0.416
+   ],
+   "n_note": "N=7",
+   "mean_pct_reported": 38.3
   },
   {
    "x": "extension",
    "load": "max ROM 5 deg",
-   "mean": 13.5,
+   "mean": 0.135,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 9,
    "ci95": [
-    12.5,
-    14.5
-   ]
+    0.125,
+    0.145
+   ],
+   "n_note": "N=9",
+   "mean_pct_reported": 13.5
   },
   {
    "x": "axial rotation",
    "load": "max ROM 3 deg",
-   "mean": 9.4,
+   "mean": 0.094,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 9,
    "ci95": [
-    8.1,
-    10.5
-   ]
+    0.081,
+    0.105
+   ],
+   "n_note": "N=9 right, N=7 left; left/right pooled, n = specimens with at least one side",
+   "mean_pct_reported": 9.4
   },
   {
    "x": "lateral bending",
    "load": "max ROM 10 deg",
-   "mean": 57.8,
+   "mean": 0.578,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
-   "n": 9,
+   "n": 8,
    "ci95": [
-    42.0,
-    74.0
-   ]
+    0.42,
+    0.74
+   ],
+   "n_note": "N=8 left, N=7 right; left/right pooled, n = specimens with at least one side",
+   "mean_pct_reported": 57.8
   }
  ],
  "extraction": {
@@ -159,7 +176,7 @@
   "method": "table",
   "uncertainty": "as printed (extrapolated by authors)",
   "checked": true,
-  "check_notes": "Table 1 of PMC author manuscript (text layer; wide table columns re-assembled). 95% CI stored in 'ci95'. doi not printed."
+  "check_notes": "Table 1 of PMC author manuscript (text layer; wide table columns re-assembled). 95% CI stored in 'ci95'. doi not printed. | 2026-12-05 audit: per-row n corrected to the Results p.5 counts (compression n 9->5; anterior shear n 9->8; posterior shear n 9->8; lateral shear n 9->8; flexion n 9->7; lateral bending n 9->8); levels: L3-L4 added (2 of 9 specimens, Methods p.3); donor height 172.7 (2.5) cm and weight 79.5 (8.2) kg added; MSS definition clarified ((P1-P3)/2, small strain). Means and 95% CI re-checked against Table 1 (all correct). | 2026-12-05 final check: strain converted from % to fraction (mean and 95% CI /100; printed % kept in mean_pct_reported), unit % -> fraction."
  },
  "pass_rule": {
   "template": true,

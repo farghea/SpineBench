@@ -13,8 +13,8 @@
  "condition": "non-degenerate (grade I)",
  "quantity": {
   "name": "|G*| dynamic shear modulus",
-  "definition": "magnitude of complex shear modulus, torsional shear, 0.01 rad amplitude, 10% compressive offset",
-  "unit": "kPa"
+  "definition": "magnitude of complex shear modulus |G*| = sigma0/gamma0 = sqrt(G'^2+G''^2) (Eq. 1); torsional shear, peripheral shear stress = torque*a/Ip and shear strain gamma = theta*a/h (rad); strain amplitude 0.01 rad; 10% compressive offset strain; humidity chamber, impermeable platens",
+  "unit": "MPa"
  },
  "source": {
   "short": "Iatridis 1997a",
@@ -43,8 +43,8 @@
   {
    "x": "1 rad/s",
    "load": "0.01 rad",
-   "mean": 7.4,
-   "sd": 11.6,
+   "mean": 0.0074,
+   "sd": 0.0116,
    "min": null,
    "max": null,
    "median": null,
@@ -53,8 +53,8 @@
   {
    "x": "10 rad/s",
    "load": "0.01 rad",
-   "mean": 11.3,
-   "sd": 17.9,
+   "mean": 0.0113,
+   "sd": 0.0179,
    "min": null,
    "max": null,
    "median": null,
@@ -63,8 +63,8 @@
   {
    "x": "100 rad/s",
    "load": "0.01 rad",
-   "mean": 19.8,
-   "sd": 31.4,
+   "mean": 0.0198,
+   "sd": 0.0314,
    "min": null,
    "max": null,
    "median": null,
@@ -76,7 +76,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 from text layer (mean +- SD, n=13). Table 1 viscoelastic spectrum parameters are model fits - not extracted. Same laboratory as Iatridis 1997b (J Orthop Res); sample overlap not stated. doi not printed."
+  "check_notes": "Table 2 from text layer (mean +- SD, n=13). Table 1 viscoelastic spectrum parameters are model fits - not extracted. Same laboratory as Iatridis 1997b (J Orthop Res); sample overlap not stated. doi not printed. | 2026-12-05 audit: verified Table 2 (p.1010) and Methods (n=13 samples, 8 spines, 16-68 y, levels as printed); |G*| converted kPa -> MPa (7.40 kPa -> 0.0074 MPa etc.). Possible specimen overlap with Iatridis 1997b (same lab, grade I NP) not stated in either paper. | 2026-12-05 full check: Table 2 (p.1010, 400-dpi render): |G*| 7.40+-11.6, 11.3+-17.9, 19.8+-31.4 kPa at 1, 10, 100 rad/s, mean+-SD, n=13 -> 0.0074/0.0113/0.0198 MPa (SD 0.0116/0.0179/0.0314), match; Methods p.1006: 13 samples from 8 spines, 16-68 y, grade I, thickness 1.44+-0.39 mm, 8 mm trephine, levels L2-3 n=1, L3-4 n=6, L4-5 n=1 (as printed, sums to 8), RMS-800 parallel plates, 10% compression, gamma0 0.01 rad, 1-100 rad/s, ramps 0.05/0.10/0.15 rad in ~25 ms; all match. PDF Iatridis1997JB.pdf confirmed as J Biomech 30:1005-1013 (PII S0021-9290(97)00069-9) = 1997a. quantity.definition now states the shear stress/strain measure (Fig 2, p.1006) and Eq. 1."
  },
  "pass_rule": {
   "template": true,

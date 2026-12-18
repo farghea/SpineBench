@@ -1,0 +1,104 @@
+{
+  "id": "segment_stiffness.asano1992.L4L5_FSU_compression_secondary",
+  "title": "Lumbar L4-L5 motion segments in axial compression: force at 0.5, 1.0 and 1.5 mm (Asano 1992, digitised from a re-plot)",
+  "layer": "property",
+  "category": "segment_stiffness",
+  "subcategory": "secondary compilation",
+  "region": "lumbar",
+  "levels": [
+    "L4-L5"
+  ],
+  "condition": "intact motion segment",
+  "quantity": {
+    "name": "axial compression force-displacement curve",
+    "definition": "axial compressive force at 0.5, 1.0 and 1.5 mm axial displacement (square markers)",
+    "unit": "N"
+  },
+  "source": {
+    "short": "Asano 1992",
+    "authors": "Asano S, Kaneda K, Umehara S, Tadano S",
+    "year": 1992,
+    "journal": "Spine 17(11):1343-1352",
+    "doi": "10.1097/00007632-199211000-00014",
+    "n": null,
+    "sample": "human L4-L5 functional spinal units, intact (posterior elements present), cyclic loading (from the title of Asano 1992 and the Ghezelbash 2020a Fig 4 caption); number of specimens not known because the original paper is not available",
+    "age": "",
+    "sex": "",
+    "height_cm": null,
+    "weight_kg": null
+  },
+  "protocol": {
+    "summary": "Cyclic compression-tension of intact L4-L5 FSUs (Asano et al. 1992); rate and preload not given in the secondary source. Legend of Fig 4a reads \"Asano et al. (1999)\"; the caption and reference list give 1992.",
+    "how_to_simulate": [
+      "Model an intact L4-L5 motion segment; fix the lower vertebra",
+      "Apply axial compression slowly",
+      "Report the compressive force at 0.5, 1.0 and 1.5 mm axial displacement"
+    ],
+    "subject_model": null,
+    "notes": "Original paper (Asano 1992, Spine) not available (papers_all.csv: spine_inaccessible); values digitised from the re-plot in Ghezelbash F et al. 2020, J Biomech 102:109463, Fig 4a (lime squares; legend there reads 'Asano et al. (1999)', caption and reference list give 1992). Not checked against the original; n, loading rate and preload unknown. Error bars are drawn in the re-plot but not defined; not extracted as SD."
+  },
+  "data": [
+    {
+      "x": "L4-L5 FSU, mean",
+      "x_value": 0.5,
+      "load": "",
+      "mean": 246,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": null
+    },
+    {
+      "x": "L4-L5 FSU, mean",
+      "x_value": 1.0,
+      "load": "",
+      "mean": 608,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": null
+    },
+    {
+      "x": "L4-L5 FSU, mean",
+      "x_value": 1.5,
+      "load": "",
+      "mean": 1203,
+      "sd": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "n": null,
+      "note": "error bar about +/-95 N drawn at 1.5 mm in the re-plot (type not stated)"
+    }
+  ],
+  "extraction": {
+    "from": "Asano 1992 data as re-plotted in Ghezelbash 2020a (J Biomech 102:109463) Fig 4a, p.6 (lime square markers); original not available",
+    "method": "digitised_figure",
+    "uncertainty": "+/-0.01 mm, +/-30 N; where curves overlap below 0.3 mm: +/-60 N",
+    "checked": true,
+    "check_notes": "Page rendered at 600 dpi; axes from tick marks (831 px/mm, 0.302 px/N); curves found by colour (green = Brown, red = Markolf & Morris, lime squares = Asano) in column scans every 0.025-0.1 mm, line style (solid/dashed/dash-dot) assigned by continuity and checked against a gridded zoom. Values are the review authors' plot of the primary data, not the primary paper. | 2026-12-05 audit: re-digitised Fig 4a markers on the embedded 1713x1631 bitmap (x-axis row 628.5 = 0 N, frame top row 25 = 4000 N, x 414.7 px/mm): 0.50 mm 248 N, 1.00 mm 606 N, 1.50 mm 1200 N, all within +/-5 N of the stored 246/608/1203 (overlay F3_ghezelbash2020a_asano1992_fig4a_overlay.png). Relabelled to the original study (id was segment_stiffness.ghezelbash2020a.L4L5_FSU_asano1992_compression_secondary; source.short was 'Ghezelbash 2020a'); DOI from Crossref via papers_all.csv. Could NOT be checked against Asano 1992 itself (PDF not available). | 2026-12-05 full check: re-digitised the three lime squares on the embedded 1713x1631 bitmap of Ghezelbash 2020a Fig 4a (J Biomech 102:109463, DOI 10.1016/j.jbiomech.2019.109463; y ticks 0-4000 N at 75.4 px/500 N, x 415 px/mm): 0.50 mm 245 N, 1.00 mm 606 N, 1.50 mm 1203 N = stored 246/608/1203 within 2 N; overlay FULL_F6/work_D/asano_overlay.png. Row-3 note corrected: the drawn error bar at 1.5 mm spans rows 433-462 px = +/-96 N (was 'about +/-80 N'). FLAG: original Asano 1992 not available, so values, n (null), loading rate and preload are unverified against the primary paper."
+  },
+  "pass_rule": {
+    "template": true,
+    "rule": "model curve inside the min-max envelope (or within +/-25% of the curve)"
+  },
+  "combine_group": "secondary__segment_stiffness__axial_compression_force_at_displacement__l4_l5_fsu__asano1992",
+  "tags": [
+    "lumbar",
+    "in vitro",
+    "human",
+    "FSU",
+    "compression",
+    "secondary",
+    "digitised"
+  ],
+  "curve": {
+    "x_name": "axial displacement",
+    "x_unit": "mm",
+    "y_name": "compressive force",
+    "y_unit": "N"
+  },
+  "shared_sample_with": []
+}

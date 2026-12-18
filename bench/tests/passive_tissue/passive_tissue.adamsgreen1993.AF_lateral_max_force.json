@@ -35,7 +35,7 @@
   "how_to_simulate": [
    "Model a 5 mm thick, 30 mm wide vertical slice of outer lateral AF with bony ends (fibres continuous bone to bone)",
    "Stretch vertically with 2 s ramp cycles to ~70% of strength",
-   "Report vertical tensile stiffness (N/mm) of the linear region; repeat after vertical cuts to test size effect"
+   "Report the peak vertical force reached by the intact 30-mm-wide slice (loaded to ~70% of estimated UTS, not to failure)"
   ],
   "subject_model": null,
   "notes": ""
@@ -49,10 +49,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-19 L2-L3 lateral annulus",
@@ -62,10 +59,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-19 L3-L4 lateral annulus",
@@ -75,10 +69,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-40 L2-L3 lateral annulus",
@@ -88,10 +79,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "F-45 L1-L2 lateral annulus",
@@ -101,10 +89,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "F-45 L2-L3 lateral annulus",
@@ -114,10 +99,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-48 L1-L2 lateral annulus",
@@ -127,10 +109,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-48 L2-L3 lateral annulus",
@@ -140,10 +119,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-51 L3-L4 lateral annulus",
@@ -153,10 +129,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-51 L4-L5 lateral annulus",
@@ -166,10 +139,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "M-71 L2-L3 lateral annulus",
@@ -179,10 +149,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1,
-   "k_1cut": null,
-   "k_3cuts": null,
-   "k_7cuts": null
+   "n": 1
   },
   {
    "x": "mean of 11 (computed by extractor)",
@@ -200,7 +167,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 from text layer (checked; '25l' read as 251). Mean/SD rows computed by extractor. Donors (M-19, M-40, F-45, M-48, M-51, M-71) also appear in Green 1993 (Part II) - same spines, different (lateral) slices. doi not printed."
+  "check_notes": "Table 1 from text layer (checked; '25l' read as 251). Mean/SD rows computed by extractor. Donors (M-19, M-40, F-45, M-48, M-51, M-71) also appear in Green 1993 (Part II) - same spines, different (lateral) slices. doi not printed. | 2026-12-05 audit: verified all 11 values against Table 1 p.204 (F-45 L2-3 stiffness '25l' = 251); extractor mean/SD/min/max recomputed (226.8, 88.5, 160, 402) correct; force at ~70% EUTS (not failure); no change. | 2026-12-05 full check: how_to_simulate step 3 described stiffness, replaced by the peak force output of this test; empty k_1cut/k_3cuts/k_7cuts keys removed from rows (stiffness keys belong to the stiffness test); all values re-verified against Table 1 (p.204), Table 2 (p.205) and Results p.205 page renders (hydration 2.55 +- 0.57, n = 12 samples from Parts I and II); donors M-19, M-40, F-45, M-48, M-51, M-71 (5 M, 1 F, mean 46 y, 19-71) are 6 of the 7 Green 1993 donors, different (lateral) slices, so shared_sample_with kept; DOI 10.1007/BF00299447 confirmed (Crossref)."
  },
  "pass_rule": {
   "template": true,

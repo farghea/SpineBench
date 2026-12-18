@@ -13,7 +13,7 @@
   "T7-T8",
   "T8-T9"
  ],
- "condition": "intact (cadaveric + surgical)",
+ "condition": "intact (cadaveric)",
  "quantity": {
   "name": "failure elongation",
   "definition": "elongation at point C",
@@ -25,7 +25,7 @@
   "year": 1985,
   "journal": "J Biomech 18(3):167-176",
   "doi": "10.1016/0021-9290(85)90202-7",
-  "n": 43,
+  "n": 18,
   "sample": "43 whole ligaments from 18 spines (34 from 12 fresh cadavers <24 h post mortem, 30-80 y, mean 53; 9 SSL/ISL from living surgical subjects); human whole spinal ligaments (ALL, PLL, LF, ISL+SSL, ITL), cervical to lumbar; bone clamped",
   "age": "cadavers 30-80 y (mean 53); surgical donors 40-73 y",
   "sex": "not reported",
@@ -131,7 +131,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Per-specimen values read from rotated Table 3 (200-dpi render; OCR verified/corrected e.g. LF T6-T7 stress A 2.75, ALL T10-T11 CSA 25). Summary row (mean, SD, min, max) computed by the extractor, not reported by the paper for this region. Cervical specimens excluded from this region test."
+  "check_notes": "Per-specimen values read from rotated Table 3 (200-dpi render; OCR verified/corrected e.g. LF T6-T7 stress A 2.75, ALL T10-T11 CSA 25). Summary row (mean, SD, min, max) computed by the extractor, not reported by the paper for this region. Cervical specimens excluded from this region test.\n2026-12-05 audit: Per-specimen values re-read from Table 3 (pp.174-175, 250-dpi rotated renders) and matched for every specimen (level, origin, age, CSA, length, F, dl, stress, strain at A/B/C); extractor summary rows recomputed and confirmed.\n2026-12-05 verify: source.n 43 -> 18 (donors): Materials p.167: \"Forty-three ligaments ... from eighteen spines\" (12 fresh cadavers + living surgical subjects); 43 was the sum over all ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: condition \"intact (cadaveric + surgical)\" -> \"intact (cadaveric)\": every specimen in this test is \"dcd\" (deceased) in Table 3; only the 9 ISL+SSL specimens came from living surgical subjects (Materials p.167, Table 3 footnote). All 29 values re-checked against Table 3 (pp.174-175, 300- and 450-dpi rotated renders); no other change. Summary rows recomputed (sample SD, ddof=1; stiffness summaries from the 1-decimal per-specimen values)."
  },
  "pass_rule": {
   "template": true,

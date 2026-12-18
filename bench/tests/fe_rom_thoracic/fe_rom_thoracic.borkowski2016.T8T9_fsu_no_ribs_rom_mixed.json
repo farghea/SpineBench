@@ -45,7 +45,7 @@
    "max": 4.4,
    "median": 2.1,
    "n": null,
-   "note": "n = number of contributing study means (not stated per level; T1-T2, T2-T3, T3-T4 from one study each)"
+   "note": "Table IV median and range (min-max) of estimated segmental ROM across the pure-moment studies without rib cage; the number of contributing studies per level is not stated (the text's 'only one study each for T1-T2, T2-T3, T3-T4' refers to the pooled means with SD, not to Table IV, whose T1-T3 rows show ranges); values are bilateral totals (unidirectional means summed by the review authors)"
   },
   {
    "x": "LB_total",
@@ -56,7 +56,7 @@
    "max": 5.0,
    "median": 2.6,
    "n": null,
-   "note": "n = number of contributing study means (not stated per level; T1-T2, T2-T3, T3-T4 from one study each)"
+   "note": "Table IV median and range (min-max) of estimated segmental ROM across the pure-moment studies without rib cage; the number of contributing studies per level is not stated (the text's 'only one study each for T1-T2, T2-T3, T3-T4' refers to the pooled means with SD, not to Table IV, whose T1-T3 rows show ranges); values are bilateral totals (unidirectional means summed by the review authors)"
   },
   {
    "x": "AR_total",
@@ -67,7 +67,7 @@
    "max": 6.6,
    "median": 3.6,
    "n": null,
-   "note": "n = number of contributing study means (not stated per level; T1-T2, T2-T3, T3-T4 from one study each)"
+   "note": "Table IV median and range (min-max) of estimated segmental ROM across the pure-moment studies without rib cage; the number of contributing studies per level is not stated (the text's 'only one study each for T1-T2, T2-T3, T3-T4' refers to the pooled means with SD, not to Table IV, whose T1-T3 rows show ranges); values are bilateral totals (unidirectional means summed by the review authors)"
   }
  ],
  "extraction": {
@@ -75,7 +75,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Re-read from text layer."
+  "check_notes": "Re-read from text layer. | 2026-12-05 audit: all medians and ranges match Table IV; n = number of pure-moment studies (23), not specimens. FLAG: systematic review (secondary pooled study-level estimates), not a primary specimen study; do not pool with primary data. | 2026-12-05 full check: all 9 values (3 medians, 6 range bounds) re-read character by character on a 220-dpi render of Table IV (p 5): match. FIXED row note (it wrongly said Table IV rows T1-T2..T3-T4 came from one study each; that statement in the text concerns pooled means). FLAG: Borkowski 2016 is a systematic review (JBJS Rev), not an original human in vitro study; values are medians/ranges of study-level estimates in which multi-segment ROM was divided by the number of segments, moments 1.5-8 Nm ('mixed' is justified), preloads/rates not harmonised; it includes primary studies also held in SpineBench (e.g. Oxland 1992, Panjabi 1976), so it double counts. Recommend excluding from scoring/pooling (or dropping) under the 'original study only' rule. | 2026-12-05 final check: Borkowski 2016 is a systematic review: exclude_from_pool = true (card sync should set pool: false for this study)."
  },
  "pass_rule": {
   "template": true,
@@ -89,5 +89,7 @@
  "ribcage": {
   "present": false,
   "intact_structures": "none / varied by study"
- }
+ },
+ "exclude_from_pool": true,
+ "exclude_from_pool_reason": "systematic review: study-level medians/ranges pooled from primary studies (several held in SpineBench), multi-segment ROM divided by segment count, 1.5-8 Nm; not an independent sample"
 }

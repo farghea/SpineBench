@@ -1,0 +1,133 @@
+{
+ "id": "kinematics.hasegawa2016.standing_alignment_distances",
+ "title": "Standing sagittal alignment distances (Hasegawa 2016)",
+ "layer": "input",
+ "category": "kinematics",
+ "subcategory": "standing spinopelvic alignment",
+ "region": "whole",
+ "levels": [
+  "C2-C7",
+  "T1-T12",
+  "T4-T12",
+  "L1-S1",
+  "L1-L5",
+  "pelvis",
+  "hip",
+  "knee",
+  "ankle"
+ ],
+ "condition": "in vivo, relaxed standing, hands on cheeks, horizontal gaze (mirror)",
+ "quantity": {
+  "name": "standing sagittal alignment distances",
+  "definition": "pelvic thickness, SVA and CAM-GL distance in relaxed standing",
+  "unit": "cm"
+ },
+ "source": {
+  "short": "Hasegawa 2016",
+  "authors": "Hasegawa K, Okamoto M, Hatsushikano S, Shimoda H, Ono M, Watanabe K",
+  "year": 2016,
+  "journal": "Eur Spine J 25:3675-3686",
+  "doi": "10.1007/s00586-016-4702-2",
+  "n": 126,
+  "sample": "126 healthy volunteers (30 M, 96 F); Japanese adult volunteers without spinal disease (136 enrolled; 10 excluded for transitional vertebrae/11 thoracic vertebrae/scoliosis >20 deg)",
+  "age": "39.4 +- 11.3 y (20-70)",
+  "sex": "30 M / 96 F",
+  "height_cm": null,
+  "weight_kg": null,
+  "bmi": "21.1 +- 2.4 kg/m2"
+ },
+ "protocol": {
+  "summary": "EOS slot-scanning whole-body biplanar X-ray from acoustic meati to feet while standing on a force plate (gravity line).",
+  "how_to_use": [
+   "Set a standing reference posture for a whole-body/spine model: T1-T12 kyphosis ~41.5 deg, L1-S1 lordosis ~55 deg (L1-L5 ~40 deg), SS ~41 deg, PT ~11.5 deg, PI ~52 deg, SVA ~0 cm, knees ~straight.",
+   "Make the posture age-specific with the regressions (PT, PI, SVA, knee flexion increase with age).",
+   "Pick a lordosis consistent with the subject's PI and age using the ideal-LL formula; vary within +-1 SD (or IQR) for robustness runs.",
+   "Cohort is 76% female and Japanese: check against Mac-Thiong 2011 / Vialle 2005 (Caucasian, balanced sex) before generalising."
+  ],
+  "measurement": {
+   "method": "EOS biplanar radiograph",
+   "device": "EOS slot-scanning X-ray (whole body) + force plate (ANIMA) for gravity line",
+   "posture": "standing comfortably, hands on cheeks, horizontal gaze aided by mirror",
+   "task": "quiet standing"
+  },
+  "equations": [
+   "PT = 3.0 + 0.2*age (R=0.3146, p=0.0003)",
+   "PI = 44.3 + 0.2*age (R=0.197, p=0.0269)",
+   "SVA (cm) = -3.1 + 0.08*age (R=0.3906, p<0.0001)",
+   "KneeFlex = -5.5 + 0.1*age (R=0.2490, p=0.0049)",
+   "Ideal LL (L1-S1) = 26.2 + 0.56*PI (R=0.5502, p<0.0001)",
+   "Ideal LL (L1-S1) = 32.9 + 0.60*PI - 0.23*age (R=0.5955, p<0.0001)",
+   "Ideal LL = 8.88 - 0.08*age - 0.86*sex - 0.82*SVA - 0.56*(C2-7 lordosis) + 0.45*Kyph - 0.09*PI + 1.12*SS - 0.89*PTh - 0.14*AnkleFlex (sex: 0 male, 1 female; R=0.9701)",
+   "ODI (%) = 0.36 + 0.12*age (R=0.2143); ODI = 5.62 + 0.12*(PI-LL) (R=0.1969)"
+  ],
+  "subject_model": null,
+  "notes": "'?' and '9' glyphs in the PDF text are '+' and 'x'; signs verified by plugging the cohort mean age/PI (e.g. PT(39.4)=10.9 vs 11.5; LL=55.2 vs 55.4). Positive correlation with age also for McGS (R=0.328) and T1-12 kyphosis (R=0.207), no regression equation given. C2-7 lordosis row (0.2, -4.5/4.8, SD 2.0, IQR -1.1/1.5) is nearly identical to the CAM-GL row; possible copy error in the source table - transcribed as printed. No sex-specific alignment values reported."
+ },
+ "data": [
+  {
+   "x": "pelvic thickness",
+   "load": null,
+   "mean": 10.9,
+   "sd": 0.7,
+   "min": 8.9,
+   "max": 13,
+   "median": null,
+   "n": 126,
+   "q1": 10.5,
+   "q3": 11.4,
+   "se": 0.1,
+   "group": "all (30 M, 96 F)"
+  },
+  {
+   "x": "sagittal vertical axis (SVA)",
+   "load": null,
+   "mean": 0.1,
+   "sd": 2.3,
+   "min": -4.9,
+   "max": 7.5,
+   "median": null,
+   "n": 126,
+   "q1": -1.5,
+   "q3": 1.7,
+   "se": 0.2,
+   "group": "all (30 M, 96 F)"
+  },
+  {
+   "x": "CAM-GL distance",
+   "load": null,
+   "mean": 0.2,
+   "sd": 2.0,
+   "min": -4.8,
+   "max": 4.8,
+   "median": null,
+   "n": 126,
+   "q1": -1.1,
+   "q3": 1.5,
+   "se": 0.2,
+   "group": "all (30 M, 96 F)"
+  }
+ ],
+ "extraction": {
+  "from": "Table 1; equations from Results text",
+  "method": "table",
+  "uncertainty": "exact (table)",
+  "checked": true,
+  "check_notes": "All 16 rows re-read from layout text (mean, min/max, SD, SE, IQR 25/75). Equations checked against cohort means. | 2026-12-05 final check: split from kinematics.hasegawa2016.standing_alignment (deg and cm rows); this part: _distances."
+ },
+ "pass_rule": {
+  "template": false,
+  "rule": "input data – not graded; use for robustness checks"
+ },
+ "combine_group": "kinematics__standing_alignment__spinopelvic__healthy_adults__standing__distances",
+ "shared_sample_with": [],
+ "tags": [
+  "in vivo",
+  "standing",
+  "healthy",
+  "spinopelvic",
+  "posture",
+  "EOS biplanar radiograph",
+  "whole body",
+  "Japanese"
+ ]
+}

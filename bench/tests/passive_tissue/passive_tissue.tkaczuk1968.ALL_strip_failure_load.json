@@ -24,10 +24,10 @@
   "year": 1968,
   "journal": "Acta Orthop Scand 39(Suppl 115):1-69",
   "doi": "10.3109/ort.1968.39.suppl-115.01",
-  "n": 40,
+  "n": 3,
   "sample": "74 lumbar spines (autopsy, 1 day-92 y), 484 ALL/PLL samples overall; failure tests: 14 full-width segments from 3 spines (Table VII) and 26 standard strips from 3 spines (Table VIII); human lumbar anterior and posterior longitudinal ligaments, autopsy",
-  "age": "failure tests: 26-64 y",
-  "sex": "mixed",
+  "age": "strip tests (Table VIII): spines 73 (26 y, F), 66 (55 y, M), 74 (64 y, M); range 26-64 y",
+  "sex": "mixed (2 M, 1 F; Table I p.21)",
   "height_cm": null,
   "weight_kg": null
  },
@@ -201,7 +201,7 @@
    "x": "SD of the 13 strips (computed by extractor)",
    "load": "",
    "mean": 20.9,
-   "sd": 2.52,
+   "sd": 2.51,
    "min": 17.65,
    "max": 25.5,
    "median": null,
@@ -213,7 +213,7 @@
   "method": "table",
   "uncertainty": "as printed (0.1 kg)",
   "checked": true,
-  "check_notes": "Tables read from 150-dpi page renders (OCR matched). Loads converted kg -> N (x9.80665); original in 'orig'. Strip area 1 mm2, so failure load in N equals nominal failure stress in MPa (ALL ~20.8 MPa, PLL ~19.4 MPa) - derived equivalence, not stated as stress by the author. Per-spine subgroup means printed in table were checked against row values."
+  "check_notes": "Tables read from 150-dpi page renders (OCR matched). Loads converted kg -> N (x9.80665); original in 'orig'. Strip area 1 mm2, so failure load in N equals nominal failure stress in MPa (ALL ~20.8 MPa, PLL ~19.4 MPa) - derived equivalence, not stated as stress by the author. Per-spine subgroup means printed in table were checked against row values.\n2026-12-05 audit: Table VII (p.38) and Table VIII (pp.39-40) values (kg) re-read for every segment/strip and kg -> N conversion (x9.80665) confirmed; reported averages 1.79/2.12/1.81/1.98 kg confirmed.\n2026-12-05 verify: source.n 40 -> 3 (donors): each test uses specimens from 3 spines (Table VII: spines 67, 68, 72; Table VIII: spines 66, 73, 74); 40 was the sum of full-width (14) and strip (26) samples of both ligaments. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: all 38 values re-checked against the 300-dpi render of Table VIII p.39 (each specimen load in kg, level, spine number and age; n=1 per row; kg(f) -> N x 9.80665 confirmed for every row; reported 'Sample average' row (mean of the three per-spine means) and the per-spine subtotals 1.77/2.15/1.87/2.0, 1.77/1.90/1.75/1.83, 1.84/2.30/1.82/2.12 recomputed and confirmed; Table VIII is entirely on p.39, the averages 2.12/1.98 kg are repeated in the Conclusion p.40; computed summary row recomputed: mean, sample SD ddof=1, min, max, n), donor age/sex from Table I (p.21), Methods pp.25-27 and p.38-39 text. unit N (standard; converted from kg-force x 9.80665). Changed: computed SD (ddof=1, from the kg values x 9.80665) 2.52 -> 2.51 N (rounding); source.age 'failure tests: 26-64 y' -> 'strip tests (Table VIII): spines 73 (26 y, F), 66 (55 y, M), 74 (64 y, M); range 26-64 y' (the old range pooled the six spines of both tables); source.sex 'mixed' -> 'mixed (2 M, 1 F; Table I p.21)'."
  },
  "pass_rule": {
   "template": true,

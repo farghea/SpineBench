@@ -103,7 +103,8 @@
    "median": null,
    "n": 5,
    "level": "L1-L2",
-   "note": "deg per Nm (sensitivity); left LB coupled with axial rotation loading the right facet"
+   "note": "deg per Nm (sensitivity); left LB coupled with axial rotation loading the right facet; row unit deg/Nm differs from the test unit (deg): leave this row out of deg ROM figures",
+   "unit": "deg/Nm"
   }
  ],
  "extraction": {
@@ -111,7 +112,7 @@
   "method": "text",
   "uncertainty": "exact; ISL accuracy +-0.6 deg",
   "checked": true,
-  "check_notes": "All values read from rendered page."
+  "check_notes": "All values read from rendered page. | 2026-12-05 audit: all 6 values (means, SDs, ranges, 0.27 deg/Nm) match Results p.430; n=5, ages/sex match Table 1 p.428. Loading is eccentric compression (not pure moment), static; kept in its own combine_group. | 2026-12-05 full check: all 5 rotations (mean, SD, range) and the 0.27 deg/Nm coupling match Results p.430 character by character; Table 1 p.428 ages 63/38/70/68/67, 3F/2M confirmed; one-side ROM per direction. Row-level unit 'deg/Nm' added to the coupled-rotation sensitivity row (not convertible to deg; flagged)."
  },
  "pass_rule": {
   "template": true,

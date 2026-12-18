@@ -14,8 +14,8 @@
  "condition": "grade I-II",
  "quantity": {
   "name": "yield strain",
-  "definition": "5% offset yield strain (x100 from mm/mm)",
-  "unit": "%"
+  "definition": "yield strain by the 5% offset method; engineering strain = grip travel / gauge length (3.3 +- 1.1 mm), fraction (mm/mm, as printed)",
+  "unit": "-"
  },
  "source": {
   "short": "Fujita 1997",
@@ -24,9 +24,9 @@
   "journal": "J Orthop Res 15:814-819",
   "doi": "10.1002/jor.1100150605",
   "n": 183,
-  "sample": "183 analysed radial AF strips (196 tested) from 15 lumbar discs (L1-L2 to L4-L5) of 8 cadaveric spines; 8 grade I and 7 grade II discs",
-  "age": "not extracted",
-  "sex": "2 M, 6 F (catalog)",
+  "sample": "183 analysed radial AF strips (196 tested) from 15 lumbar discs (L1-L2 to L4-L5) of 8 cadaveric spines; 8 grade I (nondegenerated) and 7 grade II (moderately degenerated, Thompson) discs",
+  "age": "average age 50-70 years (as printed)",
+  "sex": "2 M, 6 F",
   "height_cm": null,
   "weight_kg": null
  },
@@ -44,8 +44,8 @@
   {
    "x": "overall (grades I+II)",
    "load": "",
-   "mean": 80.0,
-   "sd": 40.0,
+   "mean": 0.8,
+   "sd": 0.4,
    "min": null,
    "max": null,
    "median": null,
@@ -54,8 +54,8 @@
   {
    "x": "inner (grades I+II)",
    "load": "",
-   "mean": 89.0,
-   "sd": 38.0,
+   "mean": 0.89,
+   "sd": 0.38,
    "min": null,
    "max": null,
    "median": null,
@@ -64,8 +64,8 @@
   {
    "x": "middle (grades I+II)",
    "load": "",
-   "mean": 74.0,
-   "sd": 39.0,
+   "mean": 0.74,
+   "sd": 0.39,
    "min": null,
    "max": null,
    "median": null,
@@ -74,8 +74,8 @@
   {
    "x": "outer (grades I+II)",
    "load": "",
-   "mean": 77.0,
-   "sd": 41.0,
+   "mean": 0.77,
+   "sd": 0.41,
    "min": null,
    "max": null,
    "median": null,
@@ -84,8 +84,8 @@
   {
    "x": "anterior (grades I+II)",
    "load": "",
-   "mean": 79.0,
-   "sd": 38.0,
+   "mean": 0.79,
+   "sd": 0.38,
    "min": null,
    "max": null,
    "median": null,
@@ -94,8 +94,8 @@
   {
    "x": "posterolateral (grades I+II)",
    "load": "",
-   "mean": 81.0,
-   "sd": 39.0,
+   "mean": 0.81,
+   "sd": 0.39,
    "min": null,
    "max": null,
    "median": null,
@@ -104,8 +104,8 @@
   {
    "x": "grade I (overall)",
    "load": "",
-   "mean": 89.0,
-   "sd": 39.0,
+   "mean": 0.89,
+   "sd": 0.39,
    "min": null,
    "max": null,
    "median": null,
@@ -114,8 +114,8 @@
   {
    "x": "grade II (overall)",
    "load": "",
-   "mean": 71.0,
-   "sd": 38.0,
+   "mean": 0.71,
+   "sd": 0.38,
    "min": null,
    "max": null,
    "median": null,
@@ -127,7 +127,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Tables 1-2 read from 200-dpi render. Grade II = moderately degenerated in this paper (Thompson); rows pooled over grades I+II except the grade rows. Strains converted to % (x100). doi not printed."
+  "check_notes": "Tables 1-2 read from 200-dpi render. Grade II = moderately degenerated in this paper (Thompson); rows pooled over grades I+II except the grade rows. Strains converted to % (x100). doi not printed. | 2026-12-05 audit: all values re-verified against Tables 1-2 (p.817) / Results text; source.age and sex filled from Methods p.816; grade II = moderately degenerated (combine_group name says nondegen: pooled rows include grade II) | 2026-12-05 full check: quantity.definition now states the stress measure (nominal, load / as-cut area) and strain measure (engineering, grip travel / gauge length) (Methods p.815-816); strain converted % -> fraction (/100); values now exactly as printed in Tables 1-2 (mm/mm). All 8 means, SDs and n re-verified against Tables 1-2 (p.817, mean +- SD; Table 1 n=183/59/60/67/89/97, Table 2 n=94/89), Methods p.815-816 (render 300 dpi)."
  },
  "pass_rule": {
   "template": true,

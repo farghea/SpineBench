@@ -1,0 +1,111 @@
+{
+ "id": "kinematics.edmondston2007.coupled_lf_by_posture_pct_of_rotation",
+ "title": "Coupled LF as % of axial rotation (Edmondston 2007)",
+ "layer": "input",
+ "category": "kinematics",
+ "subcategory": "thoracic rotation & lateral bending",
+ "region": "thoracic",
+ "levels": [
+  "T6 / rib 6 thorax segment"
+ ],
+ "condition": "healthy, seated with pelvis belted, maximal axial rotation from neutral, flexed or extended thoracic posture",
+ "quantity": {
+  "name": "coupled LF as % of axial rotation range",
+  "definition": "coupled lateral flexion as % of axial rotation range (L/R pooled)",
+  "unit": "%"
+ },
+ "source": {
+  "short": "Edmondston 2007",
+  "authors": "Edmondston SJ, Aggerholm M, Elfving S, Flores N, Ng C, Smith R, Netto K",
+  "year": 2007,
+  "journal": "J Manipulative Physiol Ther 30(3):193-199",
+  "doi": "10.1016/j.jmpt.2007.01.010",
+  "n": 52,
+  "sample": "52 subjects (25 M, 27 F); 52 asymptomatic adults, BMI <= 28, no spinal trauma/surgery/deformity or current thoracic pain",
+  "age": "23.2, range 18-43 y",
+  "sex": "25 M, 27 F",
+  "height_cm": "172.3, range 152-200",
+  "weight_kg": "68.5, range 49-88"
+ },
+ "protocol": {
+  "summary": "Coupled LF ≈9% of rotation in neutral, 14% in extension, 23% in flexion; contralateral coupling dominates in neutral/extension, ipsilateral in flexion.",
+  "how_to_use": [
+   "When twisting the thorax from neutral or extended sitting, add contralateral lateral flexion of ~9-14% of the twist angle.",
+   "From a flexed posture, add ipsilateral lateral flexion of ~23% of the twist angle.",
+   "Coupling direction varies between subjects (20-26% 'variable' in neutral); use as a sensitivity range."
+  ],
+  "measurement": {
+   "method": "skin markers (optical)",
+   "device": "PEAK Motus 4-camera optical system, 50 Hz; markers over T6 transverse processes and rib-6 costochondral junctions (mid-thoracic 'thorax' segment vs laboratory)",
+   "posture": "seated on stool, pelvis and thigh belted, arms abducted 90 deg with hands on shoulders",
+   "task": "maximal active axial rotation to left and right from neutral, end-range thoracic flexion, and end-range thoracic extension postures"
+  },
+  "equations": [],
+  "subject_model": null,
+  "notes": ""
+ },
+ "data": [
+  {
+   "x": "coupled LF as % of axial rotation range, neutral posture (L/R pooled)",
+   "load": null,
+   "mean": 8.9,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 52,
+   "group": "all",
+   "phase": "neutral"
+  },
+  {
+   "x": "coupled LF as % of axial rotation range, extension posture (L/R pooled)",
+   "load": null,
+   "mean": 14.3,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 52,
+   "group": "all",
+   "phase": "extension"
+  },
+  {
+   "x": "coupled LF as % of axial rotation range, flexion posture (L/R pooled)",
+   "load": null,
+   "mean": 23.2,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 52,
+   "group": "all",
+   "phase": "flexion"
+  }
+ ],
+ "extraction": {
+  "from": "Tables 1-3 and abstract (% of rotation)",
+  "method": "table",
+  "uncertainty": "as printed (0.1 deg); within-session repeatability 2.9 deg rotation, 1.1 deg coupled LF",
+  "checked": true,
+  "check_notes": "Re-read from 250 dpi page images; pdftotext dropped minus signs on range lower bounds of coupled LF (restored from image). Some printed SD/range combinations look internally inconsistent (e.g. flexion-left 31.8 (SD 11.1, range 24.6-51.9); female 28.7 (SD 12.9, range 24.6-51.2)) but are kept as printed. | 2026-12-05 final check: split from kinematics.edmondston2007.coupled_lf_by_posture (deg, % and subject-count rows); this part: _pct_of_rotation."
+ },
+ "pass_rule": {
+  "template": false,
+  "rule": "input data – not graded; use for robustness checks"
+ },
+ "combine_group": "kinematics__coupled_lateral_flexion__thorax__healthy_seated__axial_rotation_by_posture__pct_of_rotation",
+ "shared_sample_with": [
+  "kinematics.edmondston2007.axial_rotation_by_posture"
+ ],
+ "tags": [
+  "in vivo",
+  "skin markers",
+  "optical",
+  "seated",
+  "pelvis fixed",
+  "healthy",
+  "young adults",
+  "both sexes",
+  "mid-thoracic"
+ ]
+}

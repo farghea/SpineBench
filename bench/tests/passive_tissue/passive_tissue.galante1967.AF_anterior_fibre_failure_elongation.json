@@ -6,10 +6,10 @@
  "subcategory": "annulus",
  "region": "lumbar",
  "levels": [],
- "condition": "non-degenerate/mixed autopsy",
+ "condition": "autopsy (degeneration grade not stated for this experiment)",
  "quantity": {
   "name": "elongation to failure",
-  "definition": "elongation to failure of 10 mm central section (clamp-to-clamp)",
+  "definition": "elongation to failure in mm read from the load-elongation chart (clamp separation, crosshead 5 mm/min, magnification x100) of a die-cut dumbbell with a 10 x 2 x 1 mm central section and 7.5 x 3 x 1 mm ends; clamp-to-clamp gauge length not reported, so it cannot be converted to strain",
   "unit": "mm"
  },
  "source": {
@@ -19,9 +19,9 @@
   "journal": "Acta Orthop Scand 38(Suppl 100):1-91",
   "doi": "10.3109/ort.1967.38.suppl-100.01",
   "n": 38,
-  "sample": "38 anterior AF strips from 6 lumbar spines (33 analysed) (study total: 592 samples from 68 autopsy lumbar spines)",
-  "age": "see Table I",
-  "sex": "mixed",
+  "sample": "38 anterior AF strips from 6 autopsy lumbar spines (subjects 4, 6, 27, 30, 35, 51 of Table II, experiment 14); 4 fibre-direction and 2 horizontal samples failed at the clamps and were excluded (18 + 15 analysed as printed) (study total: 592 samples from 68 autopsy lumbar spines)",
+  "age": "18, 20, 44, 44, 46, 57 y (subjects 4, 6, 27, 30, 35, 51; Tables I-II pp.27-29)",
+  "sex": "3 M, 3 F",
   "height_cm": null,
   "weight_kg": null
  },
@@ -40,7 +40,7 @@
    "x": "fibre direction (all 18)",
    "load": "",
    "mean": 2.96,
-   "sd": null,
+   "sd": 0.68,
    "min": null,
    "max": null,
    "median": null,
@@ -52,7 +52,7 @@
    "x": "fibre direction (14, excluding 4)",
    "load": "",
    "mean": 3.15,
-   "sd": null,
+   "sd": 0.67,
    "min": null,
    "max": null,
    "median": null,
@@ -66,7 +66,7 @@
   "method": "text",
   "uncertainty": "as printed (SE only)",
   "checked": true,
-  "check_notes": "Results text p.66-67; values mean +- SE (converted: 1 kp/mm2 = 9.80665 MPa; SE converted likewise and stored in 'se', SD not given)."
+  "check_notes": "Results text p.66-67; values mean +- SE (converted: 1 kp/mm2 = 9.80665 MPa; SE converted likewise and stored in 'se', SD not given). | 2026-12-05 audit: values (mean +- SE, n) verified against Results text pp.66-67; definition corrected: elongation is clamp-separation from the chart (Methods p.38-39), not of the 10 mm central section alone; gauge length not reported (cannot be converted to strain). | 2026-12-05 full check: sd filled from the printed SE: SD = SE x sqrt(n): fibre direction (all 18) -> sd 0.68 mm, fibre direction (14, excluding 4) -> sd 0.67 mm; source.age/sex filled from Tables I-II. UNIT-UNCONVERTIBLE: elongation in mm with no clamp-to-clamp length, so no strain can be computed; keep out of strain figures. Means/SE/n re-verified on page renders pp.66-67 (2.96+-0.16, 3.15+-0.18, 2.51+-0.17 mm)."
  },
  "pass_rule": {
   "template": true,

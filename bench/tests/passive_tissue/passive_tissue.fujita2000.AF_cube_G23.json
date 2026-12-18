@@ -5,12 +5,15 @@
  "category": "passive_tissue",
  "subcategory": "annulus",
  "region": "lumbar",
- "levels": [],
+ "levels": [
+  "L3-L4",
+  "L4-L5"
+ ],
  "condition": "non-degenerate (grade I-II)",
  "quantity": {
   "name": "equilibrium shear modulus G23",
-  "definition": "shear modulus perpendicular to lamella, vertical plane; equilibrium after 20 min relaxation",
-  "unit": "kPa"
+  "definition": "shear modulus perpendicular to lamella, vertical plane; equilibrium after 20 min relaxation; cube clamped at 10% compressive strain. Shear modulus G = 2K, K = slope of the relaxed (20 min) shear stress (relaxed load / area of the loaded face) vs imposed shear strain gamma = atan(D/l) = 2.5, 5, 7.5, 10%; the factor 2 corrects simple to pure shear (Eq. 2, Appendix A).",
+  "unit": "MPa"
  },
  "source": {
   "short": "Fujita 2000",
@@ -18,15 +21,15 @@
   "year": 2000,
   "journal": "Med Eng Phys 22:349-357",
   "doi": "10.1016/s1350-4533(00)00053-9",
-  "n": 86,
-  "sample": "30 AF cube specimens (3.2 mm) + 56/58 lamellar sheet specimens from non-degenerate (grade I-II) lumbar discs of 6 + 6 spines",
-  "age": "cubes: 35, 67, 71 y + 3 unknown; sheets: 36, 71, 82 y + 3 unknown",
-  "sex": "not extracted",
+  "n": 30,
+  "sample": "30 AF cubes (3.2 mm; anterior n=14, posterolateral n=16) from 9 L3-L4 and L4-L5 discs (grade I-II) of 6 lumbar spines; Table 1 values printed in kPa, converted to MPa",
+  "age": "35, 67, 71 y and 3 unknown",
+  "sex": "not reported",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "3.2+-0.15 mm AF cubes (anterior and posterolateral) cut in chilled physiologic saline; simple shear in three planes (G12: perpendicular to lamella, parallel to horizontal plane; G23: perpendicular to lamella, parallel to spinal axis; G31: in the lamellar plane); preconditioning 5 cycles at 0.4 Hz to +-3% shear strain; stepwise shear strain 2.5, 5, 7.5, 10% each held 20 min; equilibrium (relaxed) shear stress vs strain, slope = time-independent shear modulus; both directions.",
+  "summary": "3.2+-0.15 mm AF cubes (anterior and posterolateral) cut in chilled physiologic saline; clamped between sandpaper-covered plates at 10% compressive strain in 0.15 M NaCl with protease inhibitors, room temperature; simple shear in three planes (G12: perpendicular to lamella, parallel to horizontal plane; G23: perpendicular to lamella, parallel to spinal axis; G31: in the lamellar plane); preconditioning 5 cycles at 0.4 Hz to +-3% shear strain; stepwise shear strain 2.5, 5, 7.5, 10% each held 20 min; equilibrium (relaxed) shear stress vs strain, slope = time-independent shear modulus; both directions.",
   "how_to_simulate": [
    "Model a 3.2 mm AF cube with local fibre architecture",
    "Apply simple shear in the stated plane in 2.5% steps to 10%, relax to equilibrium",
@@ -39,8 +42,8 @@
   {
    "x": "overall",
    "load": "",
-   "mean": 32.12,
-   "sd": 18.4,
+   "mean": 0.03212,
+   "sd": 0.0184,
    "min": null,
    "max": null,
    "median": null,
@@ -49,8 +52,8 @@
   {
    "x": "anterior",
    "load": "",
-   "mean": 40.16,
-   "sd": 8.0,
+   "mean": 0.04016,
+   "sd": 0.008,
    "min": null,
    "max": null,
    "median": null,
@@ -59,8 +62,8 @@
   {
    "x": "posterolateral",
    "load": "",
-   "mean": 25.1,
-   "sd": 8.5,
+   "mean": 0.0251,
+   "sd": 0.0085,
    "min": null,
    "max": null,
    "median": null,
@@ -72,7 +75,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table values from text layer (digital publisher PDF), mean +- SD. doi not printed."
+  "check_notes": "Table values from text layer (digital publisher PDF), mean +- SD. doi not printed. | 2026-12-05 audit: all values re-verified against Table 1/Table 2 (p.353, mean +- SD, kPa); converted kPa -> MPa (/1000) | 2026-12-05 full check: definition now states G = 2K (simple-shear correction, Eq. 2 p.352) and the 10% compressive clamp strain (p.350); source.n 86 -> 30 (cube specimens only; 86 = 30 cubes + 56 sheets), sample/age/levels restricted to the cube series (Methods 2.1.1 p.350), sex \"not reported\". Values (overall/anterior/posterolateral mean +- SD, n=30/14/16) re-verified against Table 1 p.353 (digital text + render); kPa/1000 = MPa."
  },
  "pass_rule": {
   "template": true,

@@ -13,17 +13,17 @@
  "condition": "non-degenerate (grade I-II)",
  "quantity": {
   "name": "exponential fit nonlinearity B",
-  "definition": "B in sigma = (A/B)(exp(B e) - 1), dimensionless",
+  "definition": "B in sigma = (A/B)(exp(B e) - 1), dimensionless. Strain = average strain of a 9-pin grid (3.0 x 3.0 mm) by the method of Bass (Lagrangian strain in Bass 2004); Wagner & Lotz do not name the strain measure. Stress = load / specimen cross-sectional area before submersion in saline (nominal, 1st Piola-Kirchhoff; p.902, p.904). Each specimen was tested twice (two pin configurations, rotated 90 deg) and both data sets were used for the averages (p.903). Wagner & Lotz call these specimens 'nondegenerate anterior middle' annulus (experiments B and D, p.904), not outer.",
   "unit": "-"
  },
  "source": {
-  "short": "Wagner 2004",
+  "short": "Wagner & Lotz 2004",
   "authors": "Wagner DR, Lotz JC",
   "year": 2004,
   "journal": "J Orthop Res 22:901-909",
   "doi": "10.1016/j.orthres.2003.12.012",
   "n": 11,
-  "sample": "11 circumferential anterior AF strips (5 mm wide, 7 mm high, ~30 mm long) from L2-L3 to L4-L5 grade I-II discs of 6 autopsy spines",
+  "sample": "11 circumferential anterior AF strips (5 mm wide, 7 mm high, ~30 mm long) from L2-L3 to L4-L5 grade I-II discs of 6 autopsy spines; Wagner & Lotz classify them as 'anterior middle' annulus (p.904)",
   "age": "16-38 y",
   "sex": "not reported",
   "height_cm": null,
@@ -56,7 +56,7 @@
   "method": "text",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Values from Results text (OCR dropped +- signs; checked: tangent at 0.4 MPa = A + B*0.4 = 0.447 + 12.76 = 13.2 MPa consistent with the fit form sigma=(A/B)(exp(Be)-1))."
+  "check_notes": "Values from Results text (OCR dropped +- signs; checked: tangent at 0.4 MPa = A + B*0.4 = 0.447 + 12.76 = 13.2 MPa consistent with the fit form sigma=(A/B)(exp(Be)-1)). | 2026-12-05 audit: value re-verified against Results text p.905 (A=0.447+-0.379 MPa, B=31.9+-12.2, slope at 0.4 MPa 13.2+-5.00 MPa, compressive slope 0.235+-0.127 MPa, intercept -0.00349+-0.00533 MPa); 6 spines 16-38 y, n=11 grade I-II specimens (L2-L3 to L4-L5; p.902). source.short \"Wagner 2004\" -> \"Wagner & Lotz 2004\". Note: each specimen tested twice (two pin configurations) and both data sets averaged, so the SD may be over 22 data sets (not stated); W&L later call these specimens \"anterior middle\" AF while the combine_group says anterior_outer; strain = average of 9-pin grid (Bass method; strain measure not named), stress = load / pre-swelling CSA (nominal). | 2026-12-05 full check: Re-verified on page renders (Results p.905: A = 0.447 +- 0.379 MPa, B = 31.9 +- 12.2, slope at 0.4 MPa 13.2 +- 5.00 MPa, compressive slope 0.235 +- 0.127 MPa, intercept -0.00349 +- 0.00533 MPa; Methods p.902: six donors 16-38 y, L4/5, L3/4, L2/3, grades I-II, n = 11, 5 x 7 x ~30 mm; protocol numbers p.902-903). Values, n and units unchanged (MPa; B dimensionless). Strain and stress measures added to quantity.definition; sample notes W&L's own region label 'anterior middle'. FLAG: the combine_group name says 'af_anterior_outer' while W&L call the tissue anterior middle (single-test group, so nothing is mixed; rename left to the group owner)."
  },
  "pass_rule": {
   "template": true,

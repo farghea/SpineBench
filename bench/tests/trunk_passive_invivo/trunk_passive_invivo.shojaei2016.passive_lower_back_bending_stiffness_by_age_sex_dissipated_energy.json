@@ -1,0 +1,122 @@
+{
+ "id": "trunk_passive_invivo.shojaei2016.passive_lower_back_bending_stiffness_by_age_sex_dissipated_energy",
+ "title": "Passive lower-back properties by age and sex (Shojaei 2016) - dissipated energy",
+ "layer": "property",
+ "category": "trunk_passive_invivo",
+ "subcategory": "passive_viscoelastic",
+ "region": "lumbar",
+ "levels": [
+  "lower back (T10-sacrum / leg-platform rotation about S1)"
+ ],
+ "condition": "passive flexion in upright frame (EMG monitored for no change)",
+ "quantity": {
+  "name": "dissipated energy",
+  "definition": "energy dissipated in the passive flexion cycle",
+  "unit": "J"
+ },
+ "source": {
+  "short": "Shojaei 2016",
+  "authors": "Shojaei I, Allen-Bryant K, Bazrgari B",
+  "year": 2016,
+  "journal": "Ann Biomed Eng 44(9):2817-2826",
+  "doi": "10.1007/s10439-016-1569-7",
+  "n": 60,
+  "sample": "60 healthy adults in 5 gender-balanced age groups of 12 (22-28, 32-38, 42-48, 52-58, 62-68 y); youngest group M 25.6 y 177.8 cm 78.5 kg, F 23.5 y 164.9 cm 61.4 kg (Table 1)",
+  "age": "22-68 y (5 groups)",
+  "sex": "30 M, 30 F",
+  "height_cm": null,
+  "weight_kg": null
+ },
+ "protocol": {
+  "summary": "Rigid frame: pelvis strapped, thorax (T8) fixed by a harness-connecting rod with inline load cell; legs and pelvis rotated on an actuated platform about ~S1 at ~3 deg/s to 40 deg (test 1) or 70% of the subject's active lower-back flexion range (test 2), held 4 min, returned at the same speed. EMG of bilateral ES (L3, L5), RA and EO monitored. Two sessions averaged.",
+  "how_to_simulate": [
+   "Upright model, thorax fixed at T8, pelvis and legs rotated together about an axis at S1 to impose lumbar flexion (no gravitational trunk moment change)",
+   "Set muscle activations to zero; flex to 40 deg (or 70% of the model's active range) at 3 deg/s",
+   "Compute the passive moment transmitted to the thorax constraint about the S1 axis and the secant stiffness from neutral to 5, 10 and 40 deg; compare with the youngest group (22-28 y) or the sex-specific values for a young adult model; viscoelastic models: also moment drop after 4 min"
+  ],
+  "subject_model": {
+   "sex": "M or F",
+   "age": 24.6,
+   "height_cm": 171.4,
+   "weight_kg": 70.0,
+   "disc_area_mm2": null,
+   "source": "Table 1, 22-28 y group (mean of M and F group means; derived)"
+  },
+  "notes": "Stiffness values are secant (from upright) over 0-5, 0-10 and 0-40 deg. Nm/rad also given as Nm/deg (mean_Nm_per_deg, derived). Age-group relaxation and energy values (Figs 4, 6) not digitised. Same laboratory/apparatus as Toosizadeh 2012 (different participants)."
+ },
+ "data": [
+  {
+   "x": "dissipated energy",
+   "series": "males",
+   "load": "passive flexion to 40 deg",
+   "mean": 16,
+   "sd": 6,
+   "n": 30,
+   "source_detail": "text p.2821-2822",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "Nm rad"
+  },
+  {
+   "x": "dissipated energy",
+   "series": "females",
+   "load": "passive flexion to 40 deg",
+   "mean": 9,
+   "sd": 4,
+   "n": 30,
+   "source_detail": "text p.2821-2822",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "Nm rad"
+  },
+  {
+   "x": "dissipated energy",
+   "series": "males",
+   "load": "passive flexion to 70% of active range",
+   "mean": 16,
+   "sd": 7,
+   "n": 30,
+   "source_detail": "text p.2821-2822",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "Nm rad"
+  },
+  {
+   "x": "dissipated energy",
+   "series": "females",
+   "load": "passive flexion to 70% of active range",
+   "mean": 6,
+   "sd": 3,
+   "n": 30,
+   "source_detail": "text p.2821-2822",
+   "min": null,
+   "max": null,
+   "median": null,
+   "unit_reported": "Nm rad"
+  }
+ ],
+ "extraction": {
+  "from": "Fig 3a-c (p.2822, mean +- SD bars) and Results text p.2821-2822",
+  "method": "digitised_figure",
+  "uncertainty": "+-3 Nm/rad (+-0.05 Nm/deg) for bar means, +-5 Nm/rad (+-0.09 Nm/deg) for SDs; text values exact",
+  "checked": true,
+  "check_notes": "Bars digitised from blue-fill tops vs tick-label centres; whisker tops followed upward. Cross-check: mean over ranges of digitised male bars 134.6 vs text 136, female 77.9 vs text 79 Nm/rad. | 2026-12-05 audit: confirmed against PDF: title/DOI match (Viscoelastic response of the human lower back to passive flexion: the effects of age; 10.1007/s10439-016-1569-7); Fig 3a-c (raster) re-digitised by pixel calibration on a 300-dpi render - all bars within +-2 and SD within +-2 Nm/rad of stored values; text values for the 40-deg and 70%-range tests (p.2821-2822) assigned to the correct test via the load field; Table 1. No change. | 2026-12-05 full check: Fig 3a-c (embedded 922x1838 image) re-digitised (tick labels calibrated): a 63.1/41.1, 99.6/49.1, 97.3/46.2, 141.8/65.6, 128.7/61.6; b 129.1/61.6, 110.7/55.3, 78.6/41.3; c 164.1/64.2, 141.5/60.0, 96.3/45.2, 92.7/47.6, 77.3/40.4, 61.2/35.7 Nm/rad -> stored within 1-2; all text values (p.2821-2822) and Table 1 correct. UNIT CONVERSION: 18 stiffness rows Nm/rad -> Nm/deg (/57.2958; originals in mean_reported/sd_reported); dissipated-energy unit 'Nm rad' -> 'J' (same number); quantity.unit 'Nm/rad (others see data[].unit)' -> 'Nm/deg'. Flag: mixed quantities (stiffness, energy J, moment Nm, ratio, deg), consider split. | 2026-12-05 final check: split from trunk_passive_invivo.shojaei2016.passive_lower_back_bending_stiffness_by_age_sex (Nm/deg, J, Nm, ratio and deg rows); this part: _dissipated_energy."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD"
+ },
+ "combine_group": "trunk_passive_invivo__passive_lower_back_secant_stiffness__lumbar__relaxed_upright_frame_pelvis_rotated__40deg__dissipated_energy",
+ "tags": [
+  "lumbar",
+  "in vivo",
+  "human",
+  "passive",
+  "viscoelastic",
+  "age effect",
+  "flexion"
+ ]
+}

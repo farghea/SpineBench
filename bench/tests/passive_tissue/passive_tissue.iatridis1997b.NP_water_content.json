@@ -13,7 +13,7 @@
  "condition": "normal / mild / severe degeneration",
  "quantity": {
   "name": "water content",
-  "definition": "water / wet weight after testing (lyophilised 48 h)",
+  "definition": "%H2O = 100 x (wet - dry weight) / wet weight, dry weight after 48 h lyophilisation at -50 C; specimens weighed before and after the shear test (average loss during the test 8%); which wet weight Table 1 uses is not stated",
   "unit": "%"
  },
  "source": {
@@ -23,7 +23,7 @@
   "journal": "J Orthop Res 15:318-322",
   "doi": "10.1002/jor.1100150224",
   "n": 19,
-  "sample": "19 NP cylinders (8 mm diameter, 1.78+-0.35 mm thick), one per disc from 19 spines (L2-L3 n=1, L3-L4 n=16, L4-L5 n=2); normal (grade I) n=7, mild (II-III) n=5, severe (IV-V) n=7",
+  "sample": "19 NP cylinders (8 mm diameter, 1.78+-0.35 mm thick), one per disc from 19 spines (L2-L3 n=1, L3-L4 n=16, L4-L5 n=2); normal (grade I) n=7, mild (II-III) n=5, severe (IV-V) n=7; water content on 15 of 19 specimens (4 lost), per-group n not reported",
   "age": "16-88 y (57+-21.5)",
   "sex": "not reported",
   "height_cm": null,
@@ -48,7 +48,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 7
+   "n": null
   },
   {
    "x": "mild (grades II-III)",
@@ -58,7 +58,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 5
+   "n": null
   },
   {
    "x": "severe (grades IV-V)",
@@ -68,7 +68,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 7
+   "n": null
   }
  ],
  "extraction": {
@@ -76,7 +76,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 read from 200-dpi render (mean +- SD). mu and mu(inf) are parameters of the authors' viscoelastic law fitted per specimen to measured relaxation (not raw measurements). |G*| vs grade only in Fig 1 (not digitised). doi not printed."
+  "check_notes": "Table 1 read from 200-dpi render (mean +- SD). mu and mu(inf) are parameters of the authors' viscoelastic law fitted per specimen to measured relaxation (not raw measurements). |G*| vs grade only in Fig 1 (not digitised). doi not printed. | 2026-12-05 audit: values verified Table 1 (p.320); per-row n changed 7/5/7 -> null because water content was measured on only 15 specimens (4 lost, p.319) and the split by grade is not reported. | 2026-12-05 full check: Table 1 (p.320, 300-dpi render): %H2O 84.5+-5.8, 78.1+-3.6, 76.7+-1.7 %, match; Methods p.318-319: 19 spines, 57+-21.5 y (16-88), one 8 mm specimen per disc (L2-L3 n=1, L3-L4 n=16, L4-L5 n=2), thickness 1.78+-0.35 mm n=19, normal (I) n=7, mild (II-III) n=5, severe (IV-V) n=7; 10% compression, gamma0 0.01 rad 1-100 rad/s, ramps 0.05/0.10/0.15 rad ~25 ms, fit at 0.10 rad, tau2 = 600 s; all match. PDF Iatridis1997JOR.pdf confirmed as J Orthop Res 15:318-322, doi 10.1002/jor.1100150224 = 1997b; quantity.definition clarified (wet weight before vs after testing not stated in the paper; previous text said \"after testing\")."
  },
  "pass_rule": {
   "template": true,

@@ -189,7 +189,8 @@
    "max": null,
    "median": null,
    "n": 5,
-   "reference": "sitting on a stool"
+   "reference": "sitting on a stool",
+   "note": "back in contact with the backrest (paper: without back contact the reductions were only 9% (chair) and 19% (office chair))"
   },
   {
    "x": "sitting on an office chair vs stool",
@@ -200,7 +201,8 @@
    "max": null,
    "median": null,
    "n": 5,
-   "reference": "sitting on a stool"
+   "reference": "sitting on a stool",
+   "note": "back in contact with the backrest (paper: without back contact the reductions were only 9% (chair) and 19% (office chair))"
   },
   {
    "x": "sitting on a bench vs stool",
@@ -291,16 +293,17 @@
    "reference": "arms hanging laterally"
   },
   {
-   "x": "backrest at 180 deg (supine) - force as % of sitting relaxed",
+   "x": "backrest at 180 deg (supine) vs sitting relaxed (90 deg)",
    "load": "none",
    "mean": null,
    "sd": null,
-   "min": 17,
-   "max": 45,
+   "min": -83,
+   "max": -55,
    "median": null,
    "n": 5,
    "reference": "sitting relaxed (90 deg)",
-   "unit": "% of reference (not change)"
+   "unit": "% change",
+   "note": "paper: force at 180 deg was 17-45% of the value for sitting relaxed; converted to % change = value - 100"
   },
   {
    "x": "seat height 40 vs 60 cm: average force difference",
@@ -320,7 +323,7 @@
   "method": "text",
   "uncertainty": "text averages; per-patient values only in figures",
   "checked": true,
-  "check_notes": "Re-read abstract and Results; all percentages match. Sign convention here: negative = reduction."
+  "check_notes": "Re-read abstract and Results; all percentages match. Sign convention here: negative = reduction. | 2026-12-05 audit: verified against new_downloads/Rohlmann2011SpineJ.pdf abstract and Results pp.872-873 (n=4 for trunk inclination and seat height per Methods and Fig 2/4 captions, n=5 otherwise): all 14 values match; added a note to the chair and office-chair rows that these reductions are with back contact (the no-contact values are separate rows) | 2026-12-05 full check: row 'backrest at 180 deg' stored 17-45 '% of reference (not change)' in a '% change' test; converted to % change: min -83, max -55 (17-45% of reference). Row 'seat height 40 vs 60 cm' (17%) is a difference between two heights, not a change vs a reference - flagged, left unchanged."
  },
  "pass_rule": {
   "template": false,

@@ -23,7 +23,7 @@
   "n": 4,
   "sample": "4 specimens (human cadaveric L2-L5; 8 L3-L4 facets); 4 human cadaveric L2-L5 lumbar spines, injured at L3-L4 (nucleotomy, facet capsule sectioning, posterior ligament sectioning); Tekscan in both L3-L4 facets",
   "age": "average 76",
-  "sex": "",
+  "sex": "not reported",
   "height_cm": null,
   "weight_kg": null
  },
@@ -580,7 +580,7 @@
   "method": "digitised_figure",
   "uncertainty": "+-1 N (pixel scan of bar tops at 200 dpi; 0.37 N/px panel A, 0.15 N/px panel B)",
   "checked": true,
-  "check_notes": "Bar tops found by colour mask; legend squares excluded. Cross-check vs text: linear/two-point difference in AR computed from digitised bars = 29,34,35,24,33,41,19,25% (mean 30%, text 30+-7%); EX differences within +-10% (text 0+-5%). Visual re-read of A-left bars (63/89) and D-left EX (43/48) agrees. | verified 2026-11-12 sign check: OK (Fig 3 p4 / Discussion p4 image: forces and pressures are positive magnitudes; values consistent)"
+  "check_notes": "Bar tops found by colour mask; legend squares excluded. Cross-check vs text: linear/two-point difference in AR computed from digitised bars = 29,34,35,24,33,41,19,25% (mean 30%, text 30+-7%); EX differences within +-10% (text 0+-5%). Visual re-read of A-left bars (63/89) and D-left EX (43/48) agrees. | verified 2026-11-12 sign check: OK (Fig 3 p4 / Discussion p4 image: forces and pressures are positive magnitudes; values consistent) | 2026-12-05 audit: Fig 3 is vector graphics: bar heights recomputed exactly from the PDF drawing rectangles (panel A 0.977 pt/N, panel B 2.39 pt/N) - all 32 stored values agree within 0.2 N (e.g. A-left linear 63.5, two-point 89.0; D-left EX two-point 47.7). Values unchanged. 4 specimens, average age 76, injured L3-L4 confirmed. Added shared_sample_with Zhu 2008: these 4 injured specimens are the repeatability subset of the Zhu 2008 sample (Zhu 2008 section 2.2.5). | 2026-12-05 full check: all 32 per-facet values recomputed from the vector rectangles of Fig 3 (page 4; panel A 0.977 pt/N, 0-140 N; panel B 2.39 pt/N, 0-60 N): every stored value within 0.25 N; 4 aggregated rows recomputed (64.3/26.4/92.3/26.8 N, min/max) correct. source.sex '' -> 'not reported'."
  },
  "pass_rule": {
   "template": true,
@@ -597,6 +597,8 @@
   "human"
  ],
  "shared_sample_with": [
-  "fe_facet.wilson2006.L3L4_injured_facet_pressure_Tekscan"
+  "fe_facet.wilson2006.L3L4_injured_facet_pressure_Tekscan",
+  "fe_facet.zhu2008.L3L4_intact_facet_force_EAS",
+  "fe_facet.zhu2008.L3L4_intact_facet_force_Tekscan"
  ]
 }

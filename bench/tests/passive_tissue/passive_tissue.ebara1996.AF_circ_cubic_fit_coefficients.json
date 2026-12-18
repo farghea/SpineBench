@@ -35,7 +35,7 @@
    "Report nominal stress (force / undeformed area) vs gauge nominal strain"
   ],
   "subject_model": null,
-  "notes": ""
+  "notes": "Stress = axial force / undeformed cross-sectional area (nominal, 1st Piola-Kirchhoff); strain = change in gauge-mark length / initial gauge length (engineering strain), p.455."
  },
  "data": [
   {
@@ -46,7 +46,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "A, posterolateral",
@@ -56,7 +56,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "A, outer",
@@ -66,7 +66,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "A, inner",
@@ -76,7 +76,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "B, anterior",
@@ -86,7 +86,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "B, posterolateral",
@@ -96,7 +96,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "B, outer",
@@ -106,7 +106,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   },
   {
    "x": "B, inner",
@@ -116,7 +116,7 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": null
+   "n": 30
   }
  ],
  "extraction": {
@@ -124,7 +124,7 @@
   "method": "text",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1, mean +- SD. Groups are marginal (anterior = AO+AI, posterolateral = PO+PI, outer = AO+PO, inner = AI+PI); group n not printed (60 specimens in total, presumably 30 per group). SDs of B exceed the means (strongly skewed)."
+  "check_notes": "Table 1, mean +- SD. Groups are marginal (anterior = AO+AI, posterolateral = PO+PI, outer = AO+PO, inner = AI+PI); group n not printed (60 specimens in total, presumably 30 per group). SDs of B exceed the means (strongly skewed). | 2026-12-05 audit: verified Table 1 (p.455): all 8 means and SDs match; n set to 30 per marginal group (2 regions x 15 specimens; text p.456 says Table 1 covers all 60 specimens). B is reported in MPa (sigma = A eps + B eps^3, eps as fraction). | 2026-12-05 full check: all 8 values (A and B, anterior/posterolateral/outer/inner, mean +- SD) re-verified against Table 1 p.455 (native scan); A and B both in MPa with strain as a fraction; group n=30 is inferred (2 regions x 15, text p.456 \"all 60 specimens\"), not printed. No change."
  },
  "pass_rule": {
   "template": true,

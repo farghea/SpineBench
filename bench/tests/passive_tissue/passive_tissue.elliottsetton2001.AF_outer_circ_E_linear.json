@@ -12,7 +12,7 @@
  "condition": "non-degenerate (grade 1-2)",
  "quantity": {
   "name": "linear-region modulus E",
-  "definition": "slope of linear region of bilinear fit to equilibrium stress vs optical strain (equilibrium, 0.15 M PBS)",
+  "definition": "slope E of the linear region of a bilinear fit (Eq. 2) to equilibrium (15 min stress-relaxation) nominal stress (force / initial area, 1st Piola-Kirchhoff) vs longitudinal infinitesimal (engineering) strain eps = sqrt(2E_aa+1)-1 from optical markers, fraction; 0.15 M PBS; for the 9 samples fitted with a linear model, E0 = E = linear slope",
   "unit": "MPa"
  },
  "source": {
@@ -22,7 +22,7 @@
   "journal": "J Biomech Eng 123:256-263",
   "doi": "10.1115/1.1374202",
   "n": 60,
-  "sample": "60 planar AF samples from 10 fresh-frozen non-degenerate lumbar discs (L1-L2, L2-L3) of 7 donors; outer and inner anterior AF",
+  "sample": "planar AF samples from 10 fresh-frozen non-degenerate (average AF grade 1-2) lumbar discs (L1-L2, L2-L3) of 7 donors, anterior AF at outer and inner sites: Groups 1-2, 1-3 and 2-1 n=20 each (10 outer + 10 inner; 6 lost during testing, 5 of them inner), Groups 2-3 and 3-1 n=3 each (outer only, preliminary); sample dimensions given for n=60",
   "age": "53 y mean (27-72)",
   "sex": "not reported",
   "height_cm": null,
@@ -36,7 +36,7 @@
    "Compute nominal stress (force / initial area) vs local surface strain in the central region; fit bilinear model for E0 and E"
   ],
   "subject_model": null,
-  "notes": ""
+  "notes": "Stress = equilibrium force / initial area (nominal, 1st Piola-Kirchhoff); strain = longitudinal infinitesimal strain from optical Lagrangian strain, eps = sqrt(2E+1)-1 (i.e. engineering strain, stretch-1), p.258-259."
  },
  "data": [
   {
@@ -55,7 +55,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 read from 200-dpi render. doi not printed."
+  "check_notes": "Table 2 read from 200-dpi render. doi not printed. | 2026-12-05 audit: verified Table 2 (p.260): mean, SD, n match (circ n = Groups 1-2 and 1-3 pooled; radial n=3 preliminary, excluded from statistics); added stress/strain definitions (nominal stress, engineering strain). No value change. | 2026-12-05 full check: Table 2 (p.260, re-read on 300-dpi render) mean (SD) n = 17.45 (14.29) n=20 MPa, matches; SD is SD (caption \"Mean (SD)\"); source.sample corrected: \"60 planar AF samples\" -> 66 samples tested (Groups 1-2/1-3/2-1 n=20 each incl. 6 lost; Groups 2-3/3-1 n=3 outer only), Methods p.257-259 and Results p.259; source.n kept 60 (samples of the three main groups); quantity.definition now states stress measure (nominal, 1st PK) and strain measure (infinitesimal/engineering, from optical Lagrangian strain, p.258-259) and the linear-fit rule for 9 samples (p.259)."
  },
  "pass_rule": {
   "template": true,

@@ -31,7 +31,7 @@
   "weight_kg": 73.0
  },
  "protocol": {
-  "summary": "Needle pressure transducer in mid (T6-T7 or T7-T8) and lower (T9-T10 or T10-T11) thoracic discs of 6 volunteers; standing postures and hand loads. Level and needle orientation had no significant effect; highest pressure holding 10 kg in each hand (abstract via Ghezelbash lab validation targets).",
+  "summary": "Needle pressure transducer in mid (T6-T7 or T7-T8) and lower (T9-T10 or T10-T11) thoracic discs of 6 volunteers; standing postures and hand loads. Level and needle orientation had no significant effect; highest pressure holding 10 kg in each hand.",
   "how_to_simulate": [
    "Scale the model to the Polga subject (protocol.subject_model: male, 28 y, 178 cm, 73 kg; Polga Methods)",
    "Posture: lying prone, relaxed",
@@ -88,11 +88,11 @@
   }
  ],
  "extraction": {
-  "from": "Polga DJ et al. Spine 2004;29:1320-1324, Table 1",
+  "from": "Polga DJ et al. Spine 2004;29:1320-1324, Table 1 (p.1322), row \"Lying prone\"",
   "method": "table",
   "uncertainty": "none (printed table)",
-  "checked": "primary",
-  "check_notes": "Checked against the primary paper (Polga 2004 Spine 29:1320, Table 1) on 2026-11-12. Polga 2004 Table 1 (primary): mean +/- SE (range). n = discs measured: mid 5 (4 T6-T7, 1 T7-T8), lower 7 (5 T9-T10, 2 T10-T11) from 6 volunteers (Methods). SD = SE x sqrt(n) assuming the SE is over these discs. New task added from the primary table."
+  "checked": true,
+  "check_notes": "Checked against the primary paper (Polga 2004 Spine 29:1320, Table 1) on 2026-11-12. Polga 2004 Table 1 (primary): mean +/- SE (range). n = discs measured: mid 5 (4 T6-T7, 1 T7-T8), lower 7 (5 T9-T10, 2 T10-T11) from 6 volunteers (Methods). SD = SE x sqrt(n) assuming the SE is over these discs. New task added from the primary table. | 2026-12-05 audit: removed secondary-source wording from protocol.summary; re-checked against Polga 2004 Table 1 (p.1322): mean, SE (SD = SE x sqrt(n discs), n = 5 mid / 7 lower discs from 6 volunteers), ranges, n, age, sex, height, weight all match"
  },
  "combine_group": "msk_idp_thoracic__idp_abs__mid_lower__prone",
  "shared_sample_with": [

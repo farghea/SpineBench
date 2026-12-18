@@ -6,33 +6,34 @@
  "subcategory": "costal_cartilage",
  "region": "ribcage",
  "levels": [
-  "ribs 2-4 sternal ends",
+  "R2, R4 and R7 costal cartilages (right side)",
   "sternum"
  ],
  "condition": "cadaveric",
  "quantity": {
   "name": "load-deflection",
-  "definition": "deflection of loading pins at rib-2 (R2), rib-4 (R4) cartilage-sternum junctions and on the sternum (I) in the load direction",
+  "definition": "deflection, in the direction of the load, of wire loading pins inserted antero-posteriorly about 1 cm medial of the lateral (cut) edge of the right costal cartilages of rib 2 (R2 pin), rib 4 (R4 pin) and one inferior cartilage (I pin; R7 for cadaver 1101, Table 2)",
   "unit": "mm"
  },
  "source": {
   "short": "Schultz 1974b",
   "authors": "Schultz AB, Benson DR, Hirsch C",
   "year": 1974,
-  "journal": "J Biomech (1974); volume/first page not printed in PDF (last page 318)",
+  "journal": "J Biomech 7:311-318",
   "doi": "10.1016/0021-9290(74)90024-4",
-  "n": 10,
-  "sample": "5 sterna with costal cartilages (costo-sternal) and 5 right-side costo-vertebral specimens (ribs 2-12) from 9 male cadavers; tabulated load-deflection shown for one cadaver each (1101 sternum, 1387 rib heads)",
-  "age": "see Table 1",
+  "n": 5,
+  "sample": "5 sterna with the antero-medial portions of the right costal cartilages (costo-sternal articulations) from 5 of 9 fresh male cadavers (suicide/accident victims); Table 5 tabulates the load-deflection data of one sternum (cadaver 1101) only",
+  "age": "sterna donors 20-43 y (Table 1: 1101 29 y 3 mo, 1105 43 y 5 mo, 1110 38 y 1 mo, 1292 20 y 1 mo, 1374 30 y 7 mo); tabulated cadaver 1101: 29 y 3 mo",
   "sex": "male",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Sternum with costal cartilages and rib stumps fixed at the ribs; dead-weight loads 0.25-0.75 kp on loading pins at rib-2 (R2), rib-4 (R4) cartilage-sternum junctions and on the sternum (I pin) in superior, inferior, anterior, posterior directions; photographic deflection measurement.",
+  "summary": "Sternum with the antero-medial costal cartilages (ribs cut lateral of the costo-sternal articulations); ligaments and joint capsules intact. Sternum fixed at the midline by a bolt through an antero-posterior hole near the level of the R5 cartilage against a cylinder face in a rotating-turntable fixture (three sharp pins prevent rotation). Dead-weight loads of 0.25, 0.50 and 0.75 kp (2.45, 4.90, 7.35 N; 1 kp = 9.80665 N) applied to each of the three cartilage pins in superior, inferior, anterior and posterior directions; deflections measured photographically about 1 min after loading. Pin coordinates for cadaver 1101 (Table 2, origin = mounting-hole projection on the anterior face, x to the left, y posterior, z superior; cm): R2 (-5.9, 0.9, 9.2), R4 (-6.6, 0.4, 2.4), I (-8.5, 3.4, -8.5).",
   "how_to_simulate": [
-   "Fix the rib stumps; load the sternum/cartilage pins with 2.45-7.35 N in 4 directions",
-   "Report pin deflection in load direction"
+   "Fix the sternum at its midline near the R5 cartilage level (mounting bolt); leave the cartilage ends free",
+   "Apply 2.45, 4.90 and 7.35 N at the R2, R4 and I (R7) pin points (Table 2 coordinates) in superior, inferior, anterior and posterior directions",
+   "Report pin deflection in the load direction (mm)"
   ],
   "subject_model": null,
   "notes": ""
@@ -404,7 +405,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Read from 200-dpi render (OCR garbled; values re-read visually). Converted: load kp -> N (x9.80665) on x; deflection cm -> mm (x10) as y. Blank cells = intermediate positions obscured in photographs. ONE cadaver per table. (OCR corrections: R2 superior 0.50 kp = 0.32; I inferior 0.25 kp = 1.02; R4 inferior 0.75 kp = 0.81.)"
+  "check_notes": "Read from 200-dpi render (OCR garbled; values re-read visually). Converted: load kp -> N (x9.80665) on x; deflection cm -> mm (x10) as y. Blank cells = intermediate positions obscured in photographs. ONE cadaver per table. (OCR corrections: R2 superior 0.50 kp = 0.32; I inferior 0.25 kp = 1.02; R4 inferior 0.75 kp = 0.81.)\n2026-12-05 audit: Every entry of Table 5 (p.317, sternum of cadaver 1101) re-read from the rendered page and confirmed, incl. omitted cells; kp -> N (x9.80665) and cm -> mm confirmed. First page 311 printed in PDF.\n2026-12-05 full check: all 30 Table 5 cells (p.317, sternum of cadaver 1101; 26 printed values + 4 omitted) re-read from a 300-dpi page render: stored values match (cm x 10 -> mm; kp x 9.80665 -> N: 2.45/4.90/7.35 N). Fixed: (1) protocol/definition/how_to_simulate said the sternum was fixed at the rib stumps and that the pins were at the cartilage-sternum junctions and 'on the sternum'; the Methods (p.312) fix the sternum by a midline bolt and put the pins ~1 cm medial of the lateral edge of the R2, R4 and an inferior cartilage (I pin = R7 for cadaver 1101, Table 2). (2) source.n 10 -> 5 (5 sterna from 5 cadavers; the 10 counted the 5 rib-head spines of the other test as well); the tabulated data are one cadaver (rows n = 1). (3) source.age 'see Table 1' -> actual ages from Table 1. (4) journal -> J Biomech 7:311-318 (pages printed in the PDF; volume from the citation in Lemosse 1998 ref 9 and the companion paper 7:303-309)."
  },
  "pass_rule": {
   "template": true,

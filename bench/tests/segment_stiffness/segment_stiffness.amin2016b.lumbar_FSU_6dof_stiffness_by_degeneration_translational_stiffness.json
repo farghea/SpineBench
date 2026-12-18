@@ -1,0 +1,215 @@
+{
+ "id": "segment_stiffness.amin2016b.lumbar_FSU_6dof_stiffness_by_degeneration_translational_stiffness",
+ "title": "Lumbar FSU stiffness in 8 loading directions (hexapod, follower preload, 37 C) by disc degeneration grade - translational stiffness",
+ "layer": "property",
+ "category": "segment_stiffness",
+ "subcategory": "stiffness_diagonal",
+ "region": "lumbar",
+ "levels": [
+  "L1-L2",
+  "L2-L3",
+  "L3-L4",
+  "L4-L5"
+ ],
+ "condition": "intact FSU, degenerated discs (Thompson 3-5)",
+ "quantity": {
+  "name": "principal-direction linear stiffness - translational stiffness",
+  "definition": "slope of the loading branch of the final 0.1 Hz cycle over the stated displacement range (high-stiffness region, not neutral zone); left/right averaged for lateral shear, lateral bending, axial rotation (no L/R difference). Hexapod robot coordinate system aligned to the specimen; displacements/rotations of the upper vertebra relative to the fixed lower vertebra about the disc centre of rotation (determined from axial and lateral radiographs); hybrid position/load control drives the primary axis while minimising the 5 off-axis forces/moments to zero. [this test: rows in N/mm only, split 2026-12-05]",
+  "unit": "N/mm"
+ },
+ "source": {
+  "short": "Amin 2016b",
+  "authors": "Amin DB, Sommerfeld D, Lawless IM, Stanley RM, Ding B, Costi JJ",
+  "year": 2016,
+  "journal": "J Orthop Res 34:1399-1409",
+  "doi": "10.1002/jor.23334",
+  "n": 14,
+  "sample": "14 lumbar FSUs (L1-2 x4, L2-3 x4, L3-4 x4, L4-5 x2); Thompson grade 3 (mild) n=5, 4 (moderate) n=6, 5 (severe) n=3; human cadaveric lumbar FSUs with posterior elements, mean disc area 1811/1665/1938 mm2 and height 10.1/8.4/7.6 mm (grades 3/4/5)",
+  "age": "mean (SD) 76.2 (11) y, range 64-93",
+  "sex": "not reported",
+  "height_cm": null,
+  "weight_kg": null
+ },
+ "protocol": {
+  "summary": "Specimens in 37 C PBS with protease inhibitors; 12 h equilibration at a compressive load equivalent to 0.1 MPa nucleus pressure; follower preload equivalent to 0.5 MPa nucleus pressure during all 6DOF tests (external stress = nucleus pressure/1.5, applied to unloaded disc area 0.84*AP*LAT). Each DOF: 5 haversine cycles at 1, 0.1, 0.01 Hz (+ 0.001 Hz) in displacement control on the primary axis with off-axis loads minimised; analysed: final cycle at 0.1 Hz. Order: shears and axial rotation first, then bending, then compression; reference compression and recovery between DOFs.",
+  "how_to_simulate": [
+   "Model the lumbar FSU (with posterior elements); fix the lower vertebra; apply a follower compressive preload equal to (0.5/1.5) MPa x disc area (~0.84*AP*LAT; e.g. ~590 N for 1775 mm2)",
+   "Impose the primary displacement about/along the disc centre of rotation with all other 5 DOF load-free (pure displacement on one axis): 0.6 mm shears, 2 deg axial rotation, 3 deg lateral bending, 5 deg flexion, 2 deg extension; for compression load to 1.1 MPa-equivalent stress",
+   "Compute stiffness as the slope of the loading curve over the stated range (shear 0.4-0.58 mm; flexion and lateral bending 2-2.8 deg; extension 0.85-1.25 deg; axial rotation 1.5-1.8 deg; compression 0.77-1 MPa)",
+   "Compare with the degeneration group matching the model's disc (mild = grade 3 for a healthy-ish model) or the grade-weighted mean"
+  ],
+  "subject_model": null,
+  "notes": "Coordinate/reference: Hexapod robot coordinate system aligned to the specimen; displacements/rotations of the upper vertebra relative to the fixed lower vertebra about the disc centre of rotation (determined from axial and lateral radiographs); hybrid position/load control drives the primary axis while minimising the 5 off-axis forces/moments to zero. Elderly specimens (64-93 y). 95% CI from figure; sd derived as CI_half/t(0.975,n-1)*sqrt(n) assuming t-based CI. Phase angles (Fig 7) not extracted. Same 14 specimens as Amin 2016a (J Biomech)."
+ },
+ "data": [
+  {
+   "x": "lateral shear (L/R averaged)",
+   "series": "mild (grade 3)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm amplitude; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 319.6,
+   "sd": 41.7,
+   "ci95_half": 51.8,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 5
+  },
+  {
+   "x": "lateral shear (L/R averaged)",
+   "series": "moderate (grade 4)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm amplitude; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 134.7,
+   "sd": 51.6,
+   "ci95_half": 54.2,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "lateral shear (L/R averaged)",
+   "series": "severe (grade 5)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm amplitude; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 224.7,
+   "sd": 35.2,
+   "ci95_half": 87.5,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 3
+  },
+  {
+   "x": "anterior shear",
+   "series": "mild (grade 3)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 821.4,
+   "sd": 229.0,
+   "ci95_half": 284.8,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 5
+  },
+  {
+   "x": "anterior shear",
+   "series": "moderate (grade 4)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 450.3,
+   "sd": 310.0,
+   "ci95_half": 325.5,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "anterior shear",
+   "series": "severe (grade 5)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 740.0,
+   "sd": 211.0,
+   "ci95_half": 524.0,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 3
+  },
+  {
+   "x": "posterior shear",
+   "series": "mild (grade 3)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 233.8,
+   "sd": 35.8,
+   "ci95_half": 44.4,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 5
+  },
+  {
+   "x": "posterior shear",
+   "series": "moderate (grade 4)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 179.5,
+   "sd": 91.7,
+   "ci95_half": 96.2,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "posterior shear",
+   "series": "severe (grade 5)",
+   "load": "0.1 Hz haversine displacement, 0.6 mm; slope over 0.4-0.58 mm; 0.5 MPa-equivalent follower preload",
+   "mean": 373.2,
+   "sd": 99.8,
+   "ci95_half": 248.0,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 3
+  },
+  {
+   "x": "axial compression",
+   "series": "mild (grade 3)",
+   "load": "0.1 Hz haversine displacement, to 1.1 MPa equivalent nucleus pressure; slope over 0.77-1 MPa; 0.5 MPa-equivalent follower preload",
+   "mean": 4969,
+   "sd": 378.0,
+   "ci95_half": 469,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 5
+  },
+  {
+   "x": "axial compression",
+   "series": "moderate (grade 4)",
+   "load": "0.1 Hz haversine displacement, to 1.1 MPa equivalent nucleus pressure; slope over 0.77-1 MPa; 0.5 MPa-equivalent follower preload",
+   "mean": 5785,
+   "sd": 1010.0,
+   "ci95_half": 1059,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 6
+  },
+  {
+   "x": "axial compression",
+   "series": "severe (grade 5)",
+   "load": "0.1 Hz haversine displacement, to 1.1 MPa equivalent nucleus pressure; slope over 0.77-1 MPa; 0.5 MPa-equivalent follower preload",
+   "mean": 6563,
+   "sd": 898.0,
+   "ci95_half": 2231,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 3
+  }
+ ],
+ "extraction": {
+  "from": "Fig 6 (p.1405) bar chart mean (95% CI)",
+  "method": "digitised_figure",
+  "uncertainty": "shear +-10 N/mm, compression +-60 N/mm, rotations +-0.15 Nm/deg (pixel analysis at 300 dpi: 1 px = 2.5 N/mm, 19 N/mm, 0.057 Nm/deg); CI half-widths +-2 px",
+  "checked": true,
+  "check_notes": "Bars digitised by pixel analysis (bar-top outline centre vs tick-label centres, upper whisker end). Significance brackets initially mis-detected as bar tops/whisker ends (axial rotation moderate, flexion); corrected by requiring the outline to connect to the bar edges and following the whisker continuously. All 24 means and caps then compared visually against the rendered figure (e.g. ant shear mild ~820, cap ~1105; compression severe ~6560, cap ~8800). | 2026-12-05 audit: Fig 6 (p.1405; embedded raster 1850x1340 px) re-measured independently: axis calibrated from tick-label centres per panel, bar tops (full-width outline rows) and upper whisker ends located by pixel tracing. All 24 means agree with the stored values within the stated uncertainty (max diff: lateral shear severe 1.5 N/mm, compression mild 12 N/mm, rotations <=0.06 Nm/deg); upper CI ends agree within <=14 N/mm (compression) / 0.06 Nm/deg. Error bars are 95% CI per caption ('Mean (95% CI) stiffness'); stored as ci95_half with sd derived via t(0.975,n-1). Units as in paper: N/mm for shear/compression, Nm/deg for rotations. n 5/6/3 by grade, levels 4/4/4/2, age 76.2 (11), 64-93 y confirmed (Methods p.1400). Displacement amplitudes and fitting ranges confirmed (p.1401-1402). Overlay: overlays/F4a_amin2016b_fig6_overlay.png. Unchanged. | 2026-12-05 full check: Fig 6 (embedded 1850x1340 raster) re-digitised independently (tick-label calibration, bar-top outline, whisker end): all 24 means within 0.7 px (max 12 N/mm compression, 2.7 N/mm shear, 0.06 Nm/deg) and upper CI ends within 22 N/mm / 0.05 Nm/deg of the stored values; overlay FULL_F6/work_D/amin2016b_fig6_overlay.png. sd = CI/t(0.975,n-1)*sqrt(n) recomputed for all 24 (t 2.776/2.571/4.303). n 5/6/3, levels 4/4/4/2, age 76.2 (11) 64-93, disc areas confirmed (p.1400, 1403). quantity.unit 'mixed (see data[].unit)' replaced by explicit units; no value changed. | 2026-12-05 final check: split from segment_stiffness.amin2016b.lumbar_FSU_6dof_stiffness_by_degeneration (quantity.unit listed several units: N/mm, Nm/deg); this part: _translational_stiffness."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD of the matching degeneration group"
+ },
+ "combine_group": "segment_stiffness__principal_stiffness_hexapod_follower_preload__lumbar_fsu__intact_degenerated__0_5mpa_follower__translational_stiffness",
+ "tags": [
+  "lumbar",
+  "in vitro",
+  "human",
+  "FSU",
+  "degeneration",
+  "hexapod",
+  "follower preload",
+  "passive"
+ ],
+ "shared_sample_with": [
+  "segment_stiffness.amin2016a.lumbar_FSU_reference_compression_stiffness_sequence"
+ ]
+}

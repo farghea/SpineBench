@@ -35,7 +35,7 @@
    "Report rotation of T1 relative to T12 at peak moment; ROM = full range (e.g. flexion+extension); NZ = rotation at 0 Nm crossing of last-cycle hysteresis (full range)"
   ],
   "subject_model": null,
-  "notes": "Mean +/- SD (data normally distributed). PC = % vs previous step, IC = % vs intact as printed in Table 1 (W/o IM: PC is also vs intact). Same 6 specimens later sternotomy-tested in Liebsch 2017 ESJ? see shared_sample_with."
+  "notes": "Mean +/- SD (data normally distributed). PC = % vs previous step, IC = % vs intact as printed in Table 1 (W/o IM: IC column blank in the paper; pct_increase_vs_intact = PC because the previous step is intact). Same 6 specimens and same W/o IM and MST measurements as the earlier Liebsch 2017 ESJ paper (online 2016; cited as ref 17 'previous study'; ESJ 'intact' and 'sternotomy' rows = this paper's W/o IM and MST rows), see shared_sample_with."
  },
  "data": [
   {
@@ -48,7 +48,7 @@
    "median": null,
    "n": 6,
    "pct_of_previous": 3.2,
-   "pct_of_intact": 16.2
+   "pct_increase_vs_intact": 16.2
   },
   {
    "x": "LB_total",
@@ -60,7 +60,7 @@
    "median": null,
    "n": 6,
    "pct_of_previous": 6.8,
-   "pct_of_intact": 38.8
+   "pct_increase_vs_intact": 38.8
   },
   {
    "x": "AR_total",
@@ -72,7 +72,7 @@
    "median": null,
    "n": 6,
    "pct_of_previous": 37.1,
-   "pct_of_intact": 66.9
+   "pct_increase_vs_intact": 66.9
   }
  ],
  "extraction": {
@@ -80,7 +80,7 @@
   "method": "table",
   "uncertainty": "as printed (0.1 deg)",
   "checked": true,
-  "check_notes": "Re-checked vs PDF text layer and rendered page 6/7; FE IC% for W/o RH 6-8 and W/o RH printed equal to PC (typo) -> null."
+  "check_notes": "Re-checked vs PDF text layer and rendered page 6/7; FE IC% for W/o RH 6-8 and W/o RH printed equal to PC (typo) -> null. | 2026-12-05 audit: Table 1 (p.6) and Table 3 (p.8, columns checked on the rendered page) re-checked: no change. Steps: 1 intact, 2 w/o intercostal muscles, 3 + median sternotomy, 4 + anterior rib cage removed to rib stumps (ribcage_anterior_removed), 5 + right rib heads 6-8 removed, 6 + all rib heads removed (ribcage_removed); full range (FE, LB, AR summed over both directions; Fig 4 confirms). | 2026-12-05 full check: confirmed Table 1 (p.6, 200 dpi render) NZ row MST: mean, SD, PC, IC for FE/LB/AR, signs (- 0.6 / - 6.3 on render), n=6; step order 1 IC, 2 W/o IM, 3 MST, 4 W/o ARC, 5 W/o RH 6-8, 6 W/o RH matches Methods/Fig 1 (step_index 0-5); full range = sum of both directions: Methods define ROM as maximum deflection in one direction, but Table 3 per-direction primary rotations add up to the Table 1 values (IC 5.2+5.3=10.5 FE, 7.5+7.5=14.9/15.0 LB, 10.2+10.2=20.4 AR; W/o RH 8.5+8.4=16.9, 11.8+11.8=23.6, 23.5+23.5=46.9/47.0). Changed: protocol.notes: 'Same 6 specimens later sternotomy-tested in Liebsch 2017 ESJ?' -> ESJ is the earlier paper (ref 17), same specimens and same W/o IM/MST measurements; W/o IM pct_increase_vs_intact explained as = PC. | 2026-12-05 final check: row field pct_of_intact renamed pct_increase_vs_intact (3 rows): the printed values are the % increase relative to intact (checked: mean/intact - 1 reproduces them, e.g. Watkins 2005 anterior removed FE 13.17/7.93 -> +66 %). No tools/ or site/ code reads this field."
  },
  "pass_rule": {
   "template": true,

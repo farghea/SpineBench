@@ -24,7 +24,7 @@
   "year": 2005,
   "journal": "J Biomech Eng 127(1):15-24",
   "doi": "10.1115/1.1835348",
-  "n": 35,
+  "n": 8,
   "sample": "35 facet capsules from 8 lumbar spines (ramp tests: 25 parallel = 5 per level L1-L2..L5-S1, 10 perpendicular; dynamic subset 15 parallel); human lumbar facet joint capsule (L1-L2 to L5-S1), isolated capsule with bony attachments (parallel) or glued to acrylic plates (perpendicular)",
   "age": "59+-5.3 y",
   "sex": "2 F, 6 M",
@@ -50,17 +50,19 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 15
+   "n": 15,
+   "note": "mean at 50% haversine strain"
   },
   {
    "x": "E' storage",
    "load": "",
    "mean": 1.25,
-   "sd": null,
+   "sd": 0.79,
    "min": null,
    "max": null,
    "median": null,
-   "n": 15
+   "n": 15,
+   "note": "mean of all frequencies"
   },
   {
    "x": "E'' loss",
@@ -70,7 +72,8 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 15
+   "n": 15,
+   "note": "mean at 50% strain"
   }
  ],
  "extraction": {
@@ -78,7 +81,7 @@
   "method": "text",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Stiffness and Poisson's ratio from Results text (mean+-SD); strength, extensibility and dynamic moduli from abstract (no SD). Rows mix orientations - compare per row. doi not printed."
+  "check_notes": "Stiffness and Poisson's ratio from Results text (mean+-SD); strength, extensibility and dynamic moduli from abstract (no SD). Rows mix orientations - compare per row. doi not printed.\n2026-12-05 audit: E' SD 0.79 added; notes added: E* and E'' are means at 50% strain, E' is the mean over all frequencies (text p.9). Values otherwise confirmed.\n2026-12-05 full check: all 8 data values (mean, SD, n) re-checked against Abstract and Results \"Dynamic Loading\" p.8 (E* 1.63, E' 1.25+-0.79, E'' 0.39 MPa; n 15 subset, Methods p.4); values correct. Source: Little JS, Khalsa PS, J Biomech Eng 127(1):15-24, doi 10.1115/1.1835348 confirmed (LittleKhalsa2005.pdf; new_downloads/Little2011.pdf is a different paper and was not used). source.n 35 -> 8 (donor lumbar spines, Methods \"Intact lumbar spines (n=8; 2 females/6 males; mean age 59+-5.3 years)\", p.2; the 35 capsules (25 parallel, 10 perpendicular) stay in data[].n and sample text)."
  },
  "pass_rule": {
   "template": true,

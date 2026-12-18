@@ -12,7 +12,7 @@
  "condition": "non-degenerate (grade I-II)",
  "quantity": {
   "name": "axial stress at E11 = 0.07",
-  "definition": "axial Lagrangian stress S11 required to reach axial strain E11 = 0.07 with the circumferential strain held at E22 (biaxial) or free (uniaxial)",
+  "definition": "axial stress S11 (as printed by Bass; labelled the symmetric 2nd Piola-Kirchhoff stress, Eq. 2; the same laboratory reports these data as force / original area) required to reach axial Lagrangian strain E11 = 0.07, with the circumferential Lagrangian strain held at E22 (biaxial) or free (uniaxial); typical specimen of Fig 3",
   "unit": "MPa"
  },
  "source": {
@@ -29,14 +29,14 @@
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Outer anterior AF slice with vertebral bone at top/bottom (bone ~10 mm wide) and circumferential AF wings gripped by hooks; thickness 1.57+-0.14 mm; physiologic saline bath; 3 biaxial preconditioning cycles (axial strain with E22 held 0, to 1.0 MPa axial or 1.2 MPa circumferential), 15 min re-equilibration; 0.5 N axial preload; axial deformation at <0.0001 /s with circumferential Lagrangian strain E22 held at 0, +-0.0125, +-0.025, +0.0375 (biaxial) or free (uniaxial); strain from optical grid (~3.3 x 3.0 mm) in the centre; stress = force / undeformed area.",
+  "summary": "Outer anterior AF slice kept attached to vertebral bone at top and bottom (bone ~10 mm wide), circumferential AF 'wings' gripped by four hooks each; AF thickness 1.57 +- 0.14 mm; physiologic saline bath; 3 biaxial preconditioning cycles (axial strain with E22 held at 0, up to 1.0 MPa axial or 1.2 MPa circumferential stress), 15 min re-equilibration at zero stress, reference configuration reset; 0.5 N preload in the AXIAL direction; axial deformation at < 0.0001 /s while the central circumferential Lagrangian strain E22 was held constant (0, +-0.0125, +-0.025, +0.0375) by a feedback-controlled circumferential motor; forces and strains recorded every 5 s; strain = average Lagrangian strain of a 9-pin grid (~3.3 x 3.0 mm) in the specimen centre. E22 = 0 runs: all 5 specimens (3 full protocol + 2 pilot).",
   "how_to_simulate": [
    "Model the cruciform bone-AF-bone specimen (AF thickness ~1.6 mm, bone 10 mm wide; Ghezelbash 2021 used w=20, ww=10, h=12, hw=9 mm) with outer anterior fibre architecture",
    "Uniaxial: pull circumferential wings (or axial bones) with the other direction free; biaxial: pull axially at <0.0001 /s while holding central E22 constant",
    "Report stress vs central Lagrangian strain from a 3x3 mm marker grid"
   ],
   "subject_model": null,
-  "notes": ""
+  "notes": "Stress measure: Bass labels the stresses S11/S22 and defines them (Eq. 2) as the symmetric (second) Piola-Kirchhoff stresses of the strain-energy function; the paper does not say how the experimental stresses were computed from force. Wagner & Lotz 2004 (same laboratory and data) state force / original cross-sectional area (first Piola-Kirchhoff, nominal)."
  },
  "data": [
   {
@@ -75,7 +75,7 @@
   "method": "text",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Values quoted in text for the typical specimen of Fig 3. Full biaxial curves (6 E22 levels, Fig 3a,b) overlap heavily and were not digitised. Table 1 strain-energy coefficients are fits (not extracted). doi not printed."
+  "check_notes": "Values quoted in text for the typical specimen of Fig 3. Full biaxial curves (6 E22 levels, Fig 3a,b) overlap heavily and were not digitised. Table 1 strain-energy coefficients are fits (not extracted). doi not printed. | 2026-12-05 audit: verified against Results p.1236 (0.16 MPa at E22 = -0.025, 0.56 MPa at E22 = +0.025, 0.02 MPa uniaxial, all at E11 = 0.07, typical specimen): values unchanged. Protocol summary corrected ('stress = force / undeformed area' is not stated in Bass; stress measure note added). | 2026-12-05 full check: Re-verified Results text p.1236 (render): 0.16 MPa (E22 = -0.025), 0.56 MPa (E22 = +0.025), 0.02 MPa uniaxial, all at E11 = 0.07, typical specimen; n = 1 each; values unchanged. Definition: 'Lagrangian stress' (not a stress measure) replaced by S11 as labelled by Bass with the stress-measure caveat; shared_sample_with added (was missing). FLAG: n = 1 with no SD, so the '1 SD' pass rule has no tolerance."
  },
  "pass_rule": {
   "template": true,
@@ -89,5 +89,13 @@
   "lumbar",
   "biaxial",
   "representative"
+ ],
+ "shared_sample_with": [
+  "passive_tissue.bass2004.AF_outer_biaxial_circfixed_axial_stress_typical",
+  "passive_tissue.bass2004.AF_outer_biaxial_circfixed_axial_stress_corridor",
+  "passive_tissue.bass2004.AF_outer_biaxial_circfixed_circ_stress_typical",
+  "passive_tissue.bass2004.AF_outer_biaxial_circfixed_circ_stress_corridor",
+  "passive_tissue.bass2004.AF_outer_uniaxial_axial_curve",
+  "passive_tissue.bass2004.AF_outer_uniaxial_circ_curve"
  ]
 }

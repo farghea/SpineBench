@@ -21,30 +21,30 @@
   "journal": "Spine 24:2468-2474",
   "doi": "10.1097/00007632-199912010-00008",
   "n": 8,
-  "sample": "8 healthy subjects (men); 8 healthy volunteers without back problems (plus 28 patients not used here), L4-L5",
+  "sample": "8 healthy volunteers without back problems (plus 28 patients not used here), L4-L5",
   "age": "24.5 (22-29)",
-  "sex": "M",
+  "sex": "not reported",
   "height_cm": 173.4,
-  "weight_kg": 72.6
+  "weight_kg": 72.8
  },
  "protocol": {
   "summary": "Needle transducer in the L4-L5 nucleus of 8 healthy volunteers; lying on the side (lateral decubitus) (Sato 1999 Table 2).",
   "how_to_simulate": [
-   "Scale the model to the Sato cohort mean (protocol.subject_model: male, 24.5 y, 173.4 cm, 72.6 kg) - or to each subject in per_subject for a per-subject comparison",
+   "Scale the model to the Sato cohort mean (protocol.subject_model: male (assumed; sex not reported), 24.5 y, 173.4 cm, 72.8 kg) - or to each subject in per_subject for a per-subject comparison",
    "Posture: lying on the side (lateral decubitus), relaxed",
    "Hand load: none",
    "Output: L4-L5 compression F and L4-L5 intersegmental rotation th relative to upright standing",
    "Convert with Ghezelbash 2016 Eq. 6: P = F / A, A = 1585 mm2 (cohort mean) or the subject's own area; compare with data[0].mean"
   ],
   "subject_model": {
-   "sex": "male (Bruno 2015 J Biomech Eng Table 3: '8M'; Ghezelbash lab validation targets: male); V05 Table 2 prints '-' (sex not given)",
+   "sex": "not reported by Sato 1999 (modelled as male; Bruno 2015 Table 3 lists the cohort as 8M, a secondary statement)",
    "age": 24.5,
    "age_range": [
     22,
     29
    ],
    "height_cm": 173.4,
-   "weight_kg": 72.6,
+   "weight_kg": 72.8,
    "weight_range_kg": [
     60,
     94
@@ -54,7 +54,7 @@
     1340,
     1890
    ],
-   "source": "Means computed here from the 8 per-subject rows of Dreischarf 2016 (V05) Table 2 (age, body weight, height, disc area; BMI column re-computed and matches). The Ghezelbash lab validation targets (subjects.sato) uses 25 y, 174 cm, 73 kg, 1590 (1340-1890) mm2 (Fasser 2021 Suppl. Table S1, Bruno 2015 Table 3: BM 73 kg, HT 174 cm, ages 22-29) - consistent except the weight range (targets 60-96 kg; V05 max 94 kg).",
+   "source": "Means computed from the 8 rows of Sato 1999 Table 2 (age 24.5 y, 173.4 cm, 72.8 kg, area 1585 mm2; Sato reports 25 y, 174 cm, 73 kg, 15.9 cm2). Methods: age 22-29 y, weight 60-96 kg, height 166-181 cm (Table 2 rows give 60-94 kg).",
    "per_subject": [
     {
      "no": 1,
@@ -62,7 +62,8 @@
      "weight_kg": 72,
      "height_cm": 168,
      "bmi": 25.5,
-     "disc_area_mm2": 1690
+     "disc_area_mm2": 1690,
+     "idp_standing_mpa": 0.442
     },
     {
      "no": 2,
@@ -70,7 +71,8 @@
      "weight_kg": 74,
      "height_cm": 168,
      "bmi": 26.2,
-     "disc_area_mm2": 1420
+     "disc_area_mm2": 1420,
+     "idp_standing_mpa": 0.747
     },
     {
      "no": 3,
@@ -78,7 +80,8 @@
      "weight_kg": 65,
      "height_cm": 181,
      "bmi": 19.8,
-     "disc_area_mm2": 1460
+     "disc_area_mm2": 1460,
+     "idp_standing_mpa": 0.462
     },
     {
      "no": 4,
@@ -86,7 +89,8 @@
      "weight_kg": 94,
      "height_cm": 181,
      "bmi": 28.7,
-     "disc_area_mm2": 1340
+     "disc_area_mm2": 1340,
+     "idp_standing_mpa": 0.709
     },
     {
      "no": 5,
@@ -94,7 +98,8 @@
      "weight_kg": 66,
      "height_cm": 177,
      "bmi": 21.1,
-     "disc_area_mm2": 1540
+     "disc_area_mm2": 1540,
+     "idp_standing_mpa": 0.563
     },
     {
      "no": 6,
@@ -102,7 +107,8 @@
      "weight_kg": 60,
      "height_cm": 166,
      "bmi": 21.8,
-     "disc_area_mm2": 1600
+     "disc_area_mm2": 1600,
+     "idp_standing_mpa": 0.702
     },
     {
      "no": 7,
@@ -110,18 +116,20 @@
      "weight_kg": 66,
      "height_cm": 172,
      "bmi": 22.3,
-     "disc_area_mm2": 1740
+     "disc_area_mm2": 1740,
+     "idp_standing_mpa": 0.473
     },
     {
      "no": 8,
      "age": 29,
-     "weight_kg": 84,
+     "weight_kg": 85,
      "height_cm": 174,
-     "bmi": 27.7,
-     "disc_area_mm2": 1890
+     "bmi": 28.1,
+     "disc_area_mm2": 1890,
+     "idp_standing_mpa": 0.215
     }
    ],
-   "per_subject_source": "V05 Table 2 p.836 (page image; the published table is typeset with cells split across lines - re-assembled here and checked: BMI = weight/height^2 and the V05 compression = 0.66 x IDP x area reproduce every row within rounding)."
+   "per_subject_source": "Sato 1999 Table 2 (p.2470): age, weight, height and L4-L5 area per subject; idp_standing_mpa = vertical pressure in upright standing (kPa/1000). v05_compression_N is the Dreischarf 2016 estimate (0.66 x IDP x area), kept for reference only."
   },
   "idp_conversion": "IDP = -1.556e-2 + 1.255 P + 1.243e-2 th + 3.988e-2 P^2 - 1.212e-2 P th + 1.669e-3 th^2 (MPa), P = F_compression / A_disc (MPa = N/mm2), th = L4-L5 intersegmental flexion from upright standing (deg, + flexion). Source: Ghezelbash et al. 2016 Biomech Model Mechanobiol 15:1699, Eq. 6 (U01 p.10; quadratic fit to the Shirazi-Adl 2006 L4-L5 FE model, R2 0.999, RMSE 0.025 MPa; derived with that model's disc area 1455 mm2, applied with the subject's own area); used again as Eq. 1-2 in Ghezelbash et al. 2020 J Biomech 102:109550 and in the Ghezelbash lab MSK validation. Sensitivity alternative: classical Nachemson factor IDP = F / (0.66 A) (Bruno et al. 2015 J Biomech Eng Eq. 2; Dreischarf 2016 V05 uses F = 0.66 IDP A).",
   "notes": "Lying pressure is mostly disc swelling pressure; compression-driven models underpredict it."
@@ -228,11 +236,11 @@
   }
  ],
  "extraction": {
-  "from": "Sato K, Kikuchi S, Yonezawa T. Spine 1999;24:2468-2474, Table 2 (vertical pressure V; horizontal H differs by <= 2%)",
+  "from": "Sato K, Kikuchi S, Yonezawa T. Spine 1999;24:2468-2474, Table 2 (vertical pressure V; horizontal H means differ from V by <= 4%; single-subject H can differ by up to ~12%, e.g. subject 3 standing extension V 858 vs H 754 kPa)",
   "method": "table",
   "uncertainty": "none (printed table)",
-  "checked": "primary",
-  "check_notes": "Checked against the primary paper (Sato 1999 Spine 24:2468, Table 2) on 2026-11-12; table means recomputed from the 8 rows (within 1 kPa)."
+  "checked": true,
+  "check_notes": "Checked against the primary paper (Sato 1999 Spine 24:2468, Table 2) on 2026-11-12; table means recomputed from the 8 rows (within 1 kPa). | 2026-12-05 audit: source.sex M -> not reported (Sato Methods give no sex for the 8 volunteers); all 9 values (cohort mean, SD, 8 subjects) re-checked against Sato 1999 Table 2 vertical pressure, kPa/1000; SD is the printed SD; angles from the Table 2 angle row | 2026-12-05 full check: extraction.from claimed horizontal H differs from V by <= 2%; checked Table 2: group means differ by <= 4%, single subjects by up to ~12% (subject 3 extended standing 858 vs 754 kPa; subject 1 lateral 177 vs 156 kPa). Text corrected; V values unchanged and verified."
  },
  "combine_group": "msk_idp_lumbar__idp_abs__l4_l5__lying_lateral__none",
  "shared_sample_with": [

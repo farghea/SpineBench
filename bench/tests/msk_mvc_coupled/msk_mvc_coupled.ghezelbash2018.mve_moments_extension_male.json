@@ -11,7 +11,7 @@
  "condition": "isometric maximal extension exertion, semi-seated, pelvis and legs fixed",
  "quantity": {
   "name": "MVE moment (primary and coupled)",
-  "definition": "moments about S1 (L5-S1) measured by triaxial dynamometer (three AMTI force platforms) during ~8 s isometric maximal exertion; trial with the larger primary moment of two; sign: + flexion, + right lateral bending, + right axial rotation; pct_of_primary = coupled/primary as printed in Table 2",
+  "definition": "moments about S1 (L5-S1) measured by triaxial dynamometer (three AMTI force platforms) during ~8 s isometric maximal exertion; trial with the larger primary moment of two; sign: + flexion, + right lateral bending, + right axial rotation; pct_of_primary = coupled/primary as printed in Table 2 | 2026-12-05: primary extension moment stored as a positive magnitude (printed value kept in mean_signed_reported); coupled moments keep the paper sign convention.",
   "unit": "Nm"
  },
  "source": {
@@ -48,16 +48,18 @@
  "data": [
   {
    "x": "extension MVE",
-   "component": "primary_flexion_moment",
+   "component": "primary_extension_moment",
    "sign": "+ = flexion",
    "sex": "M",
-   "mean": -236,
+   "mean": 236,
    "sd": 39,
    "pct_of_primary": 100,
    "min": null,
    "max": null,
    "median": null,
-   "n": 10
+   "n": 10,
+   "mean_signed_reported": -236,
+   "note": "stored as magnitude (paper sign negative = extension)"
   },
   {
    "x": "extension MVE",
@@ -91,7 +93,7 @@
   "method": "table",
   "uncertainty": "table values to 1 Nm",
   "checked": true,
-  "check_notes": "All 9 mean/SD/% values re-compared with the rendered Table 2 (PDF p.17)."
+  "check_notes": "All 9 mean/SD/% values re-compared with the rendered Table 2 (PDF p.17). | 2026-12-05 audit: confirmed: all 9 mean/SD/% values re-compared with Table 2 (accepted manuscript p.15); moments about S1 (Methods). Primary moments are signed (extension, left lateral and left axial negative); pool magnitudes with unsigned studies (El Ouaaid 2013, Lariviere 2009). shared_sample_with to Ghezelbash 2020 not verifiable here (Ghezelbash 2020 PDF not in new_downloads). | 2026-12-05 final check: primary extension moment stored as a positive magnitude so the extension MVC group has one sign convention (printed signed value kept in mean_signed_reported)."
  },
  "pass_rule": {
   "template": true,

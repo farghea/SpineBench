@@ -56,7 +56,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 0.7,
+   "median": 0.6,
    "n": 8
   },
   {
@@ -86,7 +86,7 @@
    "sd": null,
    "min": null,
    "max": null,
-   "median": 3.0,
+   "median": 2.8,
    "n": 8
   },
   {
@@ -103,9 +103,9 @@
  "extraction": {
   "from": "Figs 3-5",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.3 deg (pixel measurement at 200 dpi, 5.2 px/deg, bar borders; raster figure)",
+  "uncertainty": "+/-0.15 deg (1 px = 0.13 deg)",
   "checked": true,
-  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %)."
+  "check_notes": "Bar ends measured on two rows per bar; gridline confusion corrected (Fig 5 FL AR). FL/no-FL ratios agree with text % within ~0.3 deg except extension NZ (-8 % digitised vs -22 % text) and AR->LB right (-27 % vs -36 %). | 2026-12-05 audit: all medians re-digitised from the embedded Fig 3-5 rasters by pixel analysis (bar end vs fitted gridlines; overlay overlays/liebsch2018_fig*_overlay.png in R3_audit/A4_thoracic_rom). Corrected: AR_left -> LB_right (contralateral) 3.0->2.9. Range whiskers not extracted (whisker ends inside hatched bars not reliably readable). | 2026-12-05 full check: re-digitised from the embedded Fig 4-5 raster (gridline fit, ~7.8 px/deg; bar end measured both from the fitted zero and as bar length from its own base border; best estimate = mean of the two, changed only where the stored value was >=0.095 deg off). Changed LB_right -> extension 0.7 -> 0.6 (Fig 4 bottom-right: 0.60/0.56; text -80 % of 2.7 = 0.54) and AR_left -> LB_right 2.9 -> 2.8 (Fig 5 bottom-right: 2.87/2.71). Confirmed: LB_left -> extension 0.8 (0.92/0.85, within reading precision), LB_left -> AR_left 9.4 (9.43/9.39), LB_right -> AR_right 9.2 (9.12/9.17), AR_right -> LB_left 2.6 (2.60/2.68). Ipsilateral/contralateral labels checked on figure row labels."
  },
  "pass_rule": {
   "template": true,

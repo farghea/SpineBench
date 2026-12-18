@@ -21,7 +21,7 @@
   "journal": "J Biomech 40:795-803",
   "doi": "10.1016/j.jbiomech.2006.03.016",
   "n": 8,
-  "sample": "same specimens as Heuer 2007a; no radiographic disc degeneration (grade <2, Mimura); 8 human cadaveric L4-L5 FSUs (4 M, 4 F) evaluated; 1 M + 1 F excluded for early failure; n=3 at 10 Nm for w/oFC..w/oALL",
+  "sample": "same specimens as Heuer 2007a; no radiographic disc degeneration (grade <2, Mimura); 8 human cadaveric L4-L5 FSUs (4 M, 4 F) evaluated; 1 M + 1 F excluded for early failure; n=3 at 10 Nm for w/oFC, w/oVA, w/oPLL, w/oALL and w/oNUC (p.798)",
   "age": "median 52 (range 38-59)",
   "sex": "4 M / 4 F",
   "height_cm": null,
@@ -31,12 +31,11 @@
   "summary": "Same protocol as Heuer 2007a: 15 min 500 N axial preconditioning, then pure unconstrained moments 1/2.5/5/7.5/10 Nm at 1.0 deg/s, 2.5 cycles (last evaluated), no preload; L5 fixed, L4 on gimbal. IDP: piezo-resistive probe (MIPM FMSPEZ50, 1.45 mm dia, 4.4 mm long) inserted into the centre of the nucleus from right lateral via 14G needle, position checked radiographically; absolute pressure (unloaded baseline included, averaged unloaded IDP 0.04 MPa).",
   "how_to_simulate": [
    "Fix the caudal half of L5; L4 free (gimbal), no preload",
-   "Apply pure moments 1, 2.5, 5, 7.5, 10 Nm in flexion and in extension",
-   "Read hydrostatic nucleus pressure (absolute, MPa) at the nucleus centre at each peak moment (loading branch)",
-   "For defect stages remove structures cumulatively in the Heuer order (SSL, ISL, FL, FC, vertebral arches, PLL, ALL)"
+   "Apply pure axial moments (left/right) of 1, 2.5, 5, 7.5 and 10 Nm to L4, intact and after the cumulative Heuer resection sequence up to nucleotomy (SSL, ISL, FL, FC, vertebral arches, PLL, ALL, nucleus)",
+   "Report the upward (cranial) translation of L4 relative to L5 under torsion; the paper gives 0.3 mm (INTACT) and 1.0 mm (w/oNUC) without naming the moment, landmark or statistic, so compare the maximum elevation over the tested moments"
   ],
   "subject_model": null,
-  "notes": "IDP absolute (not normalised). Only flexion and extension are shown (Figs 7-8); lateral bending/axial rotation IDP only as IDP-ROM regressions (Fig 9). Stage order: INTACT -> w/oSSL -> w/oISL -> w/oFL -> w/oFC -> w/oVA -> w/oPLL -> w/oALL (w/oNUC not measurable). Values absolute, not % intact."
+  "notes": "Elevation values are from one Results sentence (p.798): 'In axial rotation, results indicated that with increasing torsion moment (left or right) and progressive defect the upper vertebra elevated. In the INTACT state, L4 moved 0.3 mm and w/oNUC 1.0 mm upward.' Translations measured with an ultrasound motion-analysis system (accuracy 0.1 mm) on landmarks of the L4 lower endplate. Absolute values (mm)."
  },
  "data": [
   {
@@ -69,7 +68,7 @@
   "method": "text",
   "uncertainty": "values given to 0.1 mm; moment magnitude and statistic (median assumed, as in the rest of the paper) not stated",
   "checked": true,
-  "check_notes": "Text: 'In the INTACT state, L4 moved 0.3 mm and w/oNUC 1.0 mm upward.' Figs 4-5 (sagittal/vertical translation dot plots) not digitised: overlapping markers, 9 stages x 5 moments x 3 landmarks."
+  "check_notes": "Text: 'In the INTACT state, L4 moved 0.3 mm and w/oNUC 1.0 mm upward.' Figs 4-5 (sagittal/vertical translation dot plots) not digitised: overlapping markers, 9 stages x 5 moments x 3 landmarks. | 2026-12-05 audit: values 0.3 and 1.0 mm confirmed (p.798 text). how_to_simulate and protocol.notes described IDP in flexion/extension (copied from the IDP test); rewritten for axial rotation elevation. Sample note: n=3 at 10 Nm applies to w/oFC..w/oNUC (p.798), not w/oFC..w/oALL."
  },
  "pass_rule": {
   "template": true,

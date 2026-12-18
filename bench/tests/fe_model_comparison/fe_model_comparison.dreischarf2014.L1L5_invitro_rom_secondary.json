@@ -1,95 +1,94 @@
 {
- "id": "fe_model_comparison.dreischarf2014.L1L5_invitro_rom_secondary",
- "title": "L1-L5 total ROM under 7.5 Nm pure moments, in vitro reference (Rohlmann 2001b, re-plotted in Dreischarf 2014)",
- "layer": "outcome",
- "category": "fe_model_comparison",
- "subcategory": "in vitro reference (secondary)",
- "region": "lumbar",
- "levels": [
-  "L1-L5"
- ],
- "condition": "intact",
- "quantity": {
-  "name": "ROM",
-  "definition": "total L1-L5 rotation over the full motion range (flexion+extension, left+right lateral bending, left+right axial rotation) at +/-7.5 Nm pure moment, no preload; median and range (min-max) of 10 specimens as re-plotted by Dreischarf 2014 Fig 2a (red bars)",
-  "unit": "deg"
- },
- "source": {
-  "short": "Dreischarf 2014",
-  "authors": "Dreischarf M, Zander T, Shirazi-Adl A, Puttlitz CM, Adam CJ, Chen CS, Goel VK, Kiapour A, Kim YH, Labus KM, Little JP, Park WM, Wang YH, Wilke HJ, Rohlmann A, Schmidt H",
-  "year": 2014,
-  "journal": "J Biomech 47(8):1757-1766",
-  "doi": "10.1016/j.jbiomech.2014.04.002",
-  "n": 10,
-  "sample": "10 specimens (L1-L5, from Rohlmann et al. 2001b Spine 26:E557); human cadaveric L1-L5 lumbar spines, 10 specimens (primary: Rohlmann A, Neller S, Claes L, Bergmann G, Wilke HJ 2001, Spine 26:E557-E561)",
-  "age": "",
-  "sex": "",
-  "height_cm": null,
-  "weight_kg": null
- },
- "protocol": {
-  "summary": "Pure moments 7.5 Nm in flexion/extension, lateral bending, axial rotation (Wilke 1998 recommendations); no follower preload for this comparison; L1-L5 total rotation. Rate/cycles not restated in Dreischarf 2014 (see primary Rohlmann 2001b).",
-  "how_to_simulate": [
-   "Model L1-L5 osseoligamentous spine, fix L5 (all DOF) - Dreischarf: 6 of 8 models fixed L5; 2 models included L5-S1 fixed at S1",
-   "Apply unconstrained pure moment 7.5 Nm to L1 in each direction, no preload",
-   "Report total L1-L5 rotation summed over both directions (flexion+extension, left+right LB, left+right AR)"
+  "id": "fe_model_comparison.dreischarf2014.L1L5_invitro_rom_secondary",
+  "title": "L1-L5 total ROM under 7.5 Nm pure moments, in vitro reference (Rohlmann et al. 2001, Spine 26:E557; re-plotted in Dreischarf 2014)",
+  "layer": "outcome",
+  "category": "fe_model_comparison",
+  "subcategory": "in vitro reference (secondary)",
+  "region": "lumbar",
+  "levels": [
+    "L1-L5"
   ],
-  "subject_model": null,
-  "notes": "Secondary data: values re-plotted from Rohlmann 2001b; use the primary when available. Text of Dreischarf 2014: in vitro medians differ from FE-model medians by ~2 deg (FE), ~1 deg (LB), ~5 deg (AR). Figures in the QUT eprints author version are low-resolution embedded bitmaps (~550x420 px for a 4-panel figure); digitised by pixel analysis of the extracted image against gridlines."
- },
- "data": [
-  {
-   "x": "flexion_extension_total",
-   "load": "7.5 Nm",
-   "mean": null,
-   "sd": null,
-   "min": 23.9,
-   "max": 37.3,
-   "median": 31.2,
-   "n": 10
+  "condition": "intact",
+  "quantity": {
+    "name": "ROM",
+    "definition": "total L1-L5 rotation over the full motion range (flexion+extension, left+right lateral bending, left+right axial rotation) at +/-7.5 Nm pure moment, no preload; median and range (min-max) of 10 specimens as re-plotted by Dreischarf 2014 Fig 2a (red bars)",
+    "unit": "deg"
   },
-  {
-   "x": "lateral_bending_total",
-   "load": "7.5 Nm",
-   "mean": null,
-   "sd": null,
-   "min": 23.1,
-   "max": 44.2,
-   "median": 34.1,
-   "n": 10
+  "source": {
+    "short": "Dreischarf 2014",
+    "authors": "Dreischarf M, Zander T, Shirazi-Adl A, Puttlitz CM, Adam CJ, Chen CS, Goel VK, Kiapour A, Kim YH, Labus KM, Little JP, Park WM, Wang YH, Wilke HJ, Rohlmann A, Schmidt H",
+    "year": 2014,
+    "journal": "J Biomech 47(8):1757-1766",
+    "doi": "10.1016/j.jbiomech.2014.04.002",
+    "n": 10,
+    "sample": "10 specimens (L1-L5, from Rohlmann et al. 2001b Spine 26:E557); human cadaveric L1-L5 lumbar spines, 10 specimens (primary: Rohlmann A, Neller S, Claes L, Bergmann G, Wilke HJ 2001, Spine 26:E557-E561)",
+    "age": "",
+    "sex": "",
+    "height_cm": null,
+    "weight_kg": null
   },
-  {
-   "x": "axial_rotation_total",
-   "load": "7.5 Nm",
-   "mean": null,
-   "sd": null,
-   "min": 10.1,
-   "max": 19.0,
-   "median": 11.5,
-   "n": 10
-  }
- ],
- "extraction": {
-  "from": "Fig 2a (red bars, in vitro median and range)",
-  "method": "digitised_figure",
-  "uncertainty": "+/-1 deg (1 px = 0.41 deg)",
-  "checked": true,
-  "check_notes": "Axis calibrated on gridlines (rows 43=45 deg ... 92=25 deg, 2.46 px/deg). Re-digitised bar tops by column scan: FE 31.2, LB 34.1, AR 11.3-11.7 (outline) -> 11.5. Consistency check: text says FE medians differ from in vitro by ~2 (FE 34 vs 31.2), ~1 (LB 35 vs 34.1), ~5 deg (AR 17 vs 11.5) - consistent."
- },
- "pass_rule": {
-  "template": true,
-  "rule": "min <= model <= max (PASS); also compare with 8-model range (fe_model_comparison.dreischarf2014.L1L5_models_rom_pure_moment)"
- },
- "combine_group": "secondary__fe_rom_lumbar_multi__rom__l1_l5_total__intact__7_5nm",
- "shared_sample_with": [
-  "rohlmann2001b: primary source of these 10 specimens (Spine 26:E557, not in bench PDFs)",
-  "fe_model_comparison.dreischarf2014.L1L5_invitro_curve_secondary"
- ],
- "tags": [
-  "lumbar",
-  "in vitro",
-  "secondary",
-  "multi-segment",
-  "pure moment"
- ]
+  "protocol": {
+    "summary": "Pure moments 7.5 Nm in flexion/extension, lateral bending, axial rotation (Wilke 1998 recommendations); no follower preload for this comparison; L1-L5 total rotation. Rate/cycles not restated in Dreischarf 2014 (see primary Rohlmann 2001b).",
+    "how_to_simulate": [
+      "Model L1-L5 osseoligamentous spine, fix L5 (all DOF) - Dreischarf: 6 of 8 models fixed L5; 2 models included L5-S1 fixed at S1",
+      "Apply unconstrained pure moment 7.5 Nm to L1 in each direction, no preload",
+      "Report total L1-L5 rotation summed over both directions (flexion+extension, left+right LB, left+right AR)"
+    ],
+    "subject_model": null,
+    "notes": "Secondary data: values re-plotted from Rohlmann et al. 2001 (Spine 26:E557) (Dreischarf's 'Rohlmann et al., 2001b' = Rohlmann, Neller, Claes, Bergmann, Wilke 2001, Spine 26:E557-E561, doi 10.1097/00007632-200112150-00014; NOT the SpineBench 'Rohlmann 2001b' label, which is the Ergonomics 2001 in vivo paper); use the primary when available. Text of Dreischarf 2014: in vitro medians differ from FE-model medians by ~2 deg (FE), ~1 deg (LB), ~5 deg (AR). Figures in the QUT eprints author version are low-resolution embedded bitmaps (~550x420 px for a 4-panel figure); digitised by pixel analysis of the extracted image against gridlines."
+  },
+  "data": [
+    {
+      "x": "flexion_extension_total",
+      "load": "7.5 Nm",
+      "mean": null,
+      "sd": null,
+      "min": 23.9,
+      "max": 37.3,
+      "median": 31.2,
+      "n": 10
+    },
+    {
+      "x": "lateral_bending_total",
+      "load": "7.5 Nm",
+      "mean": null,
+      "sd": null,
+      "min": 23.1,
+      "max": 44.2,
+      "median": 34.1,
+      "n": 10
+    },
+    {
+      "x": "axial_rotation_total",
+      "load": "7.5 Nm",
+      "mean": null,
+      "sd": null,
+      "min": 10.1,
+      "max": 19.0,
+      "median": 11.5,
+      "n": 10
+    }
+  ],
+  "extraction": {
+    "from": "Fig 2a (red bars, in vitro median and range)",
+    "method": "digitised_figure",
+    "uncertainty": "+/-1 deg (1 px = 0.41 deg)",
+    "checked": true,
+    "check_notes": "Axis calibrated on gridlines (rows 43=45 deg ... 92=25 deg, 2.46 px/deg). Re-digitised bar tops by column scan: FE 31.2, LB 34.1, AR 11.3-11.7 (outline) -> 11.5. Consistency check: text says FE medians differ from in vitro by ~2 (FE 34 vs 31.2), ~1 (LB 35 vs 34.1), ~5 deg (AR 17 vs 11.5) - consistent. | 2026-12-05 audit: re-checked Fig 2a on the native bitmap against gridlines (50 deg row 30.5 ... 0 deg row 154, 2.47 px/deg): FE bar top row 77 -> 31.2, upper cap row 62 -> 37.4, lower cap (dark-red line inside the bar) row 95 -> 24.0; LB top 70 -> 34.2, caps 45.5 -> 44.2 and 97 -> 23.1; AR top 125.5 -> 11.5, caps 107 -> 19.0 and 129 -> 10.0. All within +/-0.2 deg of stored values; n = 10 (caption 'ten L1-5 specimens'). No change. Same data also in fe_rom_lumbar_multi.rohlmann2001b.L1L5_intact_rom_curve_secondary (added to shared_sample_with). | 2026-12-05 full check: Fig 2a (p.11, native bitmap; row 154 = 0 deg, row 30.5 = 50 deg, 2.47 px/deg) re-read independently: FE bar top row 77 -> 31.2, caps rows 62.5/95 -> 37.0/23.9; LB top 70 -> 34.0, caps 46/97 -> 43.7/23.1; AR top 125.5 -> 11.5, caps 107/129 -> 19.0/10.1 deg - all within +/-0.5 deg of stored (uncertainty +/-1 deg). Text p.10 (FE medians 34/35/17 deg differ by ~2/1/5 deg) consistent. n = 10 (caption). shared_sample_with: removed a free-text entry and the dropped test fe_rom_lumbar_multi.rohlmann2001b.L1L5_intact_rom_curve_secondary; pass_rule no longer points to the non-existent test fe_model_comparison.dreischarf2014.L1L5_models_rom_pure_moment. LABEL (flag, not changed): source.short is the secondary paper (Dreischarf 2014; 'Dreischarf 2014a' in the catalog, the kinematics tests use 'Dreischarf 2014b' for the PLoS One paper) while the data belong to Rohlmann et al. 2001 (Spine); BRIEF3 asks for the original study as the label - needs a decision (relabel source to the original + secondary_source block, as done for fe_idp_invitro.brinckmann1991, or keep as a Dreischarf benchmark)."
+  },
+  "pass_rule": {
+    "template": true,
+    "rule": "min <= model <= max (PASS); also compare with the 8-model range of Dreischarf 2014 Fig 2a (no SpineBench test holds it)"
+  },
+  "combine_group": "secondary__fe_rom_lumbar_multi__rom__l1_l5_total__intact__7_5nm",
+  "shared_sample_with": [
+    "fe_model_comparison.dreischarf2014.L1L5_invitro_curve_secondary"
+  ],
+  "tags": [
+    "lumbar",
+    "in vitro",
+    "secondary",
+    "multi-segment",
+    "pure moment"
+  ]
 }

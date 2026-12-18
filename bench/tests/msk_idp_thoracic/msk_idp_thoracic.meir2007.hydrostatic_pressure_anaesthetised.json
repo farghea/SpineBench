@@ -38,7 +38,7 @@
    "per_patient": "Meir 2007 Tables 1-2 (age, sex, diagnosis, curve type, Cobb angle, apical level, discs recorded); height/weight not reported",
    "disc_area_mm2": null
   },
-  "notes": "Not an upright posture; mostly scoliotic discs. Informative baseline only."
+  "notes": "Not an upright posture; mostly scoliotic discs. Informative baseline only. Literature comparison given by Meir 2007 (Yonezawa et al. data re-analysed, anaesthetised LBP patients, 13/18 discs with hydrostatic nuclei): 0.058 +/- 0.03 MPa (n=13); age-matched subset 0.07 +/- 0.03 MPa. Other study's subjects, so kept as a note, not data."
  },
  "data": [
   {
@@ -49,7 +49,10 @@
    "min": 0.1,
    "max": 0.43,
    "median": null,
-   "n": 14
+   "n": 14,
+   "region": "thoracolumbar (T9/10-L3/4; scoliotic, Table 1)",
+   "level": "T9/10-L3/4",
+   "population": "anaesthetised scoliotic surgical patients"
   },
   {
    "x": "non-scoliotic: patient 10, L4/5 (discogenic LBP, 26 y F)",
@@ -59,7 +62,10 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1
+   "n": 1,
+   "region": "lumbar",
+   "level": "L4/5",
+   "population": "anaesthetised non-scoliotic surgical patients (kyphosis or discogenic LBP)"
   },
   {
    "x": "non-scoliotic: patient 11, L4/5 (central region, negative)",
@@ -69,7 +75,10 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1
+   "n": 1,
+   "region": "lumbar",
+   "level": "L4/5",
+   "population": "anaesthetised non-scoliotic surgical patients (kyphosis or discogenic LBP)"
   },
   {
    "x": "non-scoliotic: patient 11, L5/S1",
@@ -79,7 +88,10 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 1
+   "n": 1,
+   "region": "lumbosacral",
+   "level": "L5/S1",
+   "population": "anaesthetised non-scoliotic surgical patients (kyphosis or discogenic LBP)"
   },
   {
    "x": "non-scoliotic: patient 8, T11/12 and L1/2 (kyphosis, 18 y F)",
@@ -89,27 +101,10 @@
    "min": null,
    "max": null,
    "median": null,
-   "n": 2
-  },
-  {
-   "x": "literature comparison (Yonezawa data, anaesthetised LBP patients, discs with hydrostatic nuclei 13/18)",
-   "load": "none",
-   "mean": 0.058,
-   "sd": 0.03,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": 13
-  },
-  {
-   "x": "literature comparison, age-matched subset",
-   "load": "none",
-   "mean": 0.07,
-   "sd": 0.03,
-   "min": null,
-   "max": null,
-   "median": null,
-   "n": null
+   "n": 2,
+   "region": "thoracolumbar",
+   "level": "T11/12, L1/2",
+   "population": "anaesthetised non-scoliotic surgical patients (kyphosis or discogenic LBP)"
   }
  ],
  "extraction": {
@@ -117,7 +112,7 @@
   "method": "text",
   "uncertainty": "text values",
   "checked": true,
-  "check_notes": "Re-read Results; patient 9 had no hydrostatic regions (mean vertical stress 0.327 +/- 0.33, horizontal 0.627 +/- 0.46 MPa over 4 discs) - not added as IDP."
+  "check_notes": "Re-read Results; patient 9 had no hydrostatic regions (mean vertical stress 0.327 +/- 0.33, horizontal 0.627 +/- 0.46 MPa over 4 discs) - not added as IDP. | 2026-12-05 audit: verified against Meir 2007 Scoliosis 2:4 (Results p.6, p.8-10; Tables 1-2): scoliotic 0.25 +/- 0.10 MPa (SD), range 0.1-0.43, 14/25 discs with hydrostatic region (11/25 without); patient 10 L4/5 0.214; patient 11 -0.023 / 0.040; patient 8 0.030 +/- 0.022 (2 discs); Yonezawa re-analysis 0.058 +/- 0.03 (13/18) and 0.070 +/- 0.030 age-matched; 11 patients 10F/1M, 13-40 y; patients in the lateral position (Discussion). No change. Note: the two Yonezawa rows are Meir's re-analysis of another cohort (Japanese LBP patients under anaesthesia), not Meir's own patients. | 2026-12-05 full check: removed 2 'literature comparison' rows (Yonezawa data re-analysed by Meir: 0.058+/-0.03 MPa n=13; age-matched 0.07+/-0.03 MPa) from data - they are another study's subjects (a 'via' source); values kept in protocol.notes. Remaining 5 rows verified against Meir 2007 text/Table (0.25+/-0.10 (0.1-0.43) n=14; 0.214; -0.023 (minus confirmed on render); 0.040; 0.030+/-0.022 n=2). Unit MPa. | 2026-12-05 final check: region, level and population labelled per row (Table 1-2): scoliotic row = discs T9/10-L3/4 of thoracolumbar curves; non-scoliotic rows L4/5, L4/5, L5/S1 (lumbar/lumbosacral) and T11/12+L1/2. Filed under msk_idp_thoracic but includes lumbar rows; all subjects are anaesthetised surgical patients (scoliosis, kyphosis, discogenic LBP), so leave out of healthy-volunteer figures."
  },
  "pass_rule": {
   "template": true,
@@ -125,12 +120,14 @@
  },
  "combine_group": "msk_idp_thoracic__idp_abs__thoracolumbar__anaesthetised_lateral_lying__none",
  "tags": [
-  "thoracolumbar",
-  "in vivo",
   "IDP",
+  "anaesthetised",
+  "in vivo",
   "intraoperative",
-  "scoliosis",
+  "no muscle load",
   "patients",
-  "no muscle load"
+  "patients (not healthy volunteers)",
+  "scoliosis",
+  "thoracolumbar"
  ]
 }

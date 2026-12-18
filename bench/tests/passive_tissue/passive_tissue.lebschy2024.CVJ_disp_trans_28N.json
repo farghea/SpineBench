@@ -21,14 +21,14 @@
   "journal": "J Biomech 163:111923",
   "doi": "10.1016/j.jbiomech.2023.111923",
   "n": 7,
-  "sample": "7 costovertebral articulation samples (rib + 2 adjacent vertebrae, ribs II, IV, VI, VIII) from 2 fresh unembalmed male cadavers (same donors K25, K35 as Gradischar 2022)",
+  "sample": "7 costovertebral articulation samples (rib + 2 adjacent vertebrae, ribs II, IV, VI, VIII) from 2 fresh unembalmed male cadavers (L1 = K25: 60 y, 70 kg, 175 cm; L2 = K35: 83 y, 90 kg, 178 cm; Table 1); same donors as Gradischar 2022",
   "age": "60 and 83 y",
   "sex": "2 male",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Rib with its two articulating vertebrae (ligaments intact), refrigerated 5-7 C; vertebrae fixed; torsion about the rib rotation axis by a dead weight -5 N then pulling the rib end to +5 N at 0.29 deg/s (moment = F x rib lever lF, angle = atan(s/lF)); tension up to 28 N in local longitudinal, sagittal and transverse directions; 3 repetitions, 2nd and 3rd used. ROM NZ = rotation between -0.1 and +0.1 Nm; ROM EZ = rotation between -0.002 and +0.002 Nm/kg body mass.",
+  "summary": "Rib with its two articulating vertebrae (ligaments intact), refrigerated 5-7 C; vertebrae fixed; torsion about the rib rotation axis by a dead weight -5 N then pulling the rib end to +5 N at 0.29 deg/s (moment = F x rib lever lF, angle = atan(s/lF)); tension up to 28 N in local longitudinal, sagittal and transverse directions; 3 repetitions, 2nd and 3rd used. ROM NZ = rotation between -0.1 and +0.1 Nm; ROM 'EZ' (Table 2 caption wording) = rotation between -0.002 and +0.002 Nm/kg body mass (column header and Results 3.1), i.e. +-0.14 Nm for donor L1 (70 kg) and +-0.18 Nm for donor L2 (90 kg).",
   "how_to_simulate": [
    "Fix both vertebrae; apply a force at the rib end (lever lF per sample) to create torsion about the rib rotation axis",
    "Report rotation between -0.1 and +0.1 Nm; apply 28 N tension in 3 directions and report displacement"
@@ -39,7 +39,7 @@
  "data": [
   {
    "x": "L1A2R (lF 90 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 1.08,
    "sd": null,
    "min": null,
@@ -50,7 +50,7 @@
   },
   {
    "x": "L1A4R (lF 165 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 0.9,
    "sd": null,
    "min": null,
@@ -61,7 +61,7 @@
   },
   {
    "x": "L2A4L (lF 130 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 2.63,
    "sd": null,
    "min": null,
@@ -72,7 +72,7 @@
   },
   {
    "x": "L1A6R (lF 180 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 0.35,
    "sd": null,
    "min": null,
@@ -83,7 +83,7 @@
   },
   {
    "x": "L2A6L (lF 222 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 1.28,
    "sd": null,
    "min": null,
@@ -94,7 +94,7 @@
   },
   {
    "x": "L1A8R (lF 250 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 0.41,
    "sd": null,
    "min": null,
@@ -105,7 +105,7 @@
   },
   {
    "x": "L2A8L (lF 181 mm)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": 1.44,
    "sd": null,
    "min": null,
@@ -116,7 +116,7 @@
   },
   {
    "x": "median (reported)",
-   "load": "",
+   "load": "28 N tension, transverse (ZT) direction",
    "mean": null,
    "sd": null,
    "min": null,
@@ -130,7 +130,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 text layer (digital PDF), median row as printed. Same two donors as Gradischar 2022 (costal cartilage) - shared donors."
+  "check_notes": "Table 2 text layer (digital PDF), median row as printed. Same two donors as Gradischar 2022 (costal cartilage) - shared donors.\n2026-12-05 audit: All 7 per-sample values and medians re-read from Table 2 (p.5) and confirmed; donors K25 (60 y M) and K35 (83 y M) per Table 1. Note: Results text L1 medians at 0.31 N/kg (1.40/1.39/1.10 mm) differ from Table 2 (1.10/1.39/0.61 mm); stored data use Table 2.\n2026-12-05 full check: all 7 per-sample values, the 7 lF lever lengths and the median row re-checked against the Table 2 page render (p.4): all match. Filled the empty load fields (load magnitude and direction from Methods 2.3.1-2.3.2) and added donor mass/height to source.sample. Extra field s_at_0p3N_per_kg = Table 2 's at 0.3 N/kg' (Methods: 0.31 N/kg = 28 N/90 kg), i.e. about 21.7 N for donor L1 (70 kg) and 28 N for donor L2 (90 kg), which is why the L2 values equal the 28 N values. source.n kept at 7 (samples; 2 donors)."
  },
  "pass_rule": {
   "template": true,

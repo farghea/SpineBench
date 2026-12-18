@@ -11,7 +11,7 @@
  "condition": "autopsy, mixed ages and disc grades",
  "quantity": {
   "name": "resting force",
-  "definition": "in situ tensile force of LF in neutral position (from load needed to restore in situ length)",
+  "definition": "in situ (\"resting\") tensile force of the L3-L4 ligamentum flavum in the neutral spine, one value per case (Table 2 \"Resting force, kg\", converted x 9.80665 to N); the paper derives it from the contraction on separating the arches from the vertebral bodies but does not detail the calculation, nor whether it is per side or for the whole ligament",
   "unit": "N"
  },
  "source": {
@@ -48,7 +48,7 @@
    "median": null,
    "n": 2,
    "orig": "0.8 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 2 (29 y, M, disc grade 0, separated)",
@@ -60,7 +60,7 @@
    "median": null,
    "n": 2,
    "orig": "1.5 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 3 (66 y, M, disc grade 3, separated)",
@@ -72,7 +72,7 @@
    "median": null,
    "n": 2,
    "orig": "0 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 4 (79 y, M, disc grade 1, separated)",
@@ -84,7 +84,7 @@
    "median": null,
    "n": 2,
    "orig": "0.43 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 5 (39 y, F, disc grade 0, separated)",
@@ -96,7 +96,7 @@
    "median": null,
    "n": 2,
    "orig": "1.25 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 6 (58 y, M, disc grade 2, separated)",
@@ -108,7 +108,7 @@
    "median": null,
    "n": 2,
    "orig": "0.47 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 7 (73 y, M, disc grade 2, separated)",
@@ -120,7 +120,7 @@
    "median": null,
    "n": 2,
    "orig": "0.84 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 8 (54 y, M, disc grade 2, separated)",
@@ -132,7 +132,7 @@
    "median": null,
    "n": 2,
    "orig": "1.31 kg",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 9 (29 y, M, disc grade 0, whole)",
@@ -144,7 +144,7 @@
    "median": null,
    "n": 1,
    "orig": "1.22 kg",
-   "note": "whole ligament; no SD printed"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 10 (13 y, M, disc grade 0, whole)",
@@ -156,7 +156,7 @@
    "median": null,
    "n": 1,
    "orig": "1.8 kg",
-   "note": "whole ligament; no SD printed"
+   "note": "one value per case in Table 2; no SD printed"
   }
  ],
  "extraction": {
@@ -164,7 +164,7 @@
   "method": "table",
   "uncertainty": "as printed (0.1 in original units)",
   "checked": true,
-  "check_notes": "Table 2 read from 200-dpi render. Conversions: 1 kg/cm2 = 0.0980665 MPa; 1 kg = 9.80665 N; original value kept in 'orig'. doi not printed."
+  "check_notes": "Table 2 read from 200-dpi render. Conversions: 1 kg/cm2 = 0.0980665 MPa; 1 kg = 9.80665 N; original value kept in 'orig'. doi not printed.\n2026-12-05 audit: Table 2 (p.214) and Table 1 (p.213, age/sex/disc grade) re-read; values and kg -> N, kg/cm2 -> MPa conversions confirmed.\n2026-12-05 full check: all 30 values (10 cases: orig kg, converted N, n) re-checked against Table 2 p.214 (400-dpi render); kg -> N (x 9.80665) recomputed, all agree; values unchanged. Row notes \"mean +- SD of left and right halves\" / \"whole ligament; no SD printed\" -> \"one value per case in Table 2; no SD printed\" (no SD is printed for resting force; the resting length was measured on the intact arch before the ligament was divided, Methods p.214). quantity.definition \"in situ tensile force of LF in neutral position (from load needed to restore in situ length)\" -> states that the derivation is not detailed. FLAG: data[].n (2 for separated, 1 for whole) reflects the later test split, not the resting-force measurement; per-row n not given in the paper."
  },
  "pass_rule": {
   "template": true,

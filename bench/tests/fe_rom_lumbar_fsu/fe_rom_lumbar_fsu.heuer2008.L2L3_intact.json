@@ -177,13 +177,13 @@
   "method": "table",
   "uncertainty": "exact (table)",
   "checked": true,
-  "check_notes": "Parsed from text layer and compared with Table 1; 7.5 Nm intact values agree with Results text (5.2, 3.4, 5.8, 2.2 deg). | verified 2026-11-12 sign check: OK (Tables 1-2 p3 and Table 3 p4 images: all values and signs match, incl. negative min strains and inward bulging)"
+  "check_notes": "Parsed from text layer and compared with Table 1; 7.5 Nm intact values agree with Results text (5.2, 3.4, 5.8, 2.2 deg). | verified 2026-11-12 sign check: OK (Tables 1-2 p3 and Table 3 p4 images: all values and signs match, incl. negative min strains and inward bulging) | 2026-12-05 audit: all values and signs match rendered Tables 1-3 (pp.1955-1956); RoM from 2nd loading cycle (p.1954), pure moments 2.5/5/7.5 Nm without preload, one-sided; n=6. | 2026-12-05 audit: combine_group fe_rom_lumbar_fsu__rom__l2_l3__intact__7_5nm -> fe_rom_lumbar_fsu__rom_onesided__l2_l3__intact__2_5_7_5nm: Heuer 2008 reports one-sided ROM per direction (2nd cycle), Wilke 2025 reports full range (both directions summed, 3rd cycle); Wilke 2025 Table 4 lists Heuer 2008 (n=6 L2-L3) inside its L2-L3 data (same specimens)."
  },
  "pass_rule": {
   "template": true,
   "rule": "|model-median| <= max(0.5 deg, 25%) (no spread reported)"
  },
- "combine_group": "fe_rom_lumbar_fsu__rom__l2_l3__intact__7_5nm",
+ "combine_group": "fe_rom_lumbar_fsu__rom_onesided__l2_l3__intact__2_5_7_5nm",
  "also_in_groups": [
   "fe_rom_lumbar_fsu__rom__l2_l3__intact__2_5nm",
   "fe_rom_lumbar_fsu__rom__l2_l3__intact__5nm"

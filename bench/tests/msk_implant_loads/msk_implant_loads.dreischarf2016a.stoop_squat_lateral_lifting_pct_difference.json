@@ -1,0 +1,204 @@
+{
+ "layer": "outcome",
+ "category": "msk_implant_loads",
+ "region": "lumbar",
+ "id": "msk_implant_loads.dreischarf2016a.stoop_squat_lateral_lifting_pct_difference",
+ "title": "VBR force % difference between lifting techniques (Dreischarf 2016a)",
+ "subcategory": "lifting",
+ "levels": [
+  "L1 (WP1, WP2, WP4) / L3 (WP5) VBR"
+ ],
+ "condition": "lifting a crate (4-10.8 kg) from the ground by stoop or squat technique, or laterally with one hand",
+ "quantity": {
+  "name": "difference in VBR resultant force between lifting techniques",
+  "definition": "average % difference in maximal VBR resultant force: squat vs stoop (positive = squat higher) and frontal vs lateral one-hand lifting (positive = lateral lower)",
+  "unit": "%"
+ },
+ "source": {
+  "short": "Dreischarf 2016a",
+  "authors": "Dreischarf M, Rohlmann A, Graichen F, Bergmann G, Schmidt H",
+  "year": 2016,
+  "journal": "J Biomech 49:890-895",
+  "doi": "10.1016/j.jbiomech.2015.09.034",
+  "n": 4,
+  "sample": "4 male patients with telemeterised VBR (3 x L1, 1 x L3); 17 sessions, 104 stoop/squat lifts, 26 lateral lifts",
+  "age": "62-71",
+  "sex": "M",
+  "height_cm": "168-180",
+  "weight_kg": "60-74",
+  "patients": {
+   "WP1": {
+    "sex": "M",
+    "age": 62,
+    "height_cm": 168,
+    "weight_kg": 66,
+    "bmi": 23,
+    "fractured_vertebra": "L1",
+    "implant_level": "L1 VBR",
+    "fixation": "internal fixator T12-L2",
+    "implantation": "09/2006"
+   },
+   "WP2": {
+    "sex": "M",
+    "age": 71,
+    "height_cm": 169,
+    "weight_kg": 74,
+    "bmi": 26,
+    "fractured_vertebra": "L1",
+    "implant_level": "L1 VBR",
+    "fixation": "internal fixator T12-L2",
+    "implantation": "11/2006"
+   },
+   "WP4": {
+    "sex": "M",
+    "age": 63,
+    "height_cm": 170,
+    "weight_kg": 60,
+    "bmi": 21,
+    "fractured_vertebra": "L1",
+    "implant_level": "L1 VBR",
+    "fixation": "internal fixator T11-L3",
+    "implantation": "01/2008"
+   },
+   "WP5": {
+    "sex": "M",
+    "age": 66,
+    "height_cm": 180,
+    "weight_kg": 63,
+    "bmi": 19,
+    "fractured_vertebra": "L3",
+    "implant_level": "L3 VBR",
+    "fixation": "internal fixator L2-L4",
+    "implantation": "07/2008"
+   },
+   "implant_note": "VBR replaces parts of the fractured vertebral body and the adjacent discs; posterior internal fixator remains in situ",
+   "source": "Dreischarf 2016a Table 1 (WP4 fixation T11-L3 there)",
+   "disc_area_mm2": null
+  }
+ },
+ "protocol": {
+  "summary": "Bottle crate lifted from the ground 2-4 times per technique per session; weights per patient in Table 1 (mostly 10.8 kg; also 10, 7, 4.3, 4 kg).",
+  "how_to_simulate": [
+   "Model each patient (subject_model)",
+   "Stoop: knees ~10 deg, trunk inclination ~52 deg at max force; squat: knees ~45 deg, trunk ~39 deg (medians in data)",
+   "Hand load: crate (10.8 kg typical) held in both hands in front just after lift-off; lateral lift: same crate in one hand beside the feet",
+   "Output: segment compression at the VBR level; compare the squat/stoop ratio and lateral/front ratio",
+   "A whole-spine MSK model outputs total segment compression at the implant level, not the implant share; compare trends/relative changes unless the model includes the VBR and posterior fixator"
+  ],
+  "subject_model": {
+   "WP1": {
+    "sex": "M",
+    "age": 62,
+    "height_cm": 168,
+    "weight_kg": 66,
+    "bmi": 23,
+    "fractured_vertebra": "L1",
+    "implant_level": "L1 VBR",
+    "fixation": "internal fixator T12-L2",
+    "implantation": "09/2006"
+   },
+   "WP2": {
+    "sex": "M",
+    "age": 71,
+    "height_cm": 169,
+    "weight_kg": 74,
+    "bmi": 26,
+    "fractured_vertebra": "L1",
+    "implant_level": "L1 VBR",
+    "fixation": "internal fixator T12-L2",
+    "implantation": "11/2006"
+   },
+   "WP4": {
+    "sex": "M",
+    "age": 63,
+    "height_cm": 170,
+    "weight_kg": 60,
+    "bmi": 21,
+    "fractured_vertebra": "L1",
+    "implant_level": "L1 VBR",
+    "fixation": "internal fixator T11-L3",
+    "implantation": "01/2008"
+   },
+   "WP5": {
+    "sex": "M",
+    "age": 66,
+    "height_cm": 180,
+    "weight_kg": 63,
+    "bmi": 19,
+    "fractured_vertebra": "L3",
+    "implant_level": "L3 VBR",
+    "fixation": "internal fixator L2-L4",
+    "implantation": "07/2008"
+   },
+   "implant_note": "VBR replaces parts of the fractured vertebral body and the adjacent discs; posterior internal fixator remains in situ",
+   "source": "Dreischarf 2016a Table 1",
+   "disc_area_mm2": null
+  },
+  "notes": "Load measured on a telemeterised vertebral body replacement (modified Synex, 6 load components, accuracy ~2% force / 5% moment of 3000 N / 20 Nm calibration range) that shares the load with the posterior internal fixator, residual vertebral bone and bone graft; the VBR force is NOT the total spinal load. Maximal forces occurred shortly after crate lift-off, not at maximal inclination."
+ },
+ "data": [
+  {
+   "x": "squat vs stoop, average difference in resultant force",
+   "load": "crate",
+   "mean": 4,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 4,
+   "unit_note": "% (squat higher)"
+  },
+  {
+   "x": "frontal vs lateral one-hand lifting, average difference (lateral lower)",
+   "load": "same crate",
+   "mean": 14,
+   "sd": null,
+   "min": -1,
+   "max": 25,
+   "median": null,
+   "n": 4,
+   "note": "range printed as '−1 to 25%' (minus sign visible on the rendered page p.4, lost in the text layer); 'in only one session ... differences of 1%'; 8 of 9 sessions higher in front"
+  }
+ ],
+ "extraction": {
+  "from": "Dreischarf 2016a abstract and Results 3.1-3.2 text (Figs 2-3 per-patient bars not digitised)",
+  "method": "text",
+  "uncertainty": "text values",
+  "checked": true,
+  "check_notes": "Re-read Results; all values match. 'average of alpha_max = 63 deg' printed as average (stored as mean). | verified 2026-11-12 independent check: OK (abstract and Results 3.1-3.2: all 16 rows match) | 2026-12-05 audit: verified against new_downloads/V03_Dreischarf2016_lifting.pdf (Table 1, Results 3.1-3.2 pp.893-894); all 16 values match; corrected the note of the frontal-vs-lateral row: the printed range is '−1 to 25%' (rendered page, imp_dreischarf2016a_range.png), the sign is not lost in the paper (value -1 unchanged) | 2026-12-05 final check: split from msk_implant_loads.dreischarf2016a.stoop_squat_lateral_lifting (unit \"N / % / deg\": four quantities); this part: _pct_difference."
+ },
+ "pass_rule": {
+  "template": false,
+  "rule": "relative change: model sign correct and |model - measured| <= half the inter-patient range (or 25 percentage points where no range is given)"
+ },
+ "combine_group": "msk_implant_loads__vbr_force_pct_difference__l1_l3__lifting_technique__crate",
+ "tags": [
+  "in vivo",
+  "implant",
+  "VBR",
+  "absolute and relative",
+  "lifting"
+ ],
+ "shared_sample_with": [
+  "msk_implant_loads.dreischarf2015.flexion_force_increase_standing_vs_sitting",
+  "msk_implant_loads.dreischarf2015.standing_flexion_resultant_force",
+  "msk_implant_loads.rohlmann2008.lying_positions",
+  "msk_implant_loads.rohlmann2008.sitting_activities",
+  "msk_implant_loads.rohlmann2008.standing_walking_activities",
+  "msk_implant_loads.rohlmann2011.sitting_relative_force",
+  "msk_implant_loads.rohlmann2013.longterm_standing_walking",
+  "msk_implant_loads.rohlmann2014a_highloads.supine_rest_loads",
+  "msk_implant_loads.rohlmann2014a_highloads.top10_anterior_shear",
+  "msk_implant_loads.rohlmann2014a_highloads.top10_lateral_shear",
+  "msk_implant_loads.rohlmann2014a_highloads.top10_posterior_shear",
+  "msk_implant_loads.rohlmann2014a_highloads.top10_resultant_bending_moment",
+  "msk_implant_loads.rohlmann2014a_highloads.top10_resultant_force",
+  "msk_implant_loads.rohlmann2014a_highloads.top10_torsional_moment",
+  "msk_implant_loads.rohlmann2014b.carrying_force_increase",
+  "msk_implant_loads.rohlmann2014c_physio.all_fours_exercises",
+  "msk_implant_loads.rohlmann2014c_physio.all_fours_rest_force",
+  "msk_implant_loads.rohlmann2014c_physio.lateral_position_leg_abduction",
+  "msk_implant_loads.rohlmann2014c_physio.prone_exercises",
+  "msk_implant_loads.rohlmann2014c_physio.supine_exercises"
+ ]
+}

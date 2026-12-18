@@ -35,7 +35,7 @@
    "Report rotation at +/-7.5 Nm in each direction (and NZ at 0 Nm)"
   ],
   "subject_model": null,
-  "notes": "Values digitised from Figs 3-5 (mean bars with SD error bars, n=6/7). Per-specimen values and hysteresis curves are in S1 and S5-S7 Datasets (not in download folder). Wilke 2017 is not itself listed in Wilke 2025 Table 3, but Liebsch 2022 (listed) re-evaluated 47 FSUs from donors 1-25 tested at 7.5 Nm at 5 Nm - probably these specimens."
+  "notes": "Values digitised from Figs 3-5 (mean bars with SD error bars, n=6/7). Per-specimen values and hysteresis curves are in S1 and S5-S7 Datasets (not in download folder). Wilke 2017 is not itself listed in Wilke 2025 Table 3, but Liebsch 2022 Spine J (listed) re-evaluated at 5 Nm the 47 FSUs of donors 1-25 that were tested at 7.5 Nm in this study (stated in Liebsch 2022 p 1915, ref [17] = Wilke 2017), i.e. 47 of these 68 FSUs."
  },
  "data": [
   {
@@ -102,9 +102,9 @@
  "extraction": {
   "from": "Figs 3 (FE), 4 (LB), 5 (AR)",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.05 deg means, +/-0.1 deg SD (automated pixel detection at 200 dpi, 51 px/deg; bar borders and error-bar caps)",
+  "uncertainty": "+/-0.03 deg means, +/-0.05 deg SD (pixel analysis of embedded 1752 px raster, 76.5 px/deg)",
   "checked": true,
-  "check_notes": "Text values reproduced: T1-T2 flexion 7.1 (7.10), extension 6.7 (6.69), T7-T8 FE 2.8 (2.78/2.82), T2-T3 flexion SD 49 % (2.0/4.09), T1-T2 LB 5.9 (5.87/5.92), T7-T8 LB 3.7 (3.74/3.69), T1-T2 AR 6.2 (6.23/6.18), T6-T7 AR 5.9 (5.87/5.96), T11-T12 AR 3.3 (3.32); NZ ranges per plane match text (FE 0.6-2.1, LB 0.7-2.0, AR 0.4-1.2). | 2026-11-13 audit vs owner targets (SpineWeek fe.json thor.*.wilke2017, computed from the S1 Dataset xlsx; xlsx not on disk): all 44 values (11 levels x F, E, LBR, ARR) agree with this test within 0.03 deg (mean) and 0.025 deg (SD) once two convention differences are applied: (1) owner SD = population SD (ddof=0); x sqrt(n/(n-1)) gives the sample SD plotted in Figs 3-5 (text check: T2-T3 flexion SD 49% = 2.0/4.09); (2) owner \"ARR\" (S1 ROM+ column) = AR_left here = Fig 5 positive panel titled \"Axial Rotation Left\" (owner LBR = LB_right = Fig 4 positive panel \"Lateral Bending Right\"). Values here kept (they match the published figures)."
+  "check_notes": "Text values reproduced: T1-T2 flexion 7.1 (7.10), extension 6.7 (6.69), T7-T8 FE 2.8 (2.78/2.82), T2-T3 flexion SD 49 % (2.0/4.09), T1-T2 LB 5.9 (5.87/5.92), T7-T8 LB 3.7 (3.74/3.69), T1-T2 AR 6.2 (6.23/6.18), T6-T7 AR 5.9 (5.87/5.96), T11-T12 AR 3.3 (3.32); NZ ranges per plane match text (FE 0.6-2.1, LB 0.7-2.0, AR 0.4-1.2). | 2026-11-13 audit vs owner targets (SpineWeek fe.json thor.*.wilke2017, computed from the S1 Dataset xlsx; xlsx not on disk): all 44 values (11 levels x F, E, LBR, ARR) agree with this test within 0.03 deg (mean) and 0.025 deg (SD) once two convention differences are applied: (1) owner SD = population SD (ddof=0); x sqrt(n/(n-1)) gives the sample SD plotted in Figs 3-5 (text check: T2-T3 flexion SD 49% = 2.0/4.09); (2) owner \"ARR\" (S1 ROM+ column) = AR_left here = Fig 5 positive panel titled \"Axial Rotation Left\" (owner LBR = LB_right = Fig 4 positive panel \"Lateral Bending Right\"). Values here kept (they match the published figures). | 2026-12-05 audit: all 6 means and SDs re-digitised from the embedded Fig 3-5 rasters (76.5 px/deg); all within 0.04 deg of stored values (confirmed). Source fields (n, per-FSU age/sex) checked vs Table 1. Specimen overlap now stated: Liebsch 2022 Spine J re-evaluated at 5 Nm the 47 FSUs of donors 1-25 tested at 7.5 Nm in this study (ref [17]); those data are pooled in Wilke 2025 Table 3. Overlays: R3_audit/A4_thoracic_rom/overlays/wilke2017_fig3-5_overlay.png. | 2026-12-05 full check (H3): all 6 means and 6 SDs re-digitised independently from the embedded Fig 3-5 rasters (calibrated on the 2-deg grid ticks, 76.5 px/deg; Fig 3 left panel = extension, right = flexion; Fig 4 left = LB left, right = LB right; Fig 5 left = AR RIGHT, right = AR LEFT) and overlaid: all within 0.03 deg (SD from symmetric error-bar caps). n, per-FSU age/sex, mean age and sex counts match Table 1; ribs shortened to ~1.5 cm, costovertebral joints kept (Methods p 3); no preload; unit deg. Direction labels: the paper plots ROM per single direction (positive and negative half-panels), so per-direction x labels are correct. protocol.notes: specimen overlap with Liebsch 2022 changed from 'probably' to stated (Liebsch 2022 p 1915, ref [17])."
  },
  "pass_rule": {
   "template": true,
@@ -131,7 +131,8 @@
   "device": "Ulm spine tester (gantry, balancing weights), 6-DOF load cell"
  },
  "shared_sample_with": [
-  "fe_rom_thoracic.liebsch2022spinej (probable: Liebsch 2022 re-evaluated at 5 Nm 47 FSUs of donors 1-25 originally tested at 7.5 Nm, likely the Wilke 2017 series)",
-  "fe_rom_thoracic.wilke2025.*_fsu_costovertebral_* (probable, via Liebsch 2022)"
+  "fe_rom_thoracic.liebsch2022spinej.* (stated in Liebsch 2022: 47 FSUs of donors 1-25 from this study [ref 17], re-evaluated at 5 Nm)",
+  "fe_rom_thoracic.wilke2025.*_fsu_costovertebral_* (via Liebsch 2022, listed in Wilke 2025 Table 3)",
+  "fe_idp_invitro.wilke2020b.* (probable, not stated: Wilke 2020 IDP 30 FSUs/19 donors at 7.5 Nm; donor age ranges and levels compatible with Table 1)"
  ]
 }

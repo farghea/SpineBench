@@ -11,7 +11,7 @@
  "condition": "cadaveric (elderly donors)",
  "quantity": {
   "name": "stress-strain curve",
-  "definition": "authors' averaged curve (magenta, Fig 6): first Piola-Kirchhoff stress P11 = F/A0 (nominal stress) vs stretch lambda1 = (L0+u)/L0; x_value given as nominal strain = (lambda1 - 1) x 100 %; stretch kept in x_stretch",
+  "definition": "authors' averaged curve (magenta, Fig 6): first Piola-Kirchhoff stress P11 = F/A0 (nominal stress) vs stretch ratio lambda1 = L/L0 = (L0+u)/L0; x_value given as engineering strain (fraction, dl/L0 = lambda1 - 1); stretch ratio kept in x_stretch",
   "unit": "MPa"
  },
  "source": {
@@ -20,15 +20,15 @@
   "year": 2025,
   "journal": "Sci Rep 15:39483",
   "doi": "10.1038/s41598-025-23016-9",
-  "n": 100,
+  "n": 4,
   "sample": "same 4 thoracic spines as Wolny 2024 (body donors); 17 ALL, 19 PLL, 31 CL, 17 LF, 16 ISL+SSL BLB samples; human thoracic ligaments Th1-Th12, BLB samples (same experimental series as Wolny 2024)",
   "age": "72-90 y (77.8+-8.3)",
-  "sex": "not reported in extracted text",
+  "sex": "not reported (neither in Wiczenbach 2025 nor in Wolny 2024, which only says gender was recorded)",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Bone-ligament-bone samples (frozen -20 C, thawed in saline), bones reinforced and potted in PMMA cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to rupture; environmental chamber 36.6 C, >=95% humidity. Failure = point where further elongation gives no force increase. Transition points I/II = start/end of linear region (<1% deviation between polynomial fit and linear approximation).",
+  "summary": "Bone-ligament-bone samples (wrapped in saline-moistened gauze, stored at -20 C; thawed in saline per Wolny 2024), bones reinforced and potted in PMMA cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to failure; environmental chamber 36.6 C, >=95% humidity. Stress P11 = F/A0 (A0 from length-to-area ratio, Table 1), stretch lambda1 = (L0+u)/L0. Failure point = maximum stress. Transition points I/II = bounds of the longest linear region around the curve's inflection point within which the absolute error between data and linear fit stays below 1%; points averaged per ligament type (Wiczenbach 2025 pp.3-4). Averaged curve: polynomial/exponential through (0,0), I and II, then quadratic from II to failure with C1 continuity.",
   "how_to_simulate": [
    "Model the thoracic ligament (bone-ligament-bone) with the Table 1 L0 and A0",
    "Apply a 5 N preload (defines L0), then quasi-static tension along the fibres to failure",
@@ -53,7 +53,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 5.0,
+   "x_value": 0.05,
    "x_stretch": 1.05,
    "load": "",
    "mean": 0.4,
@@ -65,7 +65,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 10.0,
+   "x_value": 0.1,
    "x_stretch": 1.1,
    "load": "",
    "mean": 1.55,
@@ -77,7 +77,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 15.0,
+   "x_value": 0.15,
    "x_stretch": 1.15,
    "load": "",
    "mean": 3.2,
@@ -89,7 +89,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 20.0,
+   "x_value": 0.2,
    "x_stretch": 1.2,
    "load": "",
    "mean": 5.19,
@@ -101,7 +101,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 25.0,
+   "x_value": 0.25,
    "x_stretch": 1.25,
    "load": "",
    "mean": 7.33,
@@ -113,7 +113,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 30.0,
+   "x_value": 0.3,
    "x_stretch": 1.3,
    "load": "",
    "mean": 9.45,
@@ -125,7 +125,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 35.0,
+   "x_value": 0.35,
    "x_stretch": 1.35,
    "load": "",
    "mean": 11.34,
@@ -137,7 +137,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 40.0,
+   "x_value": 0.4,
    "x_stretch": 1.4,
    "load": "",
    "mean": 12.88,
@@ -149,7 +149,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 45.0,
+   "x_value": 0.45,
    "x_stretch": 1.45,
    "load": "",
    "mean": 13.84,
@@ -161,7 +161,7 @@
   },
   {
    "x": "averaged curve",
-   "x_value": 49.2,
+   "x_value": 0.492,
    "x_stretch": 1.492,
    "load": "",
    "mean": 14.05,
@@ -178,7 +178,7 @@
   "method": "digitised_figure",
   "uncertainty": "x +/-0.004, y +/-0.15 MPa (line half-width at 300 dpi)",
   "checked": true,
-  "check_notes": "Embedded 300-ppi raster; axes calibrated on tick marks and grid lines; magenta averaged line isolated by colour (RGB ~245,5,245); y = median of line pixels in +/-1.5 px column window. Re-read 2 points per panel by overlaying markers on the figure - on the line. Curve end matches Table 2 failure stretch (ALL 1.62, PLL 1.34, LF 1.30, CL 1.29, ISL+SSL 1.49)."
+  "check_notes": "Embedded 300-ppi raster; axes calibrated on tick marks and grid lines; magenta averaged line isolated by colour (RGB ~245,5,245); y = median of line pixels in +/-1.5 px column window. Re-read 2 points per panel by overlaying markers on the figure - on the line. Curve end matches Table 2 failure stretch (ALL 1.62, PLL 1.34, LF 1.30, CL 1.29, ISL+SSL 1.49).\n2026-12-05 audit: shared_sample_with now points to the same-ligament Wolny 2024 tests (was the ALL tests). Fig 6 magenta averaged curve re-measured from the embedded image (overlays/wiczenbach2025_fig6_overlay.png): every point within 0.2 MPa; curve end matches Table 2 failure stretch/stress.\n2026-12-05 verify: source.n 100 -> 4 (donors): same four donors as Wolny 2024 (\"four body donors\", Experimental study); 100 was the sum of samples over all five ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: protocol.summary failure and transition-point definitions were those of Wolny 2024 (no further force increase; polynomial-vs-linear <1%) -> replaced by this paper's definitions (failure = maximum stress; I/II = bounds of the longest linear region around the inflection point, |data - linear fit| < 1%; Data post-processing, pp.3-4) and the averaged-curve construction; storage text corrected (-20 C in saline gauze, thawing is from Wolny 2024); source.sex 'not reported in extracted text' -> 'not reported' (full text of this paper and of Wolny 2024 searched); unit % -> fraction: curve x_value /100 (now engineering strain lambda1 - 1, fraction), curve.x_unit '%' -> '-', x_name/definition updated; x_stretch unchanged; all 11 points re-digitised from the embedded Fig 6 raster (p.8; axes calibrated on frame + grid lines, magenta line isolated by colour, overlay render/wiczenbach2025/overlay_ISL_SSL.png in R3_audit/FULL_F8): every stored point within 0.3% of the y-axis range; x is stretch lambda1 (not strain). Paper-internal: the averaged curve ends at 14.05 MPa while Table 2 failure stress is 13.35 MPa (stretch 1.49 matches); stored points follow the figure."
  },
  "pass_rule": {
   "template": true,
@@ -196,17 +196,18 @@
   "quasi-static"
  ],
  "shared_sample_with": [
-  "passive_tissue.wolny2024.ALL_failure_force",
-  "passive_tissue.wolny2024.ALL_failure_elongation",
-  "passive_tissue.wolny2024.ALL_initial_length",
-  "passive_tissue.wolny2024.ALL_initial_width",
-  "passive_tissue.wolny2024.ALL_transition_force",
-  "passive_tissue.wolny2024.ALL_transition_elongation",
-  "passive_tissue.wolny2024.ALL_linear_stiffness_derived"
+  "passive_tissue.wolny2024.ISL_SSL_failure_elongation",
+  "passive_tissue.wolny2024.ISL_SSL_failure_force",
+  "passive_tissue.wolny2024.ISL_SSL_force_elongation_mean_curve",
+  "passive_tissue.wolny2024.ISL_SSL_initial_length",
+  "passive_tissue.wolny2024.ISL_SSL_initial_width",
+  "passive_tissue.wolny2024.ISL_SSL_linear_stiffness_derived",
+  "passive_tissue.wolny2024.ISL_SSL_transition_elongation",
+  "passive_tissue.wolny2024.ISL_SSL_transition_force"
  ],
  "curve": {
-  "x_name": "nominal strain",
-  "x_unit": "%",
+  "x_name": "engineering strain (fraction, lambda1 - 1)",
+  "x_unit": "-",
   "y_name": "nominal stress (P11)",
   "y_unit": "MPa"
  }

@@ -1,0 +1,199 @@
+{
+ "id": "trunk_passive_invivo.gardnermorsestokes2001.trunk_driving_point_stiffness_steady_effort_effective_mass",
+ "title": "In vivo trunk driving-point stiffness at T12 vs steady-state effort (20/40% max) and horizontal loading direction, standing, pelvis fixed (ACTIVE muscle) - effective mass",
+ "layer": "property",
+ "category": "trunk_passive_invivo",
+ "subcategory": "active_trunk_stiffness",
+ "region": "lumbar",
+ "levels": [
+  "trunk at ~T12 (translational driving point)"
+ ],
+ "condition": "standing, pelvis immobilised, steady-state horizontal effort 20 or 40% of max extension (ACTIVE muscle)",
+ "quantity": {
+  "name": "trunk effective mass",
+  "definition": "effective trunk mass from the same driving-point identification",
+  "unit": "kg"
+ },
+ "source": {
+  "short": "Gardner-Morse & Stokes 2001",
+  "authors": "Gardner-Morse MG, Stokes IAF",
+  "year": 2001,
+  "journal": "J Biomech 34:457-463",
+  "doi": "10.1016/s0021-9290(00)00226-8",
+  "n": 14,
+  "sample": "14 young healthy subjects (8 M, 6 F), 8 with complete data; 726 of 840 trials valid; age 25.7 (3.9) y (20.7-33.2), height 1.76 (0.10) m, mass 73.8 (12.5) kg",
+  "age": "25.7 (3.9) y",
+  "sex": "8 M, 6 F",
+  "height_cm": 176,
+  "weight_kg": 73.8
+ },
+ "protocol": {
+  "summary": "Standing in a braced frame with pads on both ASIS and the sacrum; thoracic harness with cable at ~T12 to a pulley at 0, 45, 90, 135 or 180 deg from anterior (around the right side); subject held a steady horizontal effort (20 or 40% of max extension effort, visual feedback), then a single sine-wave force perturbation of 7.5 or 15% max (28 or 62 N) was superimposed at a random time; displacement by spring-loaded transducer. 3 trials per condition.",
+  "how_to_simulate": [
+   "Standing model with pelvis fixed; apply a horizontal force at T12 in the given direction (0 = pulling anteriorly, i.e. extension effort) of 122 N (20%) or 234 N (40%)",
+   "Solve muscle activations to resist the force (include muscle short-range stiffness; reflexes negligible within ~126 ms)",
+   "Compute the translational stiffness of the T12 point in the load direction (force increment / displacement increment, or linearised stiffness matrix of the activated system) and compare per direction and effort"
+  ],
+  "subject_model": {
+   "sex": "8 M / 6 F",
+   "age": 25.7,
+   "height_cm": 176,
+   "weight_kg": 73.8,
+   "disc_area_mm2": null,
+   "source": "Methods means"
+  },
+  "notes": "ACTIVE: stiffness from muscle activation at steady effort; never pool with passive tests. Peak trunk displacements 3.8/8.1 mm (20% effort, low/high amplitude) and 2.4/5.7 mm (40%)."
+ },
+ "data": [
+  {
+   "x": 0,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 20% max extension effort (122 (44) N)",
+   "mean": 11.6,
+   "sd": 3.2,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 45,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 20% max extension effort (122 (44) N)",
+   "mean": 13.2,
+   "sd": 2.9,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 90,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 20% max extension effort (122 (44) N)",
+   "mean": 14.8,
+   "sd": 4.9,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 135,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 20% max extension effort (122 (44) N)",
+   "mean": 11.9,
+   "sd": 3.4,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 180,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 20% max extension effort (122 (44) N)",
+   "mean": 10.4,
+   "sd": 3.4,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 0,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 40% max extension effort (234 (83) N)",
+   "mean": 14.5,
+   "sd": 4.1,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 45,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 40% max extension effort (234 (83) N)",
+   "mean": 16.9,
+   "sd": 4.6,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 90,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 40% max extension effort (234 (83) N)",
+   "mean": 17.2,
+   "sd": 3.9,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 135,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 40% max extension effort (234 (83) N)",
+   "mean": 15.8,
+   "sd": 5.1,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": 180,
+   "x_unit": "loading direction (deg from anterior, around right side)",
+   "series": "effective trunk mass, 40% max extension effort (234 (83) N)",
+   "mean": 13.9,
+   "sd": 5.2,
+   "n": 14,
+   "source_detail": "Table 1",
+   "min": null,
+   "max": null,
+   "median": null
+  },
+  {
+   "x": "effective trunk mass",
+   "series": "all conditions",
+   "mean": 14.1,
+   "sd": 4.7,
+   "n": 14,
+   "source_detail": "text",
+   "min": null,
+   "max": null,
+   "median": null
+  }
+ ],
+ "extraction": {
+  "from": "Fig 4 (p.460; mean and one-sided s.d. bars), Table 1 (p.461), Results text",
+  "method": "digitised_figure",
+  "uncertainty": "stiffness +-0.3 N/mm (1 px = 0.06 N/mm at 300 dpi; line thickness ~0.3), s.d. +-0.4 N/mm; table/text exact",
+  "checked": true,
+  "check_notes": "Line levels read from columns +-10 px beside each error bar, caps from the error-bar column runs (text labels '40% Effort'/'20% Effort' excluded at 90 deg). Check: mean over directions 19.9 (40%) and 14.6 (20%) vs text 19.8 and 14.5 N/mm. Table 1 masses from pdftotext. | 2026-12-05 audit: confirmed against PDF: Table 1 masses (p.461), text 14.5/19.8, 18.0 (5.9)/16.2 (4.9) N/mm, 14.1 (4.7) kg, 122/234 N efforts, 28/62 N perturbations (p.459-460); Fig 4 lines and one-sided SD caps overlaid on a 300-dpi render (pixel-calibrated axes) - all within +-0.3 N/mm. Unit N/mm (translational at ~T12) is not convertible to Nm/deg without a lever arm. No change. | 2026-12-05 full check: Fig 4 (p.460) re-digitised at 500 dpi (ticks 0-30 calibrated, overlay FULL_F2/D/overlay_gardnermorse_fig4.png): all 10 means and one-sided SDs within +-0.2 N/mm of stored; Table 1 (10 masses + SDs), text 14.5/19.8, 18.0(5.9)/16.2(4.9), 14.1(4.7) and subjects correct. quantity.unit 'N/mm (mass kg)' -> 'N/mm'. Flag: mixed quantities (effective mass rows in kg), consider split. | 2026-12-05 final check: split from trunk_passive_invivo.gardnermorsestokes2001.trunk_driving_point_stiffness_steady_effort (N/mm and kg rows); this part: _effective_mass."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model-mean| <= 1 SD; increase from 20% to 40% effort"
+ },
+ "combine_group": "trunk_passive_invivo__active_trunk_driving_point_stiffness_t12__trunk__standing_pelvis_fixed_steady_effort_20_40pct__sine_perturbation__effective_mass",
+ "tags": [
+  "trunk",
+  "in vivo",
+  "human",
+  "active muscle",
+  "stiffness"
+ ]
+}

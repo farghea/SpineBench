@@ -1,6 +1,6 @@
 {
  "id": "msk_idp_lumbar.sato1999.L4L5_flexed_standing",
- "title": "Sato 1999: L4-L5 IDP standing flexed forward (L4/L5 flexed 5 deg), 8 healthy subjects",
+ "title": "Sato 1999: L4-L5 IDP standing flexed forward (L4-L5 angle 10 deg vs 15 deg upright), 8 healthy subjects",
  "layer": "outcome",
  "category": "msk_idp_lumbar",
  "subcategory": "L4-L5 in vivo, cohort",
@@ -8,7 +8,7 @@
  "levels": [
   "L4-L5"
  ],
- "condition": "standing, flexed forward until L4/L5 is flexed 5 deg, no hand load",
+ "condition": "standing, flexed forward (L4-L5 angle 10 +/- 3 deg vs 15 +/- 3 deg in upright standing, Table 2), no hand load",
  "quantity": {
   "name": "IDP",
   "definition": "absolute in vivo intradiscal pressure in the nucleus (MPa), peak/plateau value for the posture",
@@ -21,11 +21,11 @@
   "journal": "Spine 24:2468-2474",
   "doi": "10.1097/00007632-199912010-00008",
   "n": 8,
-  "sample": "8 healthy subjects (men); 8 healthy volunteers without back problems (plus 28 patients not used here), L4-L5",
+  "sample": "8 healthy volunteers without back problems (plus 28 patients not used here), L4-L5",
   "age": "24.5 (22-29)",
-  "sex": "M",
+  "sex": "not reported",
   "height_cm": 173.4,
-  "weight_kg": 72.6
+  "weight_kg": 72.8
  },
  "protocol": {
   "summary": "As sato1999.L4L5_standing; forward flexion defined by 5 deg local L4/L5 flexion.",
@@ -37,14 +37,14 @@
    "Convert with Ghezelbash 2016 Eq. 6: P = F / A, A = 1585 mm2 (V05 mean); compare with data[0].mean"
   ],
   "subject_model": {
-   "sex": "male (Bruno 2015 J Biomech Eng Table 3: '8M'; Ghezelbash lab validation targets: male); V05 Table 2 prints '-' (sex not given)",
+   "sex": "not reported by Sato 1999 (modelled as male; Bruno 2015 Table 3 lists the cohort as 8M, a secondary statement)",
    "age": 24.5,
    "age_range": [
     22,
     29
    ],
    "height_cm": 173.4,
-   "weight_kg": 72.6,
+   "weight_kg": 72.8,
    "weight_range_kg": [
     60,
     94
@@ -54,7 +54,7 @@
     1340,
     1890
    ],
-   "source": "Means computed here from the 8 per-subject rows of Dreischarf 2016 (V05) Table 2 (age, body weight, height, disc area; BMI column re-computed and matches). The Ghezelbash lab validation targets (subjects.sato) uses 25 y, 174 cm, 73 kg, 1590 (1340-1890) mm2 (Fasser 2021 Suppl. Table S1, Bruno 2015 Table 3: BM 73 kg, HT 174 cm, ages 22-29) - consistent except the weight range (targets 60-96 kg; V05 max 94 kg).",
+   "source": "Means computed from the 8 rows of Sato 1999 Table 2 (age 24.5 y, 173.4 cm, 72.8 kg, area 1585 mm2; Sato reports 25 y, 174 cm, 73 kg, 15.9 cm2). Methods: age 22-29 y, weight 60-96 kg, height 166-181 cm (Table 2 rows give 60-94 kg).",
    "per_subject": [
     {
      "no": 1,
@@ -63,7 +63,7 @@
      "height_cm": 168,
      "bmi": 25.5,
      "disc_area_mm2": 1690,
-     "idp_standing_mpa": 0.44,
+     "idp_standing_mpa": 0.442,
      "v05_compression_N": 487
     },
     {
@@ -73,7 +73,7 @@
      "height_cm": 168,
      "bmi": 26.2,
      "disc_area_mm2": 1420,
-     "idp_standing_mpa": 0.75,
+     "idp_standing_mpa": 0.747,
      "v05_compression_N": 703
     },
     {
@@ -83,7 +83,7 @@
      "height_cm": 181,
      "bmi": 19.8,
      "disc_area_mm2": 1460,
-     "idp_standing_mpa": 0.46,
+     "idp_standing_mpa": 0.462,
      "v05_compression_N": 442
     },
     {
@@ -93,7 +93,7 @@
      "height_cm": 181,
      "bmi": 28.7,
      "disc_area_mm2": 1340,
-     "idp_standing_mpa": 0.71,
+     "idp_standing_mpa": 0.709,
      "v05_compression_N": 624
     },
     {
@@ -103,7 +103,7 @@
      "height_cm": 177,
      "bmi": 21.1,
      "disc_area_mm2": 1540,
-     "idp_standing_mpa": 0.56,
+     "idp_standing_mpa": 0.563,
      "v05_compression_N": 572
     },
     {
@@ -113,7 +113,7 @@
      "height_cm": 166,
      "bmi": 21.8,
      "disc_area_mm2": 1600,
-     "idp_standing_mpa": 0.68,
+     "idp_standing_mpa": 0.702,
      "v05_compression_N": 721
     },
     {
@@ -123,21 +123,21 @@
      "height_cm": 172,
      "bmi": 22.3,
      "disc_area_mm2": 1740,
-     "idp_standing_mpa": 0.47,
+     "idp_standing_mpa": 0.473,
      "v05_compression_N": 545
     },
     {
      "no": 8,
      "age": 29,
-     "weight_kg": 84,
+     "weight_kg": 85,
      "height_cm": 174,
-     "bmi": 27.7,
+     "bmi": 28.1,
      "disc_area_mm2": 1890,
-     "idp_standing_mpa": 0.22,
+     "idp_standing_mpa": 0.215,
      "v05_compression_N": 268
     }
    ],
-   "per_subject_source": "V05 Table 2 p.836 (page image; the published table is typeset with cells split across lines - re-assembled here and checked: BMI = weight/height^2 and the V05 compression = 0.66 x IDP x area reproduce every row within rounding)."
+   "per_subject_source": "Sato 1999 Table 2 (p.2470): age, weight, height and L4-L5 area per subject; idp_standing_mpa = vertical pressure in upright standing (kPa/1000). v05_compression_N is the Dreischarf 2016 estimate (0.66 x IDP x area), kept for reference only."
   },
   "idp_conversion": "IDP = -1.556e-2 + 1.255 P + 1.243e-2 th + 3.988e-2 P^2 - 1.212e-2 P th + 1.669e-3 th^2 (MPa), P = F_compression / A_disc (MPa = N/mm2), th = L4-L5 intersegmental flexion from upright standing (deg, + flexion). Source: Ghezelbash et al. 2016 Biomech Model Mechanobiol 15:1699, Eq. 6 (U01 p.10; quadratic fit to the Shirazi-Adl 2006 L4-L5 FE model, R2 0.999, RMSE 0.025 MPa; derived with that model's disc area 1455 mm2, applied with the subject's own area); used again as Eq. 1-2 in Ghezelbash et al. 2020 J Biomech 102:109550 and in the Ghezelbash lab MSK validation. Sensitivity alternative: classical Nachemson factor IDP = F / (0.66 A) (Bruno et al. 2015 J Biomech Eng Eq. 2; Dreischarf 2016 V05 uses F = 0.66 IDP A).",
   "notes": "L4-L5 flexed 5 deg = upright 15 deg - flexed 10 deg (Sato Table 2 radiographic segment angles). Trunk flexion 50.8 deg: estimated from the X-ray.",
@@ -149,7 +149,7 @@
  },
  "data": [
   {
-   "x": "flexed forward (L4/L5 5 deg), cohort mean (n=8)",
+   "x": "standing, flexed forward (L4-L5 angle 10 deg vs 15 deg upright), cohort mean (n=8)",
    "load": "none",
    "mean": 1.324,
    "sd": 0.222,
@@ -249,11 +249,11 @@
   }
  ],
  "extraction": {
-  "from": "Ghezelbash lab validation targets (Ghezelbash lab validation targets) (sato_flexed), original Sato et al. 1999 Spine 24:2468 Table 2; per-subject rows digitised from Ghezelbash 2020 J Biomech accepted manuscript Fig S2-3a (file 'Mitutoyo Digital Caliper ... DDE14R52L.PDF', p.40)",
-  "method": "digitised_figure",
-  "uncertainty": "cohort mean secondary; per-subject +/-0.01 MPa (pixel measurement, 300 dpi; bar outline mid-line)",
-  "checked": "primary (Sato 1999 Table 2)",
-  "check_notes": "Mean of my 8 digitised values 1.323 MPa, SD 0.222 - matches targets 1.333 +/- 0.223 and the primary 1.32. Digitisation accuracy checked on the upright bars of the same figure against V05's printed values (<=0.02 MPa). | Checked against the primary paper (Sato 1999 Spine 24:2468, Table 2) on 2026-11-12: cohort mean/SD and all 8 per-subject values, ages, weights, heights and disc areas match; values now taken from the primary."
+  "from": "Sato K, Kikuchi S, Yonezawa T. Spine 1999;24:2468-2474, Table 2 (p.2470), vertical pressure V (kPa converted to MPa); per-subject rows from the same table",
+  "method": "table",
+  "uncertainty": "none (printed table, kPa)",
+  "checked": true,
+  "check_notes": "Mean of my 8 digitised values 1.323 MPa, SD 0.222 - matches targets 1.333 +/- 0.223 and the primary 1.32. Digitisation accuracy checked on the upright bars of the same figure against V05's printed values (<=0.02 MPa). | Checked against the primary paper (Sato 1999 Spine 24:2468, Table 2) on 2026-11-12: cohort mean/SD and all 8 per-subject values, ages, weights, heights and disc areas match; values now taken from the primary. | 2026-12-05 audit: source.sex M -> not reported (Sato Methods give no sex for the 8 volunteers); title/condition give the measured L4-L5 angle 10 +/- 3 deg (Table 2); extraction.from now cites the primary table (values were already the primary values); all 9 values (cohort mean, SD, 8 subjects) re-checked against Sato 1999 Table 2 vertical pressure, kPa/1000; SD is the printed SD; angles from the Table 2 angle row | 2026-12-05 verify: data[0].x said \"L4/L5 5 deg\" (derived difference); now states the measured L4-L5 angle 10 deg vs 15 deg upright as in Sato 1999 Table 2 angle row and the audited title. Value 1.324 MPa unchanged (Table 2 standing flexion V mean)."
  },
  "combine_group": "msk_idp_lumbar__idp_abs__l4_l5__flexed_l4l5_5deg__none",
  "shared_sample_with": [

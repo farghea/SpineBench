@@ -16,14 +16,14 @@
  },
  "source": {
   "short": "Wilke 2025",
-  "authors": "Wilke HJ, et al. (Ulm in vitro database)",
+  "authors": "Wilke HJ, Kienle A, Werner K, Liebsch C",
   "year": 2025,
   "journal": "JOR Spine 8(1):e70052",
   "doi": "10.1002/jsp2.70052",
   "n": 26,
   "sample": "pooled Ulm database: T2-T3 segments inside C7-L1 specimens with entire rib cage (FE/LB n=23, AR n=26 per level)",
   "age": "55 (26-99) y median (range), rib cage pool",
-  "sex": "176 F / 110 M (as printed for rib cage pool, Table 1)",
+  "sex": "176 F / 110 M counted per spinal level (286 AR levels = 26 specimens x 11 levels), Table 1; not donors",
   "height_cm": null,
   "weight_kg": null
  },
@@ -34,7 +34,7 @@
    "Report full-range T2-T3 rotation at peak moment"
   ],
   "subject_model": null,
-  "notes": "POOLED: Liebsch 2018 and Liebsch 2019 are the same 8 specimens yet both listed in Table 3 (possible double counting inside this pool); also includes Liebsch 2020 and Liebsch 2020 FB intact data. Do not pool with those studies."
+  "notes": "POOLED: Liebsch 2018 and Liebsch 2019 are the same 8 specimens yet both listed in Table 3 (possible double counting inside this pool); also includes Liebsch 2020 and Liebsch 2020 FB intact data. Do not pool with those studies. Audit 2026-12-05: Table 3 lists Liebsch 2018 and Liebsch 2019 (same 8 specimens) and Liebsch & Wilke 2020 (8 donors, >=6 matching Liebsch 2018 donors by height/BMI) as separate sources, while Fig 3 prints a uniform n = 23 (FE, LB) / 26 (AR) at every level, so specimens may be counted more than once within this pool; Liebsch & Wilke 2020 only evaluated 6 levels, which does not fit the uniform n. Cannot be resolved from the paper. Full check 2026-12-05: the 8 Liebsch & Wilke 2020 Front Bioeng donors are also the donors of the 48 Liebsch, Jonas & Wilke 2020 Spine J FSUs that sit in the Wilke 2025 FSU pool (Spine J Table 1 = Front Bioeng Table 1 by BMD, body height and BMI)."
  },
  "data": [
   {
@@ -71,15 +71,15 @@
  "extraction": {
   "from": "Fig 3 (white ring markers)",
   "method": "digitised_figure",
-  "uncertainty": "+/-0.1 deg (ring centre from white interior, 300 dpi)",
+  "uncertainty": "+/-0.1 deg medians/ring centres, +/-0.05 deg MAD (22 px/deg; 1 px = 0.045 deg)",
   "checked": true,
-  "check_notes": "Ring centres verified visually for LB T1-T2 (4.95) and LB T7-T8 (~1.9). verified 2026-11-12 independent check: OK (Fig 3 p.10 T2-T3 rib-cage ring markers FE ~3.7, LB ~4.0, AR ~3.1 deg; n=(+23)/(+26) as labelled)"
+  "check_notes": "Ring centres verified visually for LB T1-T2 (4.95) and LB T7-T8 (~1.9). verified 2026-11-12 independent check: OK (Fig 3 p.10 T2-T3 rib-cage ring markers FE ~3.7, LB ~4.0, AR ~3.1 deg; n=(+23)/(+26) as labelled) | 2026-12-05 audit: checked every rib-cage median (framed white circle) and n against Fig 3 (p 10) by pixel analysis (ring centre = centroid of the white ring interior, 22.0 px/deg); all 3 values within 0.05 deg of stored; n = 23/23/26 as printed. Values are medians only (no MAD for rib-cage data in Fig 3), full range at 5 Nm. Authors completed, sex field clarified (level counts). Overlay: R3_audit/A4_thoracic_rom/overlays/wilke2025_fig3_thoracic_overlay.png. | 2026-12-05 full check: re-digitised every framed white circle on the embedded Fig 3 raster (p 10; 2082x1042, gridline fit 22.0-22.1 px/deg, ring centre = centre of the white interior): FE 3.72; LB 4.02; AR 3.13; stored values within 0.04 deg (all 0.01-0.06 deg higher), kept. n = 23 (FE, LB) / 26 (AR) as printed '(+ 23)'/'(+ 26)'. Median only (no MAD for rib-cage data, Fig 3 caption); full range (Fig 2: ROM = peak to peak of the 3rd cycle; caption: FE, combined left+right LB and AR). Age 55 (26-99) y and sex 176/110 per level checked against Table 1. Rib cage state checked in the source PDFs: intact_structures corrected (intercostal muscles were removed in Liebsch & Wilke 2020 Front Bioeng, kept in Liebsch 2018/2019 and Liebsch 2020c); shared donors with the Wilke 2025 FSU pool added. Unit deg. Overlay: R3_audit/FULL_F4/work_H2/ov_full_*.png. | 2026-12-05 final check: combine_group fe_rom_thoracic__rom__t2_t3__ribcage_intact__5nm -> fe_rom_thoracic__rom__t2_t3__ribcage_intact__5nm__wilke2025_pooled_median (pooled Wilke 2025 medians share specimens with Liebsch 2020 and are medians, not means)."
  },
  "pass_rule": {
   "template": true,
   "rule": "model within [min,max] of specimens (median as target)"
  },
- "combine_group": "fe_rom_thoracic__rom__t2_t3__ribcage_intact__5nm",
+ "combine_group": "fe_rom_thoracic__rom__t2_t3__ribcage_intact__5nm__wilke2025_pooled_median",
  "tags": [
   "thoracic",
   "in vitro",
@@ -91,7 +91,7 @@
  ],
  "ribcage": {
   "present": true,
-  "intact_structures": "entire rib cage (sternum, costal cartilage, ribs, intercostal muscles in most source studies)"
+  "intact_structures": "entire rib cage of C7-L1 specimens (Wilke 2025 Table 3 '+rib cage'): sternum, costal cartilage, ribs and costovertebral/costotransverse joints; intercostal muscles kept in Liebsch 2018/2019 J Biomech and Liebsch 2020c Front Bioeng 8:572, all muscle removed in Liebsch & Wilke 2020 Front Bioeng 8:46; Liebsch 2020a Clin Biomech not checked (PDF not in folder)"
  },
  "loading": {
   "moment_Nm": 5,
@@ -128,6 +128,7 @@
   "fe_rom_thoracic.liebsch2018.*",
   "fe_rom_thoracic.liebsch2019.*",
   "fe_resection_thoracic.liebsch2020.*_ribcage_intact_rom_5Nm",
-  "fe_rom_thoracic.liebsch2020fb.*"
+  "fe_rom_thoracic.liebsch2020fb.*",
+  "fe_rom_thoracic.wilke2025.*_fsu_costovertebral_* (same 8 donors via Liebsch, Jonas & Wilke 2020 Spine J; see protocol.notes)"
  ]
 }

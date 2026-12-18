@@ -1,0 +1,133 @@
+{
+ "id": "passive_tissue.costi2007.disc_max_shear_strain_per_input_rotation",
+ "title": "Disc largest regional maximum shear strain per degree of input rotation (flexion, extension, axial rotation, lateral bending)",
+ "layer": "property",
+ "category": "passive_tissue",
+ "subcategory": "disc_whole",
+ "region": "lumbar",
+ "levels": [
+  "T12-L1",
+  "L1-L2",
+  "L2-L3",
+  "L3-L4",
+  "L4-L5"
+ ],
+ "condition": "grade 1-3, 100 N preload",
+ "quantity": {
+  "name": "largest regional maximum shear strain per unit input",
+  "definition": "largest regional maximum shear strain (tensorial, (P1-P3)/2 of the small-strain 3-D tensor from wire-grid displacements; in-plane by linear shape functions, z strain = dZ/Z0), expressed as a fraction, normalised by the input rotation (fraction per degree; 0.029/deg = 2.9 %/deg); mean with 95% CI (no SD reported)",
+  "unit": "1/deg"
+ },
+ "source": {
+  "short": "Costi 2007",
+  "authors": "Costi JJ, Stokes IA, Gardner-Morse M, Laible JP, Scoffone HM, Iatridis JC",
+  "year": 2007,
+  "journal": "J Biomech 40(11):2457-2466",
+  "doi": "10.1016/j.jbiomech.2006.11.006",
+  "n": 9,
+  "sample": "9 lumbar disc (vertebra-disc-vertebra hemi-body) specimens from 3 male spines: T12-L1 x2, L1-L2 x1, L2-L3 x3, L3-L4 x2, L4-L5 x1; Thompson grade: 7 grade 1, 2 between grades 2 and 3",
+  "age": "29, 32, 54 y",
+  "sex": "3 male",
+  "height_cm": 172.7,
+  "weight_kg": 79.5
+ },
+ "protocol": {
+  "summary": "Discs tagged with radiographic markers (endplates, periphery band, mid-transverse grid of 0.25 mm tantalum wires at +-45 deg); hemi-vertebrae potted; 0.15 M PBS at 4 C; 100 N compressive preload 3 h; 10-min ramp displacements/rotations (mean compression 1.1 mm, lateral shear +-0.7 mm, AP shear +-0.9 mm, flexion/extension +-5.3 deg, axial rotation +-2.5 deg, lateral bending +-4.8 deg), stereo-radiography; 3-D maximum shear strain (MSS) from marker triads/tetrahedra, normalised per mm or per degree; largest regional MSS reported; physiological MSS = largest regional MSS x maximum reported ROM.",
+  "how_to_simulate": [
+   "Apply 100 N preload, then each pure displacement or rotation of the upper vertebra (magnitudes as in protocol)",
+   "Compute 3-D maximum shear strain in the disc mid-transverse plane by region",
+   "Normalise by input displacement (mm) or rotation (deg); report the largest regional value"
+  ],
+  "subject_model": null,
+  "notes": ""
+ },
+ "data": [
+  {
+   "x": "flexion (regions: Ant, RAntLat)",
+   "load": "",
+   "mean": 0.029,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 7,
+   "ci95": [
+    0.027,
+    0.032
+   ],
+   "unit": "1/deg",
+   "n_note": "N=7",
+   "mean_pct_reported": 2.9
+  },
+  {
+   "x": "extension (regions: Ant, LPostLat, RPostLat)",
+   "load": "",
+   "mean": 0.027,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 9,
+   "ci95": [
+    0.025,
+    0.029
+   ],
+   "unit": "1/deg",
+   "n_note": "N=9",
+   "mean_pct_reported": 2.7
+  },
+  {
+   "x": "axial rotation (regions: LPostLat)",
+   "load": "",
+   "mean": 0.031,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 9,
+   "ci95": [
+    0.027,
+    0.035
+   ],
+   "unit": "1/deg",
+   "n_note": "N=9 right, N=7 left; left/right pooled, n = specimens with at least one side",
+   "mean_pct_reported": 3.1
+  },
+  {
+   "x": "lateral bending (regions: LPostLat)",
+   "load": "",
+   "mean": 0.058,
+   "sd": null,
+   "min": null,
+   "max": null,
+   "median": null,
+   "n": 8,
+   "ci95": [
+    0.042,
+    0.074
+   ],
+   "unit": "1/deg",
+   "n_note": "N=8 left, N=7 right; left/right pooled, n = specimens with at least one side",
+   "mean_pct_reported": 5.8
+  }
+ ],
+ "extraction": {
+  "from": "Table 1",
+  "method": "table",
+  "uncertainty": "as printed",
+  "checked": true,
+  "check_notes": "Table 1 of PMC author manuscript (text layer; wide table columns re-assembled). 95% CI stored in 'ci95'. doi not printed. Rows mix %/mm (translations) and %/deg (rotations). | 2026-12-05 audit: per-row n corrected to the Results p.5 counts (compression n 9->5; anterior shear n 9->8; posterior shear n 9->8; lateral shear n 9->8; flexion n 9->7; lateral bending n 9->8); levels: L3-L4 added (2 of 9 specimens, Methods p.3); donor height 172.7 (2.5) cm and weight 79.5 (8.2) kg added; MSS definition clarified ((P1-P3)/2, small strain). Means and 95% CI re-checked against Table 1 (all correct). | 2026-12-05 final check: split from passive_tissue.costi2007.disc_max_shear_strain_per_input (rows mixed %/mm and %/deg; strain converted % -> fraction (/100)); this part: _rotation. | 2026-12-05 final check: values and 95% CI divided by 100 (% -> fraction); printed values kept in mean_pct_reported."
+ },
+ "pass_rule": {
+  "template": true,
+  "rule": "|model - mean| <= 1 SD (or inside [min, max] when no SD)"
+ },
+ "combine_group": "passive_tissue__max_shear_strain_per_rotation__disc_lumbar__human_nondegen__6dof_100n_preload",
+ "tags": [
+  "human",
+  "in vitro",
+  "disc",
+  "lumbar",
+  "internal strain"
+ ]
+}

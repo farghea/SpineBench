@@ -8,11 +8,11 @@
  "levels": [
   "L3-L4"
  ],
- "condition": "degenerated",
+ "condition": "degenerated (grades III-V)",
  "quantity": {
   "name": "equilibrium shear modulus G_eq",
-  "definition": "tau_eq / gamma after 900 s relaxation at each shear strain, 35 kPa axial compression",
-  "unit": "kPa"
+  "definition": "tau_eq / gamma after 900 s relaxation at each shear strain, 35 kPa axial compression; tau_eq = peripheral torsional shear stress from the steady-state torque, gamma = theta*a/h (rad)",
+  "unit": "MPa"
  },
  "source": {
   "short": "Iatridis 1999",
@@ -21,14 +21,14 @@
   "journal": "J Orthop Res 17:732-737",
   "doi": "10.1002/jor.1100170517",
   "n": 13,
-  "sample": "13 axially oriented AF cylinders from 13 L3-L4 discs: 7 nondegenerated, 6 degenerated",
-  "age": "not extracted",
-  "sex": "not extracted",
+  "sample": "13 axially oriented AF cylinders (5 mm trephine, thickness 1.669+-0.239 mm) cut from the anterior region of 13 L3-L4 discs (13 spines): 7 nondegenerated (average grade I-II) and 6 degenerated (grades III-V)",
+  "age": "not reported",
+  "sex": "not reported",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Axially oriented AF cylinders tested in torsional shear (parallel plates) under axial compressive stress 17.5, 25 and 35 kPa; frequency sweeps 0.1-100 rad/s at 0.05 rad; strain sweeps 0.005-0.15 rad at 5 rad/s (35 kPa); static stress relaxation at 0.02-0.15 rad (900 s per step, 35 kPa) giving equilibrium shear stress tau_eq and G_eq = tau_eq / gamma.",
+  "summary": "Axially oriented AF cylinders tested in torsional shear (RMS-800, parallel sintered-steel porous platens) in 0.15 M NaCl with protease inhibitors under constant axial compressive stress 17.5, 25 and 35 kPa (35, 50, 70 g); shear stress = torque*a/Ip and shear strain gamma = theta*a/h at the periphery, h = swollen equilibrium thickness; frequency sweeps 0.1-100 rad/s at gamma0 = 0.05 rad (all three stresses); strain sweeps 0.005-0.15 rad at 5 rad/s (35 kPa); static stress relaxation at gamma = 0.02, 0.05, 0.07, 0.10, 0.15 rad (900 s per step, 35 kPa) giving equilibrium shear stress tau_eq and G_eq = tau_eq / gamma.",
   "how_to_simulate": [
    "Model an axial AF cylinder between platens under the stated axial compressive stress",
    "Apply torsion (dynamic: sinusoidal; static: step and hold 900 s)",
@@ -42,8 +42,8 @@
    "x": "degenerated",
    "x_value": 0.02,
    "load": "",
-   "mean": 138,
-   "sd": 62,
+   "mean": 0.138,
+   "sd": 0.062,
    "min": null,
    "max": null,
    "median": null,
@@ -53,8 +53,8 @@
    "x": "degenerated",
    "x_value": 0.05,
    "load": "",
-   "mean": 107,
-   "sd": 43,
+   "mean": 0.107,
+   "sd": 0.043,
    "min": null,
    "max": null,
    "median": null,
@@ -64,8 +64,8 @@
    "x": "degenerated",
    "x_value": 0.07,
    "load": "",
-   "mean": 84,
-   "sd": 29,
+   "mean": 0.084,
+   "sd": 0.029,
    "min": null,
    "max": null,
    "median": null,
@@ -75,8 +75,8 @@
    "x": "degenerated",
    "x_value": 0.1,
    "load": "",
-   "mean": 56,
-   "sd": 17,
+   "mean": 0.056,
+   "sd": 0.017,
    "min": null,
    "max": null,
    "median": null,
@@ -86,8 +86,8 @@
    "x": "degenerated",
    "x_value": 0.15,
    "load": "",
-   "mean": 32,
-   "sd": 8,
+   "mean": 0.032,
+   "sd": 0.008,
    "min": null,
    "max": null,
    "median": null,
@@ -99,7 +99,7 @@
   "method": "digitised_figure",
   "uncertainty": "+/-3 kPa (mean), +/-5 kPa (SD)",
   "checked": true,
-  "check_notes": "Digitised from 200-dpi render with marker detection / visual reading against axis ticks; paper reports these only in figures (OCR text garbled). Consistent with text: G_eq range 20-150 kPa. Calibration 2.48 px/kPa on 200-dpi crop (x2 zoom)."
+  "check_notes": "Digitised from 200-dpi render with marker detection / visual reading against axis ticks; paper reports these only in figures (OCR text garbled). Consistent with text: G_eq range 20-150 kPa. Calibration 2.48 px/kPa on 200-dpi crop (x2 zoom). | 2026-12-05 audit: overlay on Fig 4a (p.735) rendered at 300 dpi (axes calibrated on ticks; overlays/passive_tissue.iatridis1999.AF_G_eq_vs_strain_degen_and_nondegen.png): all means and SD bars fall on the published symbols/bars, values unchanged; unit converted kPa -> MPa (/1000). SD bars in the figure are one-sided (drawn up or down only) and were taken as symmetric. Axial compressive preload labels (17.5/25/35 kPa) left in kPa as condition labels. | 2026-12-05 full check: Fig 4a (p.735) re-digitised from the embedded 300-dpi page scan, renders/H3_Iatridis1999_Fig4a.png calibrated on ticks (x 0.02-0.14 rad px169.7-860.3; y 0-200 kPa px436-63); pixel-measured means and SD caps agree with all 10 stored means and SDs within 3 kPa; overlay overlays/H3_iatridis1999_Fig4a_overlay.png; no value change. Methods p.733-734 (13 spines, L3-L4, anterior region, 5 mm, 1.669+-0.239 mm thick, 7 nondegenerated grades I-II / 6 degenerated III-V, 0.15 M NaCl with protease inhibitors, porous platens) match; added anterior region, grades, specimen size and bath/platens to source.sample, condition and protocol.summary; quantity.definition states the peripheral shear stress/strain measure. Age not reported."
  },
  "pass_rule": {
   "template": true,
@@ -119,6 +119,6 @@
   "x_name": "shear strain",
   "x_unit": "rad",
   "y_name": "G_eq",
-  "y_unit": "kPa"
+  "y_unit": "MPa"
  }
 }

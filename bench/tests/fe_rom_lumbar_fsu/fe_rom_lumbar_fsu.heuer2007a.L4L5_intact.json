@@ -269,13 +269,13 @@
   ],
   "uncertainty": "medians exact (table); min/max digitised ±0.15 deg (bar-top method reproduced Table 1 medians within 0.06 deg; re-digitised flexion 2.5/7.5 Nm at 200 dpi within 0.05 deg)",
   "checked": true,
-  "check_notes": "Medians parsed from PDF text layer and compared cell-by-cell with Table 1 printout; min/max re-digitised independently for 2 points at 200 dpi (agree within 0.05 deg). Only right LB and left AR tabulated."
+  "check_notes": "Medians parsed from PDF text layer and compared cell-by-cell with Table 1 printout; min/max re-digitised independently for 2 points at 200 dpi (agree within 0.05 deg). Only right LB and left AR tabulated. | 2026-12-05 audit: 20 medians match rendered Table 1 p.276; min/max whiskers re-checked on Fig 4 at 600 dpi (5 and 7.5 Nm flexion: within 0.04 deg); one-sided ROM, last of 2.5 cycles (p.272), no preload. Overlay img/ov_heuer2007a_intact_flex.png. | 2026-12-05 audit: combine_group fe_rom_lumbar_fsu__rom__l4_l5__intact__7_5nm -> fe_rom_lumbar_fsu__rom_onesided__l4_l5__intact__1_10nm: Heuer 2007a reports one-sided ROM per direction (flexion, extension, right LB, left AR) at 1-10 Nm, while Wilke 2025 reports full range (both directions summed) at +-7.5 Nm; the Wilke 2025 L4-L5 database also contains the Heuer 2007a specimens (Wilke 2025 Table 4), so pooling would mix definitions and count the same specimens twice."
  },
  "pass_rule": {
   "template": true,
   "rule": "min <= model <= max (PASS); |model-median| <= 25% (GOOD)"
  },
- "combine_group": "fe_rom_lumbar_fsu__rom__l4_l5__intact__7_5nm",
+ "combine_group": "fe_rom_lumbar_fsu__rom_onesided__l4_l5__intact__1_10nm",
  "also_in_groups": [
   "fe_rom_lumbar_fsu__rom__l4_l5__intact__1nm",
   "fe_rom_lumbar_fsu__rom__l4_l5__intact__2_5nm",

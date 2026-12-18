@@ -1,6 +1,6 @@
 {
  "id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_10deg_10kg",
- "title": "Takahashi 2006: L4-L5 IDP, standing, 10 deg trunk flexion (forward bending), 5 kg in each hand",
+ "title": "Takahashi 2006: L4-L5 IDP, standing, 10 deg trunk flexion (forward bending), 5 kg on each forearm",
  "layer": "outcome",
  "category": "msk_idp_lumbar",
  "subcategory": "L4-L5 in vivo, cohort",
@@ -8,10 +8,10 @@
  "levels": [
   "L4-L5"
  ],
- "condition": "standing, 10 deg trunk flexion (forward bending) holding 5 kg in each hand",
+ "condition": "standing, 10 deg trunk flexion (forward bending) with a 5 kg weight strapped to each forearm (arms hanging)",
  "quantity": {
   "name": "IDP",
-  "definition": "absolute in vivo intradiscal pressure in the nucleus (MPa), peak/plateau value for the posture; mean of 3 subjects",
+  "definition": "IDP-equivalent (MPa) = mean L4-L5 disc load reported by Takahashi (N; the authors computed load = IDP x MRI disc area per subject) / mean disc area of the 3 subjects (19.1 cm2, Table 1). Takahashi report IDP itself only for one subject (about 350 kPa upright, 1600 kPa at about 30 deg, Fig 4); mean of 3 subjects",
   "unit": "MPa"
  },
  "source": {
@@ -28,11 +28,11 @@
   "weight_kg": 72.3
  },
  "protocol": {
-  "summary": "Needle transducer in the L4-L5 nucleus of 3 young healthy men; upright and 10/20/30 deg forward bending, with and without 10 kg (5 kg per hand).",
+  "summary": "Needle transducer in the L4-L5 nucleus of 3 young healthy men; upright and 10/20/30 deg forward bending, with and without 10 kg (a 5 kg weight strapped to each forearm, Methods p.20, Fig 3).",
   "how_to_simulate": [
    "Scale the model to the Takahashi cohort mean (protocol.subject_model: male, 25 y, 176 cm, 72 kg)",
    "Posture: standing, 10 deg trunk flexion (forward bending); arms hanging",
-   "Hand load: 10 kg total, 5 kg in each hand, arms hanging at the sides",
+   "External load: 10 kg total, 5 kg strapped to each forearm near the wrist, arms hanging (Takahashi Fig 3)",
    "Output: L4-L5 compression F and L4-L5 intersegmental flexion th",
    "Convert with Ghezelbash 2016 Eq. 6: P = F / A with A = 1910 mm2 (Takahashi Table 1 mean); compare with data[0].mean"
   ],
@@ -78,35 +78,36 @@
      "weight_kg": 77,
      "height_cm": 178,
      "bmi": 24.3,
-     "disc_area_mm2": 1910
+     "disc_area_mm2": 1730
     }
    ]
   },
   "idp_conversion": "IDP = -1.556e-2 + 1.255 P + 1.243e-2 th + 3.988e-2 P^2 - 1.212e-2 P th + 1.669e-3 th^2 (MPa), P = F_compression / A_disc (MPa = N/mm2), th = L4-L5 intersegmental flexion from upright standing (deg, + flexion). Source: Ghezelbash et al. 2016 Biomech Model Mechanobiol 15:1699, Eq. 6 (U01 p.10; quadratic fit to the Shirazi-Adl 2006 L4-L5 FE model, R2 0.999, RMSE 0.025 MPa; derived with that model's disc area 1455 mm2, applied with the subject's own area); used again as Eq. 1-2 in Ghezelbash et al. 2020 J Biomech 102:109550 and in the Ghezelbash lab MSK validation. Sensitivity alternative: classical Nachemson factor IDP = F / (0.66 A) (Bruno et al. 2015 J Biomech Eng Eq. 2; Dreischarf 2016 V05 uses F = 0.66 IDP A).",
-  "notes": "Task set and hand load (5 kg in each hand at the side) confirmed by Bruno 2015 J Biomech Eng Table 3 (M01.pdf). Only group means are published (V05: 'only mean published').",
+  "notes": "Only group mean loads are published (no SD). Trunk tilt measured with Fastrak sensors on the L1 and L5 spinous processes, upright = 0 deg.",
   "angle_definition": "forward tilt of the lumbar spine measured with Fastrak magnetic sensors on the L1 and L5 spinous processes, upright standing = 0 deg (Takahashi 2006 Methods)"
  },
  "data": [
   {
-   "x": "standing, 10 deg trunk flexion (forward bending) + 5 kg/hand",
-   "load": "10 kg total, 5 kg in each hand, arms hanging at the sides",
-   "mean": 0.793,
+   "x": "standing, 10 deg trunk flexion (forward bending) + 5 kg on each forearm",
+   "load": "10 kg total: a 5 kg weight strapped to each forearm, arms hanging (Methods p.20, Fig 3)",
+   "mean": 0.787,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 3,
+   "reported_load_N": 1504,
    "crosscheck": {
-    "Ghezelbash 2020 Fig S2-3a gray bar re-digitised here": 0.787
+    "previous value (digitised from a re-plot in Ghezelbash 2020 Fig 4a)": 0.793
    }
   }
  ],
  "extraction": {
-  "from": "Ghezelbash lab validation targets (Ghezelbash lab validation targets) (tak_flex10_10kg; digitised from Ghezelbash 2020 J Biomech Fig 4a), original Takahashi et al. 2006 Spine 31:18 (figures)",
-  "method": "digitised_figure",
-  "uncertainty": "+/-0.01 MPa (digitisation) on top of the secondary-source uncertainty",
-  "checked": "via Ghezelbash lab validation targets",
-  "check_notes": "Original PDF not available. Independently re-digitised the same measured bar in Ghezelbash 2020 Fig S2-3a (accepted manuscript p.40, 300 dpi): 0.787 vs targets 0.793 MPa (diff 0.006 MPa, within the +/-0.01 MPa + bar-outline width). | Checked against the primary paper (Takahashi 2006 Spine 31:18) on 2026-11-12: the text gives the mean disc load (load = IDP x disc area): 645 / 1277 / 1922 / 2305 N without and 791 / 1504 / 2215 / 2776 N with 10 kg at 0/10/20/30 deg; / 1910 mm2 = 0.338 / 0.669 / 1.006 / 1.207 and 0.414 / 0.787 / 1.160 / 1.453 MPa, within 2% of the digitised means kept here."
+  "from": "Takahashi I et al. Spine 2006;31:18-23, Results text p.20-21 (mean L4-L5 load, N) and Table 1 (disc areas)",
+  "method": "text",
+  "uncertainty": "derived: mean load / mean area; true mean IDP may differ by a few % because areas differ between subjects (17.3-21.2 cm2); no SD published",
+  "checked": true,
+  "check_notes": "Original PDF not available. Independently re-digitised the same measured bar in Ghezelbash 2020 Fig S2-3a (accepted manuscript p.40, 300 dpi): 0.787 vs targets 0.793 MPa (diff 0.006 MPa, within the +/-0.01 MPa + bar-outline width). | Checked against the primary paper (Takahashi 2006 Spine 31:18) on 2026-11-12: the text gives the mean disc load (load = IDP x disc area): 645 / 1277 / 1922 / 2305 N without and 791 / 1504 / 2215 / 2776 N with 10 kg at 0/10/20/30 deg; / 1910 mm2 = 0.338 / 0.669 / 1.006 / 1.207 and 0.414 / 0.787 / 1.160 / 1.453 MPa, within 2% of the digitised means kept here. | 2026-12-05 audit: load corrected: 5 kg strapped to each forearm (Methods, Fig 3), not held in the hands; mean replaced by primary mean load 1504 N / 1910 mm2 = 0.787 MPa (was 0.793 digitised from a secondary re-plot); reported load stored in reported_load_N | 2026-12-05 verify: protocol.summary said \"5 kg per hand\"; Takahashi 2006 p.20 and Fig 3 caption: 5 kg attached to each forearm (stale wording left after the audit fix of data[].load)."
  },
  "combine_group": "msk_idp_lumbar__idp_abs__l4_l5__trunk_flexion_10deg__5kg_each_hand_at_sides",
  "shared_sample_with": [

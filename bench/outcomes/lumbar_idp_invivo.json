@@ -10,7 +10,7 @@
   "summary": "Simulate each posture or hand-load task for the study subject and report L4-L5 intradiscal pressure (MPa).",
   "simulate": [
     "Scale the model to the study subject (subjects table).",
-    "Set the posture: trunk flexion = trunk inclination from upright; sitting, lying, bending and twisting as described.",
+    "Set the posture: trunk flexion = trunk inclination from upright; lumbar flexion = forward tilt between L1 and L5 from upright (Takahashi); sitting, lying, bending and twisting as described.",
     "Add the hand load at the stated position (both hands unless stated).",
     "Output L4-L5 compression F and L4-L5 flexion θ relative to upright standing (+ flexion; L3-L4 for tasks at L3-L4). Sato tasks: θ = 15° - stated L4-L5 angle.",
     "IDP = Ghezelbash 2016 Eq. 6: -0.01556 + 1.255P + 0.01243θ + 0.03988P² - 0.01212Pθ + 0.001669θ² (P = F/A, MPa); or IDP = F/(0.66A)."
@@ -23,6 +23,11 @@
     {
       "key": "trunk_flexion_deg",
       "label": "Trunk flexion",
+      "unit": "deg"
+    },
+    {
+      "key": "lumbar_flexion_deg",
+      "label": "Lumbar flexion (L1–L5 tilt)",
       "unit": "deg"
     },
     {
@@ -63,12 +68,12 @@
       "note": ""
     },
     "sato1999": {
-      "sex": "male",
+      "sex": "not reported (modelled as male)",
       "age": 24.5,
       "height_cm": 173.4,
-      "weight_kg": 72.6,
+      "weight_kg": 72.8,
       "disc_area_mm2": 1585,
-      "note": "cohort means of 8 (Sato Table 2); disc area 1340-1890 mm2"
+      "note": "cohort means of 8 (Sato Table 2; sex not reported); disc area 1340-1890 mm2"
     },
     "takahashi2006": {
       "sex": "male",
@@ -125,7 +130,7 @@
       "short": "Wilke 2001",
       "year": 2001,
       "n": 1,
-      "sample": "1 healthy male volunteer (data of Wilke 1999)",
+      "sample": "1 subject (male volunteer); 1 healthy male volunteer (orthopaedist), non-degenerated L4-L5 disc; telemetric piezoresistive transducer (1.5 mm) in the nucleus; original measurements Wilke et al. 1999 Spine 24:755",
       "doi": "10.1016/S0268-0033(00)00103-0",
       "secondary": false
     },
@@ -134,7 +139,7 @@
       "short": "Wilke 1999",
       "year": 1999,
       "n": 1,
-      "sample": "1 healthy male (same volunteer as Wilke 2001)",
+      "sample": "1 subject (male volunteer); 1 healthy male volunteer (orthopaedist), non-degenerated L4-L5 disc; telemetric piezoresistive transducer (1.5 mm) in the nucleus; original measurements Wilke et al. 1999 Spine 24:755",
       "doi": "10.1097/00007632-199904150-00005",
       "secondary": false
     },
@@ -143,7 +148,7 @@
       "short": "Sato 1999",
       "year": 1999,
       "n": 8,
-      "sample": "8 healthy young men",
+      "sample": "8 healthy volunteers without back problems (plus 28 patients not used here), L4-L5",
       "doi": "10.1097/00007632-199912010-00008",
       "secondary": false
     },
@@ -152,27 +157,27 @@
       "short": "Takahashi 2006",
       "year": 2006,
       "n": 3,
-      "sample": "3 healthy young men",
+      "sample": "3 healthy subjects (3M); 3 young healthy men, L4-L5 IDP with and without 10 kg",
       "doi": "10.1097/01.brs.0000192636.69129.fb",
       "secondary": false
     },
     {
       "key": "nachemson1964",
-      "short": "Nachemson 1964",
+      "short": "Nachemson & Morris 1964",
       "year": 1964,
       "n": 4,
-      "sample": "4 male LBP patients, L4-L5, early transducer",
+      "sample": "4 subjects (4M, patients); 4 male patients with low-back pain/sciatica",
       "doi": "10.2106/00004623-196446050-00012",
       "secondary": true,
       "pool": false
     },
     {
       "key": "nachemson1970",
-      "short": "Nachemson 1964/1970",
+      "short": "Nachemson 1964; Nachemson 1970",
       "year": 1970,
       "n": 13,
-      "sample": "13 patients and volunteers (6M/7F), L3-L4, early transducer (Nachemson & Elfstrom 1970, Scand J Rehabil Med Suppl 1:1-40; no DOI)",
-      "doi": "",
+      "sample": "13 subjects (6M, 7F); 4 patients (Nachemson & Morris) + 9 subjects (Nachemson & Elfstrom; 3 patients, 6 without LBP history), L3-L4",
+      "doi": "10.2106/00004623-196446050-00012",
       "secondary": true,
       "pool": false
     },
@@ -181,7 +186,7 @@
       "short": "Schultz 1982",
       "year": 1982,
       "n": 4,
-      "sample": "4 volunteers without LBP (1M/3F), L3-L4",
+      "sample": "4 subjects (1M, 3F); 4 volunteers without LBP history, L3-L4",
       "doi": "10.2106/00004623-198264050-00008",
       "secondary": true,
       "pool": false
@@ -191,7 +196,7 @@
       "short": "Andersson 1976",
       "year": 1976,
       "n": 4,
-      "sample": "4 healthy volunteers (3F/1M), L3-L4, needle transducer of Nachemson & Elfstrom 1970",
+      "sample": "4 healthy volunteers (3F, 1M), no history of back pain, L3-L4 ('third lumbar disc')",
       "doi": "10.1097/00007632-197609000-00009",
       "secondary": false,
       "pool": false
@@ -219,11 +224,9 @@
         "flex20_10kg",
         "flex30",
         "flex30_10kg",
-        "flex50",
         "flex_full",
         "flex_l4l5_5",
         "extension",
-        "latbend20",
         "axial_rot",
         "stand_ext_sato"
       ],
@@ -269,7 +272,7 @@
       "view": "standing_flexion",
       "inputs": {
         "posture": "upright standing, arms hanging",
-        "trunk_flexion_deg": 0,
+        "lumbar_flexion_deg": 0,
         "hand_load_kg": 0
       },
       "output": "idp",
@@ -290,8 +293,8 @@
           "study": "sato1999",
           "mean": 0.539,
           "sd": 0.179,
-          "min": 0.22,
-          "max": 0.75,
+          "min": 0.215,
+          "max": 0.747,
           "stat": "mean",
           "n": 8,
           "test_id": "msk_idp_lumbar.sato1999.L4L5_standing",
@@ -299,14 +302,14 @@
         },
         {
           "study": "takahashi2006",
-          "mean": 0.344,
+          "mean": 0.338,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_standing",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 645 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         },
         {
           "study": "nachemson1964",
@@ -354,8 +357,8 @@
         }
       ],
       "pooled": {
-        "mean": 0.487,
-        "sd": 0.1672,
+        "mean": 0.4855,
+        "sd": 0.1686,
         "N": 12,
         "k": 3,
         "studies": [
@@ -386,7 +389,7 @@
           "stat": "mean",
           "n": 4,
           "test_id": "msk_idp_lumbar.schultz1982.L3L4_standing_v05",
-          "note": "group mean, via Dreischarf 2016"
+          "note": "group mean (tabulated in Dreischarf 2016)"
         },
         {
           "study": "nachemson1970",
@@ -598,109 +601,88 @@
     },
     {
       "id": "stand_10kg",
-      "label": "Standing, 5 kg in each hand",
+      "label": "Standing, 5 kg strapped to each forearm",
       "view": "standing_flexion",
       "inputs": {
         "posture": "upright standing, arms hanging",
-        "trunk_flexion_deg": 0,
+        "lumbar_flexion_deg": 0,
         "hand_load_kg": 10,
-        "load_position": "5 kg per hand, arms hanging"
+        "load_position": "5 kg weight strapped to each forearm, arms hanging"
       },
       "output": "idp",
       "level": "L4-L5",
       "refs": [
         {
           "study": "takahashi2006",
-          "mean": 0.42,
+          "mean": 0.414,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_standing_10kg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 791 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
       ]
     },
     {
       "id": "flex10",
-      "label": "Trunk flexion 10°",
+      "label": "Lumbar flexion (L1–L5 tilt) 10°",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 10,
+        "posture": "standing, forward bending of the lumbar spine (L1–L5 tilt from upright)",
+        "lumbar_flexion_deg": 10,
         "hand_load_kg": 0
       },
       "output": "idp",
       "level": "L4-L5",
       "refs": [
         {
-          "study": "wilke2001",
-          "mean": 0.58,
-          "sd": null,
-          "min": 0.5,
-          "max": 0.67,
-          "stat": "value",
-          "n": 1,
-          "test_id": "msk_idp_lumbar.wilke2001.L4L5_trunk_flexion_10deg",
-          "note": "trunk angle = Ghezelbash 2016 reconstruction of the lumbar-angle record; min-max = figure error marker"
-        },
-        {
           "study": "takahashi2006",
-          "mean": 0.672,
+          "mean": 0.669,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_10deg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 1277 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
-      ],
-      "pooled": {
-        "mean": 0.649,
-        "sd": 0.046,
-        "N": 4,
-        "k": 2,
-        "studies": [
-          "wilke2001",
-          "takahashi2006"
-        ]
-      }
+      ]
     },
     {
       "id": "flex10_10kg",
-      "label": "Trunk flexion 10°, 5 kg in each hand",
+      "label": "Lumbar flexion 10°, 5 kg on each forearm",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 10,
+        "posture": "standing, forward bending of the lumbar spine (L1–L5 tilt from upright)",
+        "lumbar_flexion_deg": 10,
         "hand_load_kg": 10,
-        "load_position": "5 kg per hand, arms hanging"
+        "load_position": "5 kg weight strapped to each forearm, arms hanging"
       },
       "output": "idp",
       "level": "L4-L5",
       "refs": [
         {
           "study": "takahashi2006",
-          "mean": 0.793,
+          "mean": 0.787,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_10deg_10kg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 1504 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
       ]
     },
     {
       "id": "flex20",
-      "label": "Trunk flexion 20°",
+      "label": "Lumbar flexion (L1–L5 tilt) 20°",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 20,
+        "posture": "standing, forward bending of the lumbar spine (L1–L5 tilt from upright)",
+        "lumbar_flexion_deg": 20,
         "hand_load_kg": 0
       },
       "output": "idp",
@@ -708,147 +690,100 @@
       "refs": [
         {
           "study": "takahashi2006",
-          "mean": 1.013,
+          "mean": 1.006,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_20deg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 1922 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
       ]
     },
     {
       "id": "flex20_10kg",
-      "label": "Trunk flexion 20°, 5 kg in each hand",
+      "label": "Lumbar flexion 20°, 5 kg on each forearm",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 20,
+        "posture": "standing, forward bending of the lumbar spine (L1–L5 tilt from upright)",
+        "lumbar_flexion_deg": 20,
         "hand_load_kg": 10,
-        "load_position": "5 kg per hand, arms hanging"
+        "load_position": "5 kg weight strapped to each forearm, arms hanging"
       },
       "output": "idp",
       "level": "L4-L5",
       "refs": [
         {
           "study": "takahashi2006",
-          "mean": 1.166,
+          "mean": 1.16,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_20deg_10kg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 2215 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
       ]
     },
     {
       "id": "flex30",
-      "label": "Trunk flexion 30°",
+      "label": "Lumbar flexion (L1–L5 tilt) 30°",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 30,
+        "posture": "standing, forward bending of the lumbar spine (L1–L5 tilt from upright)",
+        "lumbar_flexion_deg": 30,
         "hand_load_kg": 0
       },
       "output": "idp",
       "level": "L4-L5",
       "refs": [
         {
-          "study": "wilke2001",
-          "mean": 0.96,
-          "sd": null,
-          "min": 0.92,
-          "max": 1.01,
-          "stat": "value",
-          "n": 1,
-          "test_id": "msk_idp_lumbar.wilke2001.L4L5_trunk_flexion_30deg",
-          "note": "trunk angle = Ghezelbash 2016 reconstruction of the lumbar-angle record; min-max = figure error marker"
-        },
-        {
           "study": "takahashi2006",
-          "mean": 1.211,
+          "mean": 1.207,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_30deg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
+          "note": "mean L4-L5 disc load 2305 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
-      ],
-      "pooled": {
-        "mean": 1.1482,
-        "sd": 0.1255,
-        "N": 4,
-        "k": 2,
-        "studies": [
-          "wilke2001",
-          "takahashi2006"
-        ]
-      }
+      ]
     },
     {
       "id": "flex30_10kg",
-      "label": "Trunk flexion 30°, 5 kg in each hand",
+      "label": "Lumbar flexion 30°, 5 kg on each forearm",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 30,
+        "posture": "standing, forward bending of the lumbar spine (L1–L5 tilt from upright)",
+        "lumbar_flexion_deg": 30,
         "hand_load_kg": 10,
-        "load_position": "5 kg per hand, arms hanging"
+        "load_position": "5 kg weight strapped to each forearm, arms hanging"
       },
       "output": "idp",
       "level": "L4-L5",
       "refs": [
         {
           "study": "takahashi2006",
-          "mean": 1.463,
+          "mean": 1.453,
           "sd": null,
           "min": null,
           "max": null,
           "stat": "mean",
           "n": 3,
           "test_id": "msk_idp_lumbar.takahashi2006.L4L5_trunk_flexion_30deg_10kg",
-          "note": "digitised group mean; primary text (disc load / area) agrees within 2%"
-        }
-      ]
-    },
-    {
-      "id": "flex50",
-      "label": "Trunk flexion 50° (lumbar max 36°)",
-      "view": "standing_flexion",
-      "inputs": {
-        "posture": "standing, forward bending",
-        "trunk_flexion_deg": 50,
-        "hand_load_kg": 0
-      },
-      "output": "idp",
-      "level": "L4-L5",
-      "refs": [
-        {
-          "study": "wilke2001",
-          "mean": 1.08,
-          "sd": null,
-          "min": null,
-          "max": null,
-          "stat": "value",
-          "n": 1,
-          "test_id": "msk_idp_lumbar.wilke2001.L4L5_trunk_flexion_50deg",
-          "note": "trunk angle = Ghezelbash 2016 reconstruction of the lumbar-angle record; = 36° thoracolumbar-sacrum flexion point"
+          "note": "mean L4-L5 disc load 2776 N (text p.20-21) / mean disc area 1910 mm2 (Table 1)"
         }
       ]
     },
     {
       "id": "flex_full",
-      "label": "Full trunk flexion (~107°)",
+      "label": "Full trunk flexion, fingertips to floor",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing, fingertips toward floor",
-        "trunk_flexion_deg": 107,
+        "posture": "standing, full trunk flexion, finger tips towards the floor (trunk angle not reported)",
         "hand_load_kg": 0
       },
       "output": "idp",
@@ -863,18 +798,17 @@
           "stat": "value",
           "n": 1,
           "test_id": "msk_idp_lumbar.wilke2001.L4L5_full_flexion",
-          "note": "107° from Ghezelbash 2016 reconstruction"
+          "note": "trunk angle not reported; 107° (Arjmand 2011 / Ghezelbash 2016 reconstruction) is only a modelling assumption"
         }
       ]
     },
     {
       "id": "flex_l4l5_5",
-      "label": "Flexed standing, L4-L5 flexed 5°",
+      "label": "Flexed standing (L4-L5 angle 10°)",
       "view": "standing_flexion",
       "inputs": {
-        "posture": "standing flexed forward until L4-L5 is flexed 5°",
-        "hand_load_kg": 0,
-        "trunk_flexion_deg": 50.8
+        "posture": "standing, flexed forward (L4-L5 angle 10°; 15° upright)",
+        "hand_load_kg": 0
       },
       "output": "idp",
       "level": "L4-L5",
@@ -883,12 +817,12 @@
           "study": "sato1999",
           "mean": 1.324,
           "sd": 0.222,
-          "min": 0.9,
-          "max": 1.49,
+          "min": 0.904,
+          "max": 1.495,
           "stat": "mean",
           "n": 8,
           "test_id": "msk_idp_lumbar.sato1999.L4L5_flexed_standing",
-          "note": "Sato 1999 Table 2 (primary); trunk flexion 50.8° estimated from the X-ray"
+          "note": "Table 2 (primary); 50.8° trunk flexion is a modelling estimate (Ghezelbash lab rhythm), not reported"
         }
       ]
     },
@@ -924,7 +858,7 @@
         "posture": "upright standing, elbows flexed",
         "trunk_flexion_deg": 0,
         "hand_load_kg": 19.8,
-        "load_position": "crate at chest, ~25 cm anterior to L5-S1"
+        "load_position": "crate held close to the body at chest level"
       },
       "output": "idp",
       "level": "L4-L5",
@@ -938,7 +872,7 @@
           "stat": "value",
           "n": 1,
           "test_id": "msk_idp_lumbar.wilke2001.L4L5_hold_19.8kg_close",
-          "note": "Wilke 2001 text ~1.0; Wilke 1999 Table 1 gives 1.1"
+          "note": "Wilke 2001 text about 1.0; Wilke 1999 Table 1 gives 1.1 (same volunteer)"
         }
       ]
     },
@@ -950,7 +884,7 @@
         "posture": "upright standing, arms forward, elbows straight",
         "trunk_flexion_deg": 0,
         "hand_load_kg": 19.8,
-        "load_position": "crate ~60 cm from chest, ~55 cm anterior to L5-S1"
+        "load_position": "crate held about 60 cm away from the chest"
       },
       "output": "idp",
       "level": "L4-L5",
@@ -970,13 +904,12 @@
     },
     {
       "id": "lift_stoop",
-      "label": "Stoop lift 19.8 kg (peak)",
+      "label": "Stoop lift 19.8 kg, legs straight (peak)",
       "view": "lifting_holding",
       "inputs": {
-        "posture": "bent over, knees almost straight, arms hanging",
-        "trunk_flexion_deg": 70,
+        "posture": "lifting the crate bent over, legs almost straight (round back)",
         "hand_load_kg": 19.8,
-        "load_position": "crate below the shoulders"
+        "load_position": "crate (30x40x30 cm) in both hands"
       },
       "output": "idp",
       "level": "L4-L5",
@@ -990,7 +923,7 @@
           "stat": "value",
           "n": 1,
           "test_id": "msk_idp_lumbar.wilke2001.L4L5_flex70_19.8kg_round_back",
-          "note": "dynamic peak; 70° = static reconstruction (Arjmand 2011, Ghezelbash 2016)"
+          "note": "dynamic peak; trunk angle not reported (70° static reconstruction of Arjmand 2011 / Ghezelbash 2016 is only a modelling assumption)"
         }
       ]
     },
@@ -1183,31 +1116,6 @@
           "sato1999"
         ]
       }
-    },
-    {
-      "id": "latbend20",
-      "label": "Lateral bending 20°",
-      "view": "standing_flexion",
-      "inputs": {
-        "posture": "standing, trunk lateral bending",
-        "lateral_bend_deg": 20,
-        "hand_load_kg": 0
-      },
-      "output": "idp",
-      "level": "L4-L5",
-      "refs": [
-        {
-          "study": "wilke2001",
-          "mean": 0.52,
-          "sd": null,
-          "min": 0.43,
-          "max": 0.58,
-          "stat": "value",
-          "n": 1,
-          "test_id": "msk_idp_lumbar.wilke2001.L4L5_lateral_bending_trunk_U01",
-          "note": "trunk angle = Ghezelbash 2016 reconstruction of the lumbar-angle record; peak 0.59 MPa at max bending (18-23° lumbar)"
-        }
-      ]
     },
     {
       "id": "axial_rot",
@@ -1470,11 +1378,11 @@
     }
   ],
   "notes": [
-    "Nachemson 1964/1970 and Schultz 1982 are early-transducer values from the Dreischarf 2016 review (Nachemson corrected by -0.25 MPa); Andersson 1976 (L3-L4, same transducer type) is shown uncorrected: all shown, not pooled.",
-    "Wilke 2001 is one 72 kg male; his lifts are dynamic peaks, his flexion angles reconstructed from the lumbar record.",
+    "Nachemson 1964/1970 and Schultz 1982 are early-transducer values as tabulated in Dreischarf 2016 (Nachemson corrected by -0.25 MPa); Andersson 1976 (L3-L4, same transducer type) is shown uncorrected: all shown, not pooled.",
+    "Wilke 2001 is one 72 kg male; his lifts are dynamic peaks; he reports thoracolumbar-sacrum angles, not trunk angles.",
     "Lying IDP is mostly disc swelling pressure, which compression-driven models underpredict."
   ],
-  "agent_prompt": "Use your spine musculoskeletal model. For each task simulate the posture, trunk angle and hand load in its inputs for the subject of every study in the task's `studies` (`subjects`: sex, age, height, body mass, L4-L5 disc area; for Nachemson the cohort-mean subject is enough). trunk_flexion_deg is trunk inclination from upright; tasks without an angle describe the posture in words. hand_load_kg is the total mass held, at load_position. Output L4-L5 compression F (N) and L4-L5 intersegmental flexion θ relative to upright standing (deg, + flexion); use L3-L4 for the tasks whose level is L3-L4 (standing_l3l4, stand_10kg_l3l4, flex45_10kg_l3l4). Convert to IDP (MPa) with Ghezelbash 2016 Eq. 6: IDP = -0.01556 + 1.255P + 0.01243θ + 0.03988P² - 0.01212Pθ + 0.001669θ², P = F/A (MPa, A = the study's disc area in mm²; Schultz 1982 and Andersson 1976 give no disc area: scale it from the subject's sex, height and mass as your model does and state the value), or with IDP = F/(0.66 A); say which in a note outside the JSON. Sato 1999 tasks state the radiographic L4-L5 angle (upright standing = 15°): θ = 15° minus that angle (standing flexed 5°, sitting upright 6°, sitting flexed 8°, sitting extended 2°, standing extended -3°). Wilke lifts (lift_stoop, lift_squat) were dynamic; simulate the static posture given. When a task lists several studies you may answer {\"idp\": {study key: MPa}} (one value per subject). Do not tune the model to the reference values. Return one JSON object following answer_format: {task id: {output key: value}} in the units given there (each task also states its `unit`); use null for tasks you cannot simulate.",
+  "agent_prompt": "Use your spine musculoskeletal model. For each task simulate the posture, trunk angle and hand load in its inputs for the subject of every study in the task's `studies` (`subjects`: sex, age, height, body mass, L4-L5 disc area; for Nachemson the cohort-mean subject is enough). trunk_flexion_deg is trunk inclination from upright; lumbar_flexion_deg (Takahashi 2006 tasks) is the forward tilt of the lumbar spine between L1 and L5 (sensors on the L1 and L5 spinous processes), upright = 0; tasks without an angle describe the posture in words. hand_load_kg is the total mass held, at load_position. Output L4-L5 compression F (N) and L4-L5 intersegmental flexion θ relative to upright standing (deg, + flexion); use L3-L4 for the tasks whose level is L3-L4 (standing_l3l4, stand_10kg_l3l4, flex45_10kg_l3l4). Convert to IDP (MPa) with Ghezelbash 2016 Eq. 6: IDP = -0.01556 + 1.255P + 0.01243θ + 0.03988P² - 0.01212Pθ + 0.001669θ², P = F/A (MPa, A = the study's disc area in mm²; Schultz 1982 and Andersson 1976 give no disc area: scale it from the subject's sex, height and mass as your model does and state the value), or with IDP = F/(0.66 A); say which in a note outside the JSON. Sato 1999 tasks state the radiographic L4-L5 angle (upright standing = 15°): θ = 15° minus that angle (standing flexed 5°, sitting upright 6°, sitting flexed 8°, sitting extended 2°, standing extended -3°). Wilke lifts (lift_stoop, lift_squat) were dynamic; simulate the static posture given. When a task lists several studies you may answer {\"idp\": {study key: MPa}} (one value per subject). Do not tune the model to the reference values. Return one JSON object following answer_format: {task id: {output key: value}} in the units given there (each task also states its `unit`); use null for tasks you cannot simulate.",
   "answer_format": {
     "standing": {
       "idp": "MPa"
@@ -1507,9 +1415,6 @@
       "idp": "MPa"
     },
     "flex30_10kg": {
-      "idp": "MPa"
-    },
-    "flex50": {
       "idp": "MPa"
     },
     "flex_full": {
@@ -1549,9 +1454,6 @@
       "idp": "MPa"
     },
     "lie_prone": {
-      "idp": "MPa"
-    },
-    "latbend20": {
       "idp": "MPa"
     },
     "axial_rot": {

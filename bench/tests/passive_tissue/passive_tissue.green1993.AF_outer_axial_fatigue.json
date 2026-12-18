@@ -14,7 +14,7 @@
  "condition": "cadaveric",
  "quantity": {
   "name": "cycles to failure",
-  "definition": "number of load cycles (vertical tension, 2 s ramp cycles) to failure at a peak stress given as % of estimated UTS of the slice",
+  "definition": "number of load cycles (vertical tension, 2.0 s linear-ramp sawtooth) to failure at a peak force given as % of the specimen's estimated UTS (UTS = maximum tensile force of the matched specimen, scaled by the ratio of cross-sectional areas); tests stopped at 10000 cycles (runouts)",
   "unit": "cycles"
  },
  "source": {
@@ -24,9 +24,9 @@
   "journal": "Eur Spine J 2:209-214",
   "doi": "10.1007/bf00299448",
   "n": 22,
-  "sample": "22 vertical bone-AF-bone slices (5 mm thick, ~15 mm wide pairs) from 7 cadaveric lumbar spines: 9 outer anterior, 10 outer posterior, 3 inner anterior; fatigue on matched halves",
+  "sample": "22 vertical bone-AF-bone slices (5 mm thick, ~30 mm wide), each divided sagittally into a matched pair of 15-mm-wide specimens (one stretched to failure, the other fatigue-loaded), from 7 cadaveric lumbar spines (Table 1 donors M-19, M-40, F-45, M-48, M-51, M-52, M-71): 9 outer anterior, 10 outer posterior, 3 inner anterior slices (Methods); Table 2 gives n = 9 outer anterior, 9 outer posterior, 3 inner anterior",
   "age": "19-71 y (Table 1)",
-  "sex": "mostly male (Table 1)",
+  "sex": "6 M, 1 F (Table 1: M-19, M-40, F-45, M-48, M-51, M-52, M-71)",
   "height_cm": null,
   "weight_kg": null
  },
@@ -86,7 +86,7 @@
    "median": null,
    "n": 1,
    "load_pct_UTS": 61,
-   "note": "; failure in bone"
+   "note": "failure in bone (Table 1 footnote a)"
   },
   {
    "x": "M-40 L2-3 anterior",
@@ -274,7 +274,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 1 from text layer; M-19 L1-2 P marked 'failure in bone' (superscript a). Cycle shape 2.0 s ramp per Methods. log-linear S-N relation R=0.63 (Fig 4). doi not printed."
+  "check_notes": "Table 1 from text layer; M-19 L1-2 P marked 'failure in bone' (superscript a). Cycle shape 2.0 s ramp per Methods. log-linear S-N relation R=0.63 (Fig 4). doi not printed. | 2026-12-05 audit: all 19 rows (level, A/P, load as percent of estimated UTS, cycles) verified against Table 1 p.211; runouts at 10000 cycles flagged; sex corrected ('mostly male (Table 1)' -> 6 M, 1 F from Table 1). | 2026-12-05 full check: source.sample reworded (slices were ~30 mm wide and divided into matched 15-mm-wide pairs, Methods p.210; Table 2 n = 9/9/3 noted); M-19 L1-2 posterior note '; failure in bone' cleaned to 'failure in bone (Table 1 footnote a)'; definition: UTS here is a force (max tensile force of the matched specimen scaled by CSA ratio, Methods p.210); all other values re-verified against Table 1 (p.211) / Table 2 (p.212) page renders, Methods p.210 and Discussion p.212; DOI 10.1007/BF00299448 confirmed (Crossref)."
  },
  "pass_rule": {
   "template": true,

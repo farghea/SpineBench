@@ -9,8 +9,8 @@
  "condition": "intact (cadaveric + surgical)",
  "quantity": {
   "name": "failure strain",
-  "definition": "strain at failure (point C, curve apex); stress = force / smallest CSA; strain = elongation / resting length",
-  "unit": "%"
+  "definition": "strain at failure (point C, curve apex); stress = force / smallest CSA; engineering strain (fraction) = elongation / resting length (dl/L0), as printed in Table 2",
+  "unit": "-"
  },
  "source": {
   "short": "Chazal 1985",
@@ -18,7 +18,7 @@
   "year": 1985,
   "journal": "J Biomech 18(3):167-176",
   "doi": "10.1016/0021-9290(85)90202-7",
-  "n": 43,
+  "n": 18,
   "sample": "43 whole ligaments from 18 spines (34 from 12 fresh cadavers <24 h post mortem, 30-80 y, mean 53; 9 SSL/ISL from living surgical subjects); human whole spinal ligaments (ALL, PLL, LF, ISL+SSL, ITL), cervical to lumbar; bone clamped",
   "age": "cadavers 30-80 y (mean 53); surgical donors 40-73 y",
   "sex": "not reported",
@@ -39,57 +39,57 @@
   {
    "x": "PLL",
    "load": "",
-   "mean": 44.0,
-   "sd": 13.0,
+   "mean": 0.44,
+   "sd": 0.13,
    "min": null,
    "max": null,
    "median": null,
    "n": 11,
-   "note": "pooled C2-S1 levels (strain converted from fraction x100)"
+   "note": "pooled C2-S1 levels (strain as printed in Table 2, fraction dl/L0)"
   },
   {
    "x": "LF",
    "load": "",
-   "mean": 21.0,
-   "sd": 4.0,
+   "mean": 0.21,
+   "sd": 0.04,
    "min": null,
    "max": null,
    "median": null,
    "n": 7,
-   "note": "pooled C2-S1 levels (strain converted from fraction x100)"
+   "note": "pooled C2-S1 levels (strain as printed in Table 2, fraction dl/L0)"
   },
   {
    "x": "ALL",
    "load": "",
-   "mean": 57.0,
-   "sd": 16.0,
+   "mean": 0.57,
+   "sd": 0.16,
    "min": null,
    "max": null,
    "median": null,
    "n": 9,
-   "note": "pooled C2-S1 levels (strain converted from fraction x100)"
+   "note": "pooled C2-S1 levels (strain as printed in Table 2, fraction dl/L0)"
   },
   {
    "x": "ISL+SSL",
    "load": "",
-   "mean": 39.0,
-   "sd": 15.0,
+   "mean": 0.39,
+   "sd": 0.15,
    "min": null,
    "max": null,
    "median": null,
    "n": 14,
-   "note": "pooled C2-S1 levels (strain converted from fraction x100)"
+   "note": "pooled C2-S1 levels (strain as printed in Table 2, fraction dl/L0)"
   },
   {
    "x": "ITL",
    "load": "",
-   "mean": 16.5,
-   "sd": 0.7,
+   "mean": 0.165,
+   "sd": 0.007,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
-   "note": "pooled C2-S1 levels (strain converted from fraction x100)"
+   "note": "pooled C2-S1 levels (strain as printed in Table 2, fraction dl/L0)"
   }
  ],
  "extraction": {
@@ -97,7 +97,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table 2 read from 200-dpi render (OCR had ALL point-B SD as 23.2; correct 3.2). n per type counted from Table 1/3 (ALL 9, PLL 11, LF 7, ISL+SSL 14, ITL 2). Third line of each cell in Table 2 is the coefficient of variation (not extracted). doi not printed."
+  "check_notes": "Table 2 read from 200-dpi render (OCR had ALL point-B SD as 23.2; correct 3.2). n per type counted from Table 1/3 (ALL 9, PLL 11, LF 7, ISL+SSL 14, ITL 2). Third line of each cell in Table 2 is the coefficient of variation (not extracted). doi not printed.\n2026-12-05 audit: Table 2 (p.170) means and SDs re-read and confirmed.\n2026-12-05 verify: source.n 43 -> 18 (donors): Materials p.167: \"Forty-three ligaments ... from eighteen spines\" (12 fresh cadavers + living surgical subjects); 43 was the sum over all ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: unit % -> fraction (mean and SD /100, i.e. back to the fractions printed in Table 2); quantity.unit \"%\" -> \"-\"; definition and row notes state the measure (engineering strain dl/L0, fraction). All 15 values re-checked against Table 2 (p.170, 300-dpi render); no other change. n per ligament = Table 3 rows with a value at that point."
  },
  "pass_rule": {
   "template": true,

@@ -1,0 +1,16 @@
+{
+ "id": "passive_tissue__stress_strain_curve__af_outer__human_nondegen__biaxial_circ_fixed_circ_stress",
+ "title": "Stress-strain curve · AF outer · human non-degenerate · biaxial, circumferential strain held at 0 · circumferential stress",
+ "description": "Circumferential stress vs axial strain in biaxial tension with the circumferential strain held at 0 (cruciform bone-AF-bone specimens). The single typical specimen and the mean +- SD corridor are separate tests of the same specimens (shared_sample_with); do not pool them as independent studies.",
+ "notes": "Papers: Bass 2004. Corridor published in Wagner & Lotz 2004 Fig 6 from the Bass data. Split from passive_tissue__stress_strain_curve__af_outer__human_nondegen__biaxial_circ_fixed (2026-12-05 audit), which mixed axial and circumferential stress. 2026-12-05 full check: both tests now use x = axial nominal strain (stretch - 1); the typical-specimen test converts Bass's Lagrangian E11 exactly (sqrt(1+2E11)-1, E11 kept per point). Stress: Bass labels S (2nd PK); Wagner & Lotz state force / original area for the same data.",
+ "tests": [
+  "passive_tissue.bass2004.AF_outer_biaxial_circfixed_circ_stress_typical",
+  "passive_tissue.bass2004.AF_outer_biaxial_circfixed_circ_stress_corridor"
+ ],
+ "studies": [
+  "Bass 2004"
+ ],
+ "units": [
+  "MPa"
+ ]
+}

@@ -20,15 +20,15 @@
   "year": 2025,
   "journal": "Sci Rep 15:39483",
   "doi": "10.1038/s41598-025-23016-9",
-  "n": 100,
+  "n": 4,
   "sample": "same 4 thoracic spines as Wolny 2024 (body donors); 17 ALL, 19 PLL, 31 CL, 17 LF, 16 ISL+SSL BLB samples; human thoracic ligaments Th1-Th12, BLB samples (same experimental series as Wolny 2024)",
   "age": "72-90 y (77.8+-8.3)",
-  "sex": "not reported in extracted text",
+  "sex": "not reported (neither in Wiczenbach 2025 nor in Wolny 2024, which only says gender was recorded)",
   "height_cm": null,
   "weight_kg": null
  },
  "protocol": {
-  "summary": "Bone-ligament-bone samples (frozen -20 C, thawed in saline), bones reinforced and potted in PMMA cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to rupture; environmental chamber 36.6 C, >=95% humidity. Failure = point where further elongation gives no force increase. Transition points I/II = start/end of linear region (<1% deviation between polynomial fit and linear approximation).",
+  "summary": "Bone-ligament-bone samples (wrapped in saline-moistened gauze, stored at -20 C; thawed in saline per Wolny 2024), bones reinforced and potted in PMMA cups; preload 5 N at 0.5 /s, 60 s relaxation; preconditioning 60 cycles at 10% strain, 1 Hz, 60 s rest; tension at constant strain rate 0.5 /s to failure; environmental chamber 36.6 C, >=95% humidity. Stress P11 = F/A0 (A0 from length-to-area ratio, Table 1), stretch lambda1 = (L0+u)/L0. Failure point = maximum stress. Transition points I/II = bounds of the longest linear region around the curve's inflection point within which the absolute error between data and linear fit stays below 1%; points averaged per ligament type (Wiczenbach 2025 pp.3-4). Averaged curve: polynomial/exponential through (0,0), I and II, then quadratic from II to failure with C1 continuity.",
   "how_to_simulate": [
    "Model the thoracic ligament as a bone-ligament-bone unit with the measured initial length/width (Table 1)",
    "Apply 5 N preload, then tension at strain rate 0.5 /s to failure",
@@ -54,7 +54,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "Table values from text layer of publisher PDF (digital, clean); cross-checked row/column alignment manually. Same samples as Wolny 2024 (re-processed: L0 values differ slightly from Wolny Table 1). Fitted constitutive parameters (Table 3+) not extracted (model outputs)."
+  "check_notes": "Table values from text layer of publisher PDF (digital, clean); cross-checked row/column alignment manually. Same samples as Wolny 2024 (re-processed: L0 values differ slightly from Wolny Table 1). Fitted constitutive parameters (Table 3+) not extracted (model outputs).\n2026-12-05 audit: Table 1/Table 2 values re-read (p.7) and confirmed.\n2026-12-05 verify: source.n 100 -> 4 (donors): same four donors as Wolny 2024 (\"four body donors\", Experimental study); 100 was the sum of samples over all five ligament types. Same convention the audit used for Myklebust 1988 and Pintar 1992; per-ligament sample counts stay in data[].n.\n2026-12-05 full check: protocol.summary failure and transition-point definitions were those of Wolny 2024 (no further force increase; polynomial-vs-linear <1%) -> replaced by this paper's definitions (failure = maximum stress; I/II = bounds of the longest linear region around the inflection point, |data - linear fit| < 1%; Data post-processing, pp.3-4) and the averaged-curve construction; storage text corrected (-20 C in saline gauze, thawing is from Wolny 2024); source.sex 'not reported in extracted text' -> 'not reported' (full text of this paper and of Wolny 2024 searched); shared_sample_with: added passive_tissue.wolny2024.PLL_force_elongation_mean_curve (same 4 donors / same PLL samples: Wolny 2024 Methods, four thoracic spines 72-90 y, 17 ALL/19 PLL/31 CL/17 LF/16 ISL+SSL); all 3 values (mean, SD, N) re-checked against Table 1 (b column, PLL row, p.7 render); no numeric change."
  },
  "pass_rule": {
   "template": true,
@@ -75,6 +75,7 @@
   "passive_tissue.wolny2024.PLL_initial_width",
   "passive_tissue.wolny2024.PLL_transition_force",
   "passive_tissue.wolny2024.PLL_transition_elongation",
-  "passive_tissue.wolny2024.PLL_linear_stiffness_derived"
+  "passive_tissue.wolny2024.PLL_linear_stiffness_derived",
+  "passive_tissue.wolny2024.PLL_force_elongation_mean_curve"
  ]
 }

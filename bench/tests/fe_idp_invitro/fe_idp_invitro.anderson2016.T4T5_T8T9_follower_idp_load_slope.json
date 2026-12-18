@@ -12,8 +12,8 @@
  "condition": "intact / stiffened / no ribs",
  "quantity": {
   "name": "IDP-load slope",
-  "definition": "slope of absolute nucleus pressure vs follower load (mixed-effects regression estimate, 95% CI); intercept (kPa at 0 N) given per item",
-  "unit": "kPa/N"
+  "definition": "slope of absolute nucleus pressure vs follower load (mixed-effects regression estimate, 95% CI); intercept (MPa at 0 N) given per item. Paper unit kPa/N = MPa/kN (numerically identical).",
+  "unit": "MPa/kN"
  },
  "source": {
   "short": "Anderson 2016",
@@ -36,7 +36,7 @@
    "Read absolute nucleus pressure at the centre of the T4-T5 and T8-T9 discs at each load step."
   ],
   "subject_model": null,
-  "notes": "Authors state testing order (intact always first) likely confounds rib-cage effects; pressure-follower slope 1.24 kPa/N (T4-T5) and 1.00 kPa/N (T8-T9) intact (Table 1). No Ribs T4-T5 at 0 N recorded as 0 kPa (at/below sensor minimum) in all specimens (text)."
+  "notes": "Authors state testing order (intact always first) likely confounds rib-cage effects; pressure-follower slope 1.24 MPa/kN (T4-T5) and 1.00 MPa/kN (T8-T9) intact (Table 1). No Ribs T4-T5 at 0 N recorded as 0 MPa (at/below sensor minimum) in all specimens (text)."
  },
  "data": [
   {
@@ -52,12 +52,12 @@
    "condition": "rib cage intact",
    "ci95_lo": 1.04,
    "ci95_hi": 1.44,
-   "intercept_kPa": 180,
-   "intercept_ci95": [
-    26,
-    333
-   ],
-   "n_note": "<=8 (some discs excluded)"
+   "n_note": "<=8 (some discs excluded)",
+   "intercept_MPa": 0.18,
+   "intercept_ci95_MPa": [
+    0.026,
+    0.333
+   ]
   },
   {
    "x": "compression",
@@ -72,12 +72,12 @@
    "condition": "rib cage stiffened (plates ribs 2-5)",
    "ci95_lo": 1.02,
    "ci95_hi": 1.44,
-   "intercept_kPa": 99,
-   "intercept_ci95": [
-    -57,
-    256
-   ],
-   "n_note": "<=8 (some discs excluded)"
+   "n_note": "<=8 (some discs excluded)",
+   "intercept_MPa": 0.099,
+   "intercept_ci95_MPa": [
+    -0.057,
+    0.256
+   ]
   },
   {
    "x": "compression",
@@ -92,12 +92,12 @@
    "condition": "rib cage removed",
    "ci95_lo": 0.93,
    "ci95_hi": 1.35,
-   "intercept_kPa": -3,
-   "intercept_ci95": [
-    -159,
-    154
-   ],
-   "n_note": "<=8 (some discs excluded)"
+   "n_note": "<=8 (some discs excluded)",
+   "intercept_MPa": -0.003,
+   "intercept_ci95_MPa": [
+    -0.159,
+    0.154
+   ]
   },
   {
    "x": "compression",
@@ -112,12 +112,12 @@
    "condition": "rib cage intact",
    "ci95_lo": 0.77,
    "ci95_hi": 1.22,
-   "intercept_kPa": 94,
-   "intercept_ci95": [
-    -65,
-    253
-   ],
-   "n_note": "<=8 (some discs excluded)"
+   "n_note": "<=8 (some discs excluded)",
+   "intercept_MPa": 0.094,
+   "intercept_ci95_MPa": [
+    -0.065,
+    0.253
+   ]
   },
   {
    "x": "compression",
@@ -132,12 +132,12 @@
    "condition": "rib cage stiffened (plates ribs 2-5)",
    "ci95_lo": 0.79,
    "ci95_hi": 1.21,
-   "intercept_kPa": 82,
-   "intercept_ci95": [
-    -73,
-    236
-   ],
-   "n_note": "<=8 (some discs excluded)"
+   "n_note": "<=8 (some discs excluded)",
+   "intercept_MPa": 0.082,
+   "intercept_ci95_MPa": [
+    -0.073,
+    0.236
+   ]
   },
   {
    "x": "compression",
@@ -152,12 +152,12 @@
    "condition": "rib cage removed",
    "ci95_lo": 0.86,
    "ci95_hi": 1.28,
-   "intercept_kPa": 29,
-   "intercept_ci95": [
-    -126,
-    184
-   ],
-   "n_note": "<=8 (some discs excluded)"
+   "n_note": "<=8 (some discs excluded)",
+   "intercept_MPa": 0.029,
+   "intercept_ci95_MPa": [
+    -0.126,
+    0.184
+   ]
   }
  ],
  "extraction": {
@@ -165,7 +165,7 @@
   "method": "table",
   "uncertainty": "as printed (3 significant digits)",
   "checked": true,
-  "check_notes": "All 6 slopes, CIs and intercepts re-read from Table 1 image text; match."
+  "check_notes": "All 6 slopes, CIs and intercepts re-read from Table 1 image text; match. | 2026-12-05 audit: Table 1 (p.16) re-read: all 6 slopes, 95% CIs, constants and CIs match. Unit relabelled kPa/N -> MPa/kN (numerically identical); intercept_kPa -> intercept_MPa (/1000)."
  },
  "pass_rule": {
   "template": true,

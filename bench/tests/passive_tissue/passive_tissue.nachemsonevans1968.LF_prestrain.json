@@ -11,8 +11,8 @@
  "condition": "autopsy, mixed ages and disc grades",
  "quantity": {
   "name": "resting strain (contraction)",
-  "definition": "in situ prestrain: shortening of LF on release from the laminae relative to in situ length",
-  "unit": "%"
+  "definition": "in situ resting strain (fraction) of the L3-L4 ligamentum flavum: contraction (shortening) of the distance between drill holes in the L3 and L4 laminae when the vertebral arches are separated from the bodies (Table 2 \"Resting strain (contraction) (%)\" /100); positive = ligament stretched in situ; the reference length is not stated in the paper",
+  "unit": "-"
  },
  "source": {
   "short": "Nachemson 1968",
@@ -41,122 +41,122 @@
   {
    "x": "case 1 (64 y, F, disc grade 2, separated)",
    "load": "",
-   "mean": 12.9,
+   "mean": 0.129,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "12.9 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 2 (29 y, M, disc grade 0, separated)",
    "load": "",
-   "mean": 17.6,
+   "mean": 0.176,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "17.6 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 3 (66 y, M, disc grade 3, separated)",
    "load": "",
-   "mean": 0,
+   "mean": 0.0,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "0 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 4 (79 y, M, disc grade 1, separated)",
    "load": "",
-   "mean": 5.4,
+   "mean": 0.054,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "5.4 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 5 (39 y, F, disc grade 0, separated)",
    "load": "",
-   "mean": 17.6,
+   "mean": 0.176,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "17.6 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 6 (58 y, M, disc grade 2, separated)",
    "load": "",
-   "mean": 13.1,
+   "mean": 0.131,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "13.1 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 7 (73 y, M, disc grade 2, separated)",
    "load": "",
-   "mean": 10.3,
+   "mean": 0.103,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "10.3 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 8 (54 y, M, disc grade 2, separated)",
    "load": "",
-   "mean": 5.7,
+   "mean": 0.057,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 2,
    "orig": "5.7 %",
-   "note": "mean +- SD of left and right halves"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 9 (29 y, M, disc grade 0, whole)",
    "load": "",
-   "mean": 10.5,
+   "mean": 0.105,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 1,
    "orig": "10.5 %",
-   "note": "whole ligament; no SD printed"
+   "note": "one value per case in Table 2; no SD printed"
   },
   {
    "x": "case 10 (13 y, M, disc grade 0, whole)",
    "load": "",
-   "mean": 12.8,
+   "mean": 0.128,
    "sd": null,
    "min": null,
    "max": null,
    "median": null,
    "n": 1,
    "orig": "12.8 %",
-   "note": "whole ligament; no SD printed"
+   "note": "one value per case in Table 2; no SD printed"
   }
  ],
  "extraction": {
@@ -164,7 +164,7 @@
   "method": "table",
   "uncertainty": "as printed (0.1 in original units)",
   "checked": true,
-  "check_notes": "Table 2 read from 200-dpi render. Conversions: 1 kg/cm2 = 0.0980665 MPa; 1 kg = 9.80665 N; original value kept in 'orig'. doi not printed."
+  "check_notes": "Table 2 read from 200-dpi render. Conversions: 1 kg/cm2 = 0.0980665 MPa; 1 kg = 9.80665 N; original value kept in 'orig'. doi not printed.\n2026-12-05 audit: Table 2 (p.214) and Table 1 (p.213, age/sex/disc grade) re-read; values and kg -> N, kg/cm2 -> MPa conversions confirmed.\n2026-12-05 full check: all 30 values (10 cases: orig %, mean, n) re-checked against Table 2 p.214 (400-dpi render); values correct. Unit % -> fraction (mean /100; orig kept); quantity.unit \"%\" -> \"-\"; quantity.definition \"in situ prestrain: shortening of LF on release from the laminae relative to in situ length\" -> new text (Methods p.214, Results p.215, Discussion p.217). Row notes \"mean +- SD of left and right halves\" -> \"one value per case in Table 2; no SD printed\". FLAG: data[].n (2/1) reflects the later test split, not the resting-strain measurement (both laminae measured on the intact arch)."
  },
  "pass_rule": {
   "template": true,

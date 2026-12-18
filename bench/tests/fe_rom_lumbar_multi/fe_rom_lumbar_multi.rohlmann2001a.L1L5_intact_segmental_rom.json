@@ -32,12 +32,12 @@
  "protocol": {
   "summary": "Four-segment specimens (L1-L5 or T12-L4) potted in PMMA cups; lower end fixed, upper end in a gimbal with stepper motors applying pure moments ±3.75 Nm, 1.7 deg/s, three cycles, 3rd cycle evaluated, no preload, 5 uncontrolled DOF. Moments in FE, left/right LB, left/right AR (LB and AR averaged over both sides). IDP: 1.2 mm flexible piezo-resistive sensor (MIPM) in the nucleus of all four discs (X-ray checked); intersegmental rotation in the loading plane by ultrasound motion analysis (Zebris). Conditions in order: (1) intact; (2) intact + bisegmental internal fixator bridging the middle vertebra (Schanz screws 5 mm in the 4 adjacent pedicles); (3) corpectomy of the bridged vertebra (both adjacent discs and body removed, posterior ligament and pedicles kept) with a cylindrical wooden graft + fixator; (4) corpectomy with fixator, no graft. Disc/segment positions pooled over specimens: above = L1-L2 (or T12-L1), bridged = L2-L3 & L3-L4 (or L1-L2 & L2-L3), below = L4-L5 (or L3-L4).",
   "how_to_simulate": [
-   "Model a 4-segment lumbar spine (L1-L5); fix L5 caudal endplate, apply pure moment ±3.75 Nm at L1 in FE, LB, AR with no preload.",
-   "Simulate each condition: intact; bisegmental posterior fixator L2-L4 (bridging L3); L3 corpectomy with a rigid graft + fixator; corpectomy with fixator only.",
-   "Report for each disc the change of nucleus pressure from the unloaded state to the 3.75 Nm peak, and each segment's rotation in the loading plane (one side; LB/AR averaged L/R); compare with median and range."
+   "Model a 4-segment ligamentous lumbar spine (L1-L5; 3 of the 7 specimens were T12-L4); fix the caudal vertebra, leave the cranial vertebra free in all other DOF, no preload",
+   "Apply pure moments of ±3.75 Nm at the cranial vertebra in flexion/extension, left/right lateral bending and left/right axial rotation (3 cycles at 1.7 deg/s; evaluate the 3rd)",
+   "Report each segment's rotation in the loading plane at 3.75 Nm (one direction; average left and right for LB and AR) for the segment above, the two middle segments and the segment below; compare with median and range"
   ],
   "subject_model": null,
-  "notes": "Changes of IDP are relative to the unloaded neutral pressure (absolute neutral ~0.09 MPa, see fe_idp_invitro.rohlmann2001a test). In bridged segments with graft/corpectomy the two bridged discs no longer exist (IDP only for intact and fixator). Bridged-segment graft and corpectomy rotations are plotted identically for both bridged segments in Figs 2-5 (as digitised)."
+  "notes": "Intact condition only (the paper's fixator, graft and corpectomy conditions are instrumented/post-surgical and out of scope; not extracted here). Segment positions pooled over specimens: above = L1-L2 (or T12-L1), middle = L2-L3 & L3-L4 (or L1-L2 & L2-L3), below = L4-L5 (or L3-L4). Rotation measured with an ultrasound motion-analysis system (Zebris). Age: text gives mean 28 (16-69) but the Table 1 ages (69, 28, 16, 28, 19, 42, 22) give mean 32 / median 28."
  },
  "data": [
   {
@@ -222,7 +222,7 @@
   "method": "digitised_figure",
   "uncertainty": "bars ±0.03 deg; marker centres ±0.08 deg (Fig 2), ±0.12 (Fig 3), ±0.15 (Fig 4), ±0.05 (Fig 5) - half marker height",
   "checked": true,
-  "check_notes": "Figures are 400 dpi CCITT images (pdfimages). Axes calibrated from tick marks; bars from top-edge rows (horizontal opening), markers by 9x9 morphological opening (triangle centre corrected +4 px for clipped apex, checked on raw pixels), missing edges re-read by row-fill scan. Every value re-checked visually against a downscaled render of each figure. Text checks: AR rotation ~1 deg per lumbar level (intact medians 0.55-1.25 deg); disc above fixator ext difference highly significant (median 0.029 -> 0.036/0.103/0.120)."
+  "check_notes": "Figures are 400 dpi CCITT images (pdfimages). Axes calibrated from tick marks; bars from top-edge rows (horizontal opening), markers by 9x9 morphological opening (triangle centre corrected +4 px for clipped apex, checked on raw pixels), missing edges re-read by row-fill scan. Every value re-checked visually against a downscaled render of each figure. Text checks: AR rotation ~1 deg per lumbar level (intact medians 0.55-1.25 deg); disc above fixator ext difference highly significant (median 0.029 -> 0.036/0.103/0.120). | 2026-12-05 audit: All 16 intact medians, minima and maxima re-checked visually against the 400-dpi renders of Figs 2-5 (p.303-305; first bar of each group = Intact per legend): all agree within the stated uncertainty. Fig 2 = extension, Fig 3 = flexion (captions). how_to_simulate and protocol.notes described the fixator/graft/corpectomy conditions and IDP (copied from the IDP test); rewritten for the intact ROM test. Values unchanged. | 2026-12-05 final check: intact bars and min/max markers re-viewed on 300 dpi renders of Figs 2-5 (pp.303-305): all 16 medians, minima and maxima agree (e.g. extension segment below 1.9/1.1/4.6; flexion bridged 1 3.8/3.0/6.3; AR above 1.25/0.65/1.55). No change."
  },
  "pass_rule": {
   "template": true,

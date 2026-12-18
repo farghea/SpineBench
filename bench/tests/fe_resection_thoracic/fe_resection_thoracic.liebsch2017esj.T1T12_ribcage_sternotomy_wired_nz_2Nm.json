@@ -21,7 +21,7 @@
   "journal": "Eur Spine J 26:1401-1407",
   "doi": "10.1007/s00586-016-4768-x",
   "n": 6,
-  "sample": "6 human C7-L1 thoracic spines with entire rib cage (same 6 specimens as Liebsch 2017 PLoS One)",
+  "sample": "6 human C7-L1 thoracic spines dissected with the entire rib cage; intercostal muscles removed before testing (ESJ abstract: 'intact rib cage without intercostal muscles'); same 6 specimens as Liebsch 2017 PLoS One",
   "age": "mean 56 y (range 50-65)",
   "sex": "1 M, 5 F",
   "height_cm": null,
@@ -48,8 +48,8 @@
    "median": null,
    "n": 6,
    "pct_of_previous": -2.0,
-   "pct_of_intact": 1.1,
-   "note": "pct_of_intact relative to ESJ baseline (= rib cage without intercostal muscles)"
+   "pct_increase_vs_intact": 1.1,
+   "note": "pct_increase_vs_intact relative to ESJ baseline (= rib cage without intercostal muscles)"
   },
   {
    "x": "LB_total",
@@ -61,8 +61,8 @@
    "median": null,
    "n": 6,
    "pct_of_previous": -3.4,
-   "pct_of_intact": 3.2,
-   "note": "pct_of_intact relative to ESJ baseline (= rib cage without intercostal muscles)"
+   "pct_increase_vs_intact": 3.2,
+   "note": "pct_increase_vs_intact relative to ESJ baseline (= rib cage without intercostal muscles)"
   },
   {
    "x": "AR_total",
@@ -74,8 +74,8 @@
    "median": null,
    "n": 6,
    "pct_of_previous": -13.8,
-   "pct_of_intact": 18.2,
-   "note": "pct_of_intact relative to ESJ baseline (= rib cage without intercostal muscles)"
+   "pct_increase_vs_intact": 18.2,
+   "note": "pct_increase_vs_intact relative to ESJ baseline (= rib cage without intercostal muscles)"
   }
  ],
  "extraction": {
@@ -83,7 +83,7 @@
   "method": "table",
   "uncertainty": "as printed (0.1 deg); '?' in text layer = '+'",
   "checked": true,
-  "check_notes": "Values re-read from text layer; signs '?' interpreted as '+' (consistent with Results text +12 %, +22 %, +8 %, -12 %)."
+  "check_notes": "Values re-read from text layer; signs '?' interpreted as '+' (consistent with Results text +12 %, +22 %, +8 %, -12 %). | 2026-12-05 audit: Table 1 (p.1404) re-checked: no change. FLAG: sternal closure with steel-wire cerclage is a surgical repair (instrumented, post-surgery condition), out of scope for the review; ESJ baseline = Liebsch 2017 PLoS One w/o-intercostal step (same specimens and numbers). | 2026-12-05 full check: confirmed all 12 numbers of Table 1 p.1404 sternal-closure NZ row (mean, SD, PC, IC for FE/LB/AR; '?' = '+' and '-' signs confirmed on 250 dpi render), n=6, 2 Nm, no preload, DOI, authors, age/sex; step order intact(without intercostal muscles) -> median sternotomy -> wire cerclage matches ESJ Methods/Fig 1; full-range definition supported by the identical PLoS One numbers (Table 3 sums). Changed: source.sample '6 human C7-L1 thoracic spines with entire rib cage (same 6 specimens as Liebsch 2017 PLoS One)' -> '6 human C7-L1 thoracic spines dissected with the entire rib cage; intercostal muscles removed before testing (ESJ abstract: 'intact rib cage without intercostal muscles'); same 6 specimens as Liebsch 2017 PLoS One'; ribcage.intact_structures: '(inferred from identical baseline data ...)' -> 'stated in the ESJ abstract ...'. | 2026-12-05 final check: row field pct_of_intact renamed pct_increase_vs_intact (3 rows): the printed values are the % increase relative to intact (checked: mean/intact - 1 reproduces them, e.g. Watkins 2005 anterior removed FE 13.17/7.93 -> +66 %). No tools/ or site/ code reads this field."
  },
  "pass_rule": {
   "template": true,
@@ -96,11 +96,12 @@
   "rib cage",
   "long segment",
   "sternotomy",
-  "Ulm"
+  "Ulm",
+  "instrumented (out of review scope)"
  ],
  "ribcage": {
   "present": true,
-  "intact_structures": "ribs, costal cartilage, costovertebral joints; sternum split and re-fixed with wire cerclage; intercostal muscles removed (inferred from identical baseline data with Liebsch 2017 W/o IM)"
+  "intact_structures": "ribs, costal cartilage, costovertebral joints; sternum split and re-fixed with wire cerclage; intercostal muscles removed (stated in the ESJ abstract; baseline numbers identical to Liebsch 2017 PLoS One W/o IM)"
  },
  "loading": {
   "moment_Nm": 2,

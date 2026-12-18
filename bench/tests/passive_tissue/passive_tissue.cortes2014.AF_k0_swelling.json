@@ -6,14 +6,12 @@
  "subcategory": "annulus",
  "region": "lumbar",
  "levels": [
-  "L1-L2",
-  "L2-L3",
   "L3-L4"
  ],
  "condition": "MRI grade <= 3",
  "quantity": {
   "name": "reference permeability k0 (biphasic-swelling)",
-  "definition": "reference permeability k0 (biphasic-swelling) (Table 2)",
+  "definition": "hydraulic permeability k0 at the reference configuration of the strain-dependent law k = k0 ((J - phi_f0)/(1 - phi_f0))^2 exp(-M (I3 - 1)/2) (Holmes and Mow 1990, Eq. 7); per-sample fit of the biphasic-swelling model (Holmes-Mow matrix plus ideal Donnan osmotic pressure from the FCD, Eqs. 1-7; reference configuration = unswollen matrix, swelling stretch fitted), fitted to the stress-relaxation response of the confined compression of 4 mm plugs loaded along the radial axis (perpendicular to the lamellae, so the extra-fibrillar matrix; Results p.6), 5 ramps of 0.10 strain each (thickness measured at 1 kPa preload); paper unit 1e-4 mm4/(N s) = 1e-16 m4/(N s), stored in 1e-15 m4/(N s); mean +- SD (Table 2)",
   "unit": "1e-15 m4/(N s)"
  },
  "source": {
@@ -57,7 +55,7 @@
   "method": "table",
   "uncertainty": "as printed",
   "checked": true,
-  "check_notes": "PMC author manuscript Table 2, text layer (mean +- SD). Parameters are per-sample fits of the stated model to measured confined-compression data. Unit conversion: kPa -> MPa (x0.001); k0 1e-4 mm4/(N s) = 1e-16 m4/(N s) -> reported in 1e-15 m4/(N s) (x0.1); original in 'orig'. NP beta and M given without SD (fixed/pooled). n per tissue: AF 18 (PAF 6, OAF 7, IAF 5); NP and CEP 12 each as read from Methods level counts."
+  "check_notes": "PMC author manuscript Table 2, text layer (mean +- SD). Parameters are per-sample fits of the stated model to measured confined-compression data. Unit conversion: kPa -> MPa (x0.001); k0 1e-4 mm4/(N s) = 1e-16 m4/(N s) -> reported in 1e-15 m4/(N s) (x0.1); original in 'orig'. NP beta and M given without SD (fixed/pooled). n per tissue: AF 18 (PAF 6, OAF 7, IAF 5); NP and CEP 12 each as read from Methods level counts. | 2026-12-05 audit: levels ['L1-L2', 'L2-L3', 'L3-L4'] -> ['L3-L4'] (AF samples were all from L3-L4 discs, Methods p.3; NP/CEP from L1-L2/L2-L3/L3-L4). All values re-checked against Table 2/3 (PMC author manuscript pp.18-19): mean, SD (Tables say average +- standard deviation), kPa->MPa and 1e-4 mm4/(N s) -> 1e-15 m4/(N s) conversions correct; n=18 (PAF 6 + OAF 7 + IAF 5). | 2026-12-05 full check: all values re-verified against Table 2 (p.18) of the PMC author manuscript, text layer and 200 dpi page render (mean, SD, kPa->MPa x0.001, 1e-4 mm4/(N s) -> 1e-15 m4/(N s) x0.1, n), Methods pp.2-3 (14 spines, 43-93 y, 11 M/3 F, grade <= 3, AF L3-L4 PAF 6/OAF 7/IAF 5, NP/CEP L1-L2 5, L2-L3 6, L3-L4 1) and the protocol numbers (p.3); values, unit, n, levels and protocol unchanged. quantity.definition rewritten (was 'reference permeability k0 (biphasic-swelling) (Table 2)') to state the model, reference configuration, loading axis and statistic (Eqs. 3-7, pp.4-5)."
  },
  "pass_rule": {
   "template": true,
