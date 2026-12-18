@@ -50,7 +50,6 @@ TAXONOMY = [
     ("outcome", "Outcome", "Model predictions graded against data.", [
         ("msk_idp_lumbar", "Lumbar IDP in vivo", "Intradiscal pressure by posture and load", "MSK"),
         ("msk_idp_thoracic", "Thoracic IDP in vivo", "Intradiscal pressure by posture and load", "MSK"),
-        ("msk_implant_loads", "Implant loads in vivo", "Telemetered vertebral body replacement loads", "MSK"),
         ("msk_emg_posture", "EMG", "Muscle activity by posture and load", "MSK"),
         ("msk_flexion_relaxation", "Flexion-relaxation", "Onset and cessation of back-muscle silence", "MSK"),
         ("msk_mvc_coupled", "MVC and coupled moments", "Maximum voluntary and coupled trunk moments", "MSK"),
@@ -67,6 +66,9 @@ TAXONOMY = [
         ("fe_model_comparison", "Data from model-comparison papers", "In vitro and in vivo measurements re-plotted in Dreischarf 2014; no model results", "FE"),
     ]),
 ]
+# kept in bench/ but not shown on the website
+HIDDEN_CATEGORIES = {"msk_implant_loads"}
+HIDDEN_OUTCOMES = {"implant_loads_invivo"}
 LAYER_OF = {c[0]: layer for layer, _, _, cats in TAXONOMY for c in cats}
 
 CSV_COLS = [
@@ -143,6 +145,8 @@ def load_tests(dirs):
             t["source"] = src
             if not t.get("category"):
                 t["category"] = path.parent.name
+            if t["category"] in HIDDEN_CATEGORIES:
+                continue
             if not t.get("layer"):
                 t["layer"] = LAYER_OF.get(t["category"], "outcome")
             for k in ("short", "year", "n"):
@@ -378,7 +382,6 @@ def main():
 KNOWN_OUTCOMES = [
     ("lumbar_idp_invivo", "Lumbar disc pressure in vivo", "msk"),
     ("thoracic_idp_invivo", "Thoracic disc pressure in vivo", "msk"),
-    ("implant_loads_invivo", "Spinal implant loads in vivo", "msk"),
     ("flexion_relaxation", "Flexion-relaxation", "msk"),
     ("emg_load_holding", "Trunk EMG in static load holding", "msk"),
     ("maximal_exertions", "Maximal trunk exertions", "msk"),
@@ -533,6 +536,8 @@ def load_cards(real_dir, ex_dir):
                 warn(f"{p}: not an outcome card (needs tasks and studies); skipped")
                 continue
             c.setdefault("id", p.stem)
+            if c["id"] in HIDDEN_OUTCOMES:
+                continue
             if c["id"] in seen:
                 warn(f"{p}: duplicate card id {c['id']} (first in {seen[c['id']]}); skipped")
                 continue
