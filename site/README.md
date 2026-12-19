@@ -16,7 +16,7 @@ cd site && python3 -m http.server 8773    # open http://localhost:8773
 | Route | What |
 |---|---|
 | `#` | home: counts, one tile per benchmark in three sections (MSK, FE, tissue), "coming next" tiles |
-| `#b/<id>[/<view>]` | one benchmark: how to simulate, subjects, a chart and task table per view, studies, notes, downloads |
+| `#b/<id>[/<view>]` | one benchmark: first "The experiment" (picture, one sentence, what is measured, how to simulate, downloads), then "Measured results" (a chart and task table per view), subjects, studies, notes |
 | `#agents` | the three agent files |
 | `#about` | what, how values were extracted and checked, pooling rule, cite, licence |
 
@@ -41,6 +41,7 @@ Old explorer links (`#test/...`, `#group/...`) show a "moved" page; the per-test
 | `index.html` | page shell |
 | `assets/app.js` | router, pages, charts (bars for small views, dot plot for big ones, lines for `x: "input:<key>"`) |
 | `assets/style.css` | tokens (light/dark) and layout |
+| `assets/schematics/` | experiment pictures (SVG) and `index.json`: `"<card>"` = main picture, `"<card>/<view>"` = picture of one view, `"<card>/_name"` = extra picture; value is a file name or `{"file", "caption"}`. Every picture of a card is offered at the top of its page; a click enlarges it, and it downloads as PNG or SVG |
 | `assets/logo.svg` | logo for header and favicon; replace this one file to change it |
 | `build_index.py` | builds everything in `data/` |
 | `dev/examples/outcomes/` | 2 EXAMPLE cards (`"example": true`), used only with `--examples` |

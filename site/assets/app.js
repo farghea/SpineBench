@@ -113,6 +113,68 @@
     });
   }
 
+  var ICON_ZOOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+  // a schematic that opens large on click
+  function zoomImg(sc, title, alt) {
+    return '<button type="button" class="zoom" data-zoom="' + esc(sc.src) + '" data-title="' + esc(title || '') + '" aria-label="Enlarge the picture of the experiment">' +
+      '<img data-schem src="' + esc(sc.src) + '"' + (sc.fallback ? ' data-fallback="' + esc(sc.fallback) + '"' : '') + ' alt="' + esc(alt || 'Schematic of the experiment') + '">' +
+      '<span class="zoom-hint">' + ICON_ZOOM + 'Enlarge</span></button>';
+  }
+  function fileBase(src) { return String(src).split('/').pop().replace(/\.[a-z0-9]+$/i, ''); }
+  // PNG copy of an SVG schematic (3x, light background), as a blob URL
+  var pngCache = {};
+  function pngOf(src) {
+    if (pngCache[src]) return pngCache[src];
+    return (pngCache[src] = new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var w = im.naturalWidth || 360, h = im.naturalHeight || 220, k = Math.max(1, Math.round(1800 / w));
+          var cv = document.createElement('canvas'); cv.width = w * k; cv.height = h * k;
+          var cx = cv.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cv.width, cv.height);
+          cx.drawImage(im, 0, 0, cv.width, cv.height);
+          cv.toBlob(function (b) { if (b) resolve(URL.createObjectURL(b)); else reject(new Error('no png')); }, 'image/png');
+        } catch (e) { reject(e); }
+      };
+      im.onerror = function () { reject(new Error('no image')); };
+      im.src = src;
+    }));
+  }
+  // download links for a schematic: PNG (made in the browser) and the SVG file
+  function imgLinks(src) {
+    var base = 'SpineBench_' + fileBase(src);
+    return '<a class="btn" data-png="' + esc(src) + '" href="' + esc(src) + '" download="' + esc(base) + '.svg">' + ICON_DL + 'Image (PNG)</a>' +
+      '<a class="btn" href="' + esc(src) + '" download="' + esc(base) + '.svg">' + ICON_DL + 'SVG</a>';
+  }
+  function wirePng(root) {
+    $$('a[data-png]', root).forEach(function (a) {
+      var src = a.getAttribute('data-png');
+      pngOf(src).then(function (url) { a.href = url; a.setAttribute('download', 'SpineBench_' + fileBase(src) + '.png'); }, function () { a.parentNode.removeChild(a); });
+    });
+  }
+  function openLightbox(src, title) {
+    var old = $('#lightbox'); if (old) old.parentNode.removeChild(old);
+    var box = document.createElement('div');
+    box.id = 'lightbox'; box.className = 'modal-back lightbox';
+    box.innerHTML = '<div class="lb" role="dialog" aria-modal="true" aria-label="' + esc(title || 'Experiment') + '">' +
+      '<div class="lb-head"><b>' + esc(title || 'The experiment') + '</b><span class="btns">' + imgLinks(src) +
+      '<button type="button" class="btn" id="lb-x" aria-label="Close">Close</button></span></div>' +
+      '<img src="' + esc(src) + '" alt="' + esc(title || 'Schematic of the experiment') + '"></div>';
+    document.body.appendChild(box);
+    wirePng(box);
+    var prev = document.activeElement;
+    var close = function () { document.removeEventListener('keydown', key); if (box.parentNode) box.parentNode.removeChild(box); if (prev && prev.focus) prev.focus(); };
+    var key = function (e) { if (e.key === 'Escape' && !$('#terms-modal')) close(); };
+    document.addEventListener('keydown', key);
+    $('#lb-x', box).addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    $('#lb-x', box).focus();
+  }
+  document.addEventListener('click', function (e) {
+    var z = e.target && e.target.closest ? e.target.closest('[data-zoom]') : null;
+    if (z) openLightbox(z.getAttribute('data-zoom'), z.getAttribute('data-title'));
+  });
+
   // ---------- card model ----------
   function prep(card) {
     if (card._prepped) return card;
@@ -1216,12 +1278,32 @@
     var dom = (DOMAINS.filter(function (d) { return d.id === card.domain; })[0] || {}).label || card.domain;
     var lvTxt = card.levels.length > 4 ? card.levels[0] + ' … ' + card.levels[card.levels.length - 1] + ' (' + card.levels.length + ' levels)' : card.levels.join(', ');
     var line = [lvTxt, plural(card.studies.length, 'study', 'studies'), 'N ' + meta.N, yearsText(meta.years)].filter(Boolean);
+    var csv = 'data/outcomes/' + enc(meta.file) + '.csv', json = 'data/outcomes/' + enc(meta.file) + '.json';
     var html = '<div class="bhead"><nav class="crumbs" aria-label="Breadcrumb"><a href="#">Benchmarks</a><span aria-hidden="true">/</span><span>' + esc(dom) + '</span></nav>' +
-      '<div class="bhead-row"><h1>' + esc(card.title) + exTag(ex) + ' <span class="bmeta num">' + line.map(esc).join(' · ') + '</span></h1>' +
-      '<div class="btns">' +
-      '<button class="btn primary" type="button" id="copy-prompt" title="Copy a prompt that asks an agent to run this benchmark">' + ICON_COPY + '<span>Copy agent prompt</span></button>' +
-      dlBtn('data/outcomes/' + enc(meta.file) + '.json', 'JSON') + dlBtn('data/outcomes/' + enc(meta.file) + '.csv', 'CSV') +
-      '</div></div></div>';
+      '<h1>' + esc(card.title) + exTag(ex) + '</h1></div>';
+    // the experiment first: picture, one sentence, what is measured, how to reproduce it, downloads
+    var pics = cardPics(card), sc = pics[0];
+    var outsAll = (card.outputs || []).map(function (o) { return (o.label || upperFirst(human(o.key))) + (unitTxt(o.unit) ? ' (' + unitTxt(o.unit) + ')' : ''); });
+    var measured = outsAll.slice(0, 4).join(', ') + (outsAll.length > 4 ? ', +' + (outsAll.length - 4) + ' more' : '');
+    var facts = [['Measured', measured], ['Spine levels', lvTxt],
+      ['Data', plural(card.studies.length, 'study', 'studies') + ' · ' + meta.N + ' subjects or specimens' + (yearsText(meta.years) ? ' · ' + yearsText(meta.years) : '')]]
+      .filter(function (f) { return f[1]; });
+    html += '<section class="panel xp">' +
+      (sc ? '<figure class="xp-fig" data-schem-box><div id="xp-main">' + zoomImg(sc, sc.cap || card.title, 'Schematic of the experiment: ' + card.title) + '</div>' +
+        '<figcaption><span id="xp-cap">' + esc(sc.cap || '') + '</span><span class="btns" id="xp-dl">' + imgLinks(sc.src) + '</span></figcaption>' +
+        (pics.length > 1 ? '<div class="xp-thumbs" role="group" aria-label="Pictures of this experiment">' + pics.map(function (p, i) {
+          return '<button type="button" class="xp-thumb" data-pic="' + i + '" aria-pressed="' + (i === 0) + '"><img src="' + esc(p.src) + '" alt="" loading="lazy"><span>' + esc(p.cap) + '</span></button>';
+        }).join('') + '</div>' : '') + '</figure>' : '') +
+      '<div class="xp-txt"><span class="eyebrow">The experiment</span>' +
+      (card.summary ? '<p class="xp-sum">' + esc(card.summary) + '</p>' : '') +
+      '<dl class="xp-facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      (card.simulate.length ? '<details class="fold xp-steps" open><summary>How to simulate it <span class="muted">(' + plural(card.simulate.length, 'step') + ')</span></summary>' +
+        '<ol class="steps">' + card.simulate.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol></details>' : '') +
+      '<div class="btns xp-btns">' + dlBtn(csv, 'Download data (CSV)', true) + dlBtn(json, 'JSON') +
+      '<button class="btn" type="button" id="copy-prompt" title="Copy a prompt that asks an agent to run this benchmark">' + ICON_COPY + '<span>Copy agent prompt</span></button></div>' +
+      '</div></section>';
+    html += '<div class="res-head"><h2>Measured results</h2><p>' +
+      (card.views.length > 1 ? 'Published values your model should reproduce. Pick one of the ' + card.views.length + ' views.' : 'Published values your model should reproduce.') + '</p></div>';
     if (card.views.length > 1) {
       // views may carry a "group" (e.g. "ROM vs moment, one direction"): tabs and menu are grouped under it
       var groups = [], byG = {};
@@ -1241,15 +1323,22 @@
         '</select></label>';
     }
     html += '<section id="view-body" class="viz" aria-live="polite"></section>';
-    if (card.simulate.length || Object.keys(card.subjects).length || card.summary) {
-      html += '<details class="panel fold-panel howto"><summary><h2>How to simulate this</h2></summary>' +
-        (card.summary ? '<p class="lede">' + esc(card.summary) + '</p>' : '') +
-        (card.simulate.length ? '<ol class="steps">' + card.simulate.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') +
-        subjectTable(card) + '</details>';
+    if (Object.keys(card.subjects).length) {
+      html += '<details class="panel fold-panel howto"><summary><h2>Subjects <span class="count">' + Object.keys(card.subjects).length + '</span></h2></summary>' + subjectTable(card) + '</details>';
     }
     html += '<details class="panel fold-panel"' + (card.studies.length <= 8 ? ' open' : '') + '><summary><h2>Studies <span class="count">' + card.studies.length + '</span></h2></summary>' + studiesTable(card) + '</details>';
     if (card.notes.length) html += '<section class="panel"><h2>Notes</h2><ul class="notes">' + card.notes.slice(0, 3).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></section>';
     main.innerHTML = '<div class="stack">' + html + '</div>';
+    wireSchemImgs(main); wirePng(main);
+    $$('.xp-thumb', main).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = pics[+b.getAttribute('data-pic')];
+        $$('.xp-thumb', main).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        $('#xp-main').innerHTML = zoomImg(p, p.cap || card.title, 'Schematic of the experiment: ' + (p.cap || card.title));
+        $('#xp-cap').textContent = p.cap || '';
+        $('#xp-dl').innerHTML = imgLinks(p.src); wirePng($('#xp-dl'));
+      });
+    });
     // prefetch the full agent record (tasks, subjects, answer format; no answers) so the copy below is instant
     if (!card._agent) fetchJSON('data/agent/' + encodeURIComponent(card.id) + '.json').then(function (a) { card._agent = a; }, function () { /* fall back to the prompt only */ });
 
@@ -1264,7 +1353,7 @@
           box = document.createElement('textarea');
           box.id = 'prompt-box'; box.className = 'prompt-box'; box.readOnly = true; box.rows = 6;
           box.setAttribute('aria-label', 'Agent prompt');
-          btns.parentNode.parentNode.appendChild(box);
+          btns.parentNode.appendChild(box);
         }
         box.value = text; box.focus(); box.select();
         label.textContent = 'Select and copy below';
@@ -1391,13 +1480,24 @@
         '<b>' + esc(studyLabel(card, k, false)) + '</b> ' + esc(card._study[k].loading) + '</li>';
     }).join('') + '</ul></div>';
   }
+  // every distinct picture of a benchmark: its own, then the ones of its views and extra set-ups ("<card>/_name")
+  function cardPics(card) {
+    var m = S.schem || {}, seen = {}, out = [];
+    var add = function (x, cap) { var sc = schemSrc(x); if (!sc || seen[sc.src]) return; seen[sc.src] = 1; out.push({ src: sc.src, cap: sc.cap || cap || '' }); };
+    add(m[card.id], '');
+    Object.keys(m).forEach(function (k) {
+      if (k.indexOf(card.id + '/') !== 0) return;
+      var vid = k.slice(card.id.length + 1), v = card.views.filter(function (x) { return x.id === vid; })[0];
+      add(m[k], v ? (v.title || vid) : '');
+    });
+    return out;
+  }
   function schemBlock(card, v) {
-    var sc = schematicFor(card.id, v.id === '_activity' ? null : v.id);
-    if (!sc) return '';
-    var open = true; // the set-up schematic is always shown (owner request); it can still be folded by hand
-    return '<details class="schem" data-schem-box' + (open ? ' open' : '') + '><summary>Schematic</summary>' +
-      '<figure><img data-schem src="' + esc(sc.src) + '"' + (sc.fallback ? ' data-fallback="' + esc(sc.fallback) + '"' : '') + ' alt="Schematic of the test set-up' + (sc.cap ? ': ' + esc(sc.cap) : '') + '">' +
-      (sc.cap ? '<figcaption>' + esc(sc.cap) + '</figcaption>' : '') + '</figure></details>';
+    var m = S.schem || {}, own = v.id === '_activity' ? null : schemSrc(m[card.id + '/' + v.id]), top = schemSrc(m[card.id]);
+    if (!own || (top && top.src === own.src)) return ''; // the benchmark picture is already at the top of the page
+    var t = v.title || card.title;
+    return '<figure class="schem" data-schem-box><span class="schem-h">Set-up of this view</span>' + zoomImg(own, own.cap || t, 'Schematic of the set-up: ' + t) +
+      '<figcaption><span class="btns">' + imgLinks(own.src) + '</span></figcaption></figure>';
   }
 
   function renderView(card) {
@@ -1432,7 +1532,7 @@
       '<div class="viz-grid' + (side ? ' has-side' : '') + '"><div class="viz-main">' + main1 + '<p class="chart-cap" id="chart-cap"></p>' + (v.overview ? '' : loadingHtml(card, studies)) + '</div>' +
       (side ? '<aside class="viz-side">' + side + '</aside>' : '') + '</div>' +
       (v.overview ? '' : whatLine(card, tasks, outs, xKey, v.x_title)) + '<div id="task-table"></div>';
-    wireSchemImgs(body);
+    wireSchemImgs(body); wirePng(body);
     var flags = { kinds: {}, median: false, range: false, hollow: false, derived: false };
     if (v.overview) renderOverview(card, tasks, $('#overview', body), flags);
     else outs.forEach(function (o, i) {
@@ -1476,7 +1576,7 @@
       loadingHtml(card, studies) + '</div>' +
       (side ? '<div class="fig-side">' + side + '</div>' : '') +
       whatLine(card, tasks, outs, xKey, v.x_title, v) + '<div id="task-table"></div>';
-    wireSchemImgs(body);
+    wireSchemImgs(body); wirePng(body);
     var tok = S.drawTok = (S.drawTok || 0) + 1;
     var draw = function (models) {
       if (tok !== S.drawTok || !document.body.contains(body)) return;
